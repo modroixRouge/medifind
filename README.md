@@ -10,6 +10,7 @@ MediFind is a Ghana-focused medicine discovery and delivery platform. The group 
 - `backend/src/main/resources/db/migration/` - Flyway migrations run automatically by the backend.
 - `MediFind_Database_Schema_Guide.pdf` - beginner-friendly explanation of the tables and relationships.
 - `MediFind_Homepage_Beginners_Guide.pdf` - beginner-friendly explanation of the homepage and its backend connection.
+- `MediFind_System_Setup_Beginners_Guide.pdf` - step-by-step Windows guide for installing tools, configuring Supabase, and running both apps.
 - `MediFind Platform Architecture Summary.pdf` - the original project idea.
 - `MediFind_Project_Overview.pdf` - a companion project overview.
 

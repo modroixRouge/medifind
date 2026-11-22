@@ -1,0 +1,486 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1735 >>
+stream
+q 0.980 0.980 0.950 rg 0 0 612 792 re f Q
+q 0.100 0.250 0.150 rg 0 380 612 412 re f Q
+q 0.550 0.790 0.580 rg 52 674 42 5 re f Q
+BT /F2 9 Tf 0.800 0.920 0.810 rg 1 0 0 1 52.0 642.0 Tm (A STEP-BY-STEP STARTER FOR NEW TEAMMATES) Tj ET
+BT /F2 38 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 576.0 Tm (MediFind) Tj ET
+BT /F2 23 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 531.0 Tm (Install it. Run it. Understand it.) Tj ET
+BT /F1 13 Tf 0.910 0.950 0.900 rg 1 0 0 1 52.0 491.0 Tm (Windows + PowerShell setup guide) Tj ET
+BT /F1 9.5 Tf 0.810 0.910 0.820 rg 1 0 0 1 52.0 456.0 Tm (React PWA  |  Spring Boot API  |  Supabase PostgreSQL) Tj ET
+q 1.000 1.000 1.000 rg 0.840 0.880 0.840 RG 0.7 w 52 245 508 98 re B Q
+BT /F2 12 Tf 0.100 0.250 0.150 rg 1 0 0 1 68.0 316.0 Tm (What you will do) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 68.0 292.0 Tm (Install the tools, connect your own private settings to the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 68.0 276.0 Tm (team's Supabase database, start Java and React, and check) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 68.0 260.0 Tm (that the app is responding.) Tj ET
+BT /F2 10 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 190.0 Tm (No local PostgreSQL server is needed for this repository.) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 171.0 Tm (The database is hosted in Supabase; Java and React run on your computer.) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 38.0 Tm (For Windows 10/11 and the MediFind repository as it exists today.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5336 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (1. What you need) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (The repository already contains the application code. Install tools on your computer, not inside the repository.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Required tools) Tj ET
+q 0.920 0.960 0.920 rg 52 605 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 627.0 Tm (Visual Studio Code) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 627.0 Tm (Code editor. Install it once on Windows; open the medifind) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 615.0 Tm (repository folder in it.) Tj ET
+q 1.000 1.000 1.000 rg 52 571 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 593.0 Tm (Java JDK 25) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 593.0 Tm (Java compiler and runtime required by backend/pom.xml.) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 581.0 Tm (Install the JDK, not only a JRE.) Tj ET
+q 0.920 0.960 0.920 rg 52 537 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 559.0 Tm (Apache Maven 3.9+) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 559.0 Tm (Build tool that reads backend/pom.xml and downloads Java) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 547.0 Tm (dependencies.) Tj ET
+q 1.000 1.000 1.000 rg 52 503 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 525.0 Tm (Node.js 24 LTS) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 525.0 Tm (Runs the React/Vite development server. npm is included with) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 513.0 Tm (Node.js.) Tj ET
+q 0.920 0.960 0.920 rg 52 469 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 491.0 Tm (Supabase project) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 491.0 Tm (The team's hosted PostgreSQL database. Use the group's) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 479.0 Tm (project access and connection details.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 454.0 Tm (Where each thing lives) Tj ET
+q 0.920 0.960 0.920 rg 52 403 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 425.0 Tm (Windows Program Files) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 425.0 Tm (JDK installed by the Temurin MSI, for example C:\\Program) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 413.0 Tm (Files\\Eclipse Adoptium\\...) Tj ET
+q 1.000 1.000 1.000 rg 52 369 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 391.0 Tm (C:\\Tools) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 391.0 Tm (A simple place for the unpacked Maven folder, outside the) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 379.0 Tm (source code.) Tj ET
+q 0.920 0.960 0.920 rg 52 335 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 357.0 Tm (Repository frontend) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 345.0 Tm (folder) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 357.0 Tm (npm downloads React/Vite packages into frontend\\node_modules.) Tj ET
+q 1.000 1.000 1.000 rg 52 313 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 323.0 Tm (Your user profile .m2) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 323.0 Tm (Maven downloads Java packages into its cache automatically.) Tj ET
+q 0.920 0.960 0.920 rg 52 279 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 301.0 Tm (Supabase cloud) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 301.0 Tm (PostgreSQL and PostGIS; you do not install a second local) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 289.0 Tm (database for this setup.) Tj ET
+q 0.920 0.960 0.920 rg 52 222 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 259.0 Tm (Do not install PostgreSQL/PostGIS locally) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 245.0 Tm (This project connects its Spring Boot backend to Supabase PostgreSQL. A local database program is) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 233.0 Tm (optional for database administration, not required to run the app.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 202.0 Tm (Optional tools) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 181.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 181.0 Tm (Git for Windows is needed if you are cloning the repository. If the medifind folder is already on) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 168.0 Tm (your computer, you can skip this step.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 152.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 152.0 Tm (The VS Code Extension Pack for Java adds Java help, debugging, and Maven controls. VS Code itself is) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 139.0 Tm (enough to open the files.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4319 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (2. Install Java and Maven) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (The backend's pom.xml targets Java 25. Maven itself does not include Java.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Install Java 25 \(JDK\)) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 635.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 635.0 Tm (Open adoptium.net/temurin/releases/ and choose Version 25, JDK, Windows, x64, and the MSI package.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 619.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 619.0 Tm (Open the downloaded .msi file and follow the installer. The default location under C:\\Program) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 606.0 Tm (Files\\Eclipse Adoptium is fine.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 590.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 590.0 Tm (On Custom Setup, keep the PATH option selected. Also enable the option to set JAVA_HOME. Finish the) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 577.0 Tm (installation.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 561.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 561.0 Tm (Close and reopen PowerShell or VS Code so it reads the new Windows environment settings.) Tj ET
+q 0.920 0.960 0.920 rg 52 513 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 536.0 Tm (java -version) Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 525.0 Tm (javac -version) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 499.0 Tm (Both commands should show version 25. javac is the Java compiler, which is why a JDK is needed.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 475.2 Tm (Install Apache Maven) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 454.2 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 454.2 Tm (Open maven.apache.org/download.cgi and download the Binary zip archive. Do not choose a source-code) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 441.2 Tm (archive.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 425.2 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 425.2 Tm (Create C:\\Tools, then extract the zip there. You should get a folder similar to C:\\Tools\\apache-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 412.2 Tm (maven-3.10.1.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 396.2 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 396.2 Tm (In Windows Search, open 'Edit environment variables for your account'. Under User variables, create) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 383.2 Tm (MAVEN_HOME with the Maven folder path.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 367.2 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 367.2 Tm (Select the user Path variable, choose Edit, choose New, and add %MAVEN_HOME%\\bin. Save all the) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 354.2 Tm (dialogs.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 338.2 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 338.2 Tm (Open a new PowerShell window and check Maven. Its output should also show Java version 25.) Tj ET
+q 0.920 0.960 0.920 rg 52 301.225 508 24 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 313.2 Tm (mvn -version) Tj ET
+q 0.920 0.960 0.920 rg 52 240.22500000000002 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 277.2 Tm (If mvn is not recognized) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 263.2 Tm (Check that Path ends with the Maven bin folder. Close every old terminal and open a new one. VS Code) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 251.2 Tm (terminals do not refresh their Path while they stay open.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4392 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (3. Install Node.js and open the code) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (The frontend uses React and Vite. npm installs the packages listed by the project.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Install Node.js 24 LTS) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 635.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 635.0 Tm (Go to nodejs.org/en/download/ and choose the Windows Installer \(MSI\) for your computer, preferably) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 622.0 Tm (Node.js 24 LTS.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 606.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 606.0 Tm (Run the installer and keep the normal defaults. This adds node and npm to Path.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 590.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 590.0 Tm (Close and reopen PowerShell or VS Code, then check the installed commands.) Tj ET
+q 0.920 0.960 0.920 rg 52 542 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 565.0 Tm (node --version) Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 554.0 Tm (npm --version) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 528.0 Tm (This repository uses Vite 8, which needs a supported Node version \(20.19+ or 22.12+\). Node 24 LTS) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 514.2 Tm (meets that requirement.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 490.5 Tm (Open the repository in VS Code) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 469.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 469.5 Tm (In VS Code choose File > Open Folder, then choose the top-level medifind folder. It contains) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 456.5 Tm (frontend, backend, and database folders.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 440.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 440.5 Tm (For Java help, press Ctrl+Shift+X, search for 'Extension Pack for Java' by Microsoft, and install it) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 427.5 Tm (\(optional but helpful\).) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 411.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 411.5 Tm (Open Terminal > New Terminal. A terminal runs commands; you will use one terminal for Java and) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 398.5 Tm (another for React.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 377.5 Tm (Install frontend packages once) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 356.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 356.5 Tm (In the first terminal, change into the frontend folder. Replace C:\\YOUR-USER with the folder where) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 343.5 Tm (you saved the repository.) Tj ET
+q 0.920 0.960 0.920 rg 52 295.45000000000005 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 318.5 Tm (cd "C:\\YOUR-USER\\medifind\\frontend") Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 307.5 Tm (npm.cmd install) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 281.5 Tm (npm.cmd install reads package-lock.json and installs the exact project dependencies into) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 267.7 Tm (frontend\\node_modules. It may take a few minutes the first time and needs internet access.) Tj ET
+q 0.920 0.960 0.920 rg 52 201.90000000000006 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 238.9 Tm (Why npm.cmd?) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 224.9 Tm (PowerShell may block the npm.ps1 script on some computers. npm.cmd runs npm through its Windows command) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 212.9 Tm (file and avoids that policy message.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 4573 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (4. Connect to the team's Supabase database) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (PostgreSQL is hosted online. Each developer keeps their database password in a private local file.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Copy the JDBC Session pooler URL) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 635.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 635.0 Tm (Sign in to the team's Supabase project. At the top of its dashboard, click Connect.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 619.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 619.0 Tm (Choose Session pooler, then copy the JDBC connection string. Session mode uses port 5432 and is) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 606.0 Tm (suitable for IPv4 networks.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 590.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 590.0 Tm (Use the host and username copied from Supabase exactly. Do not guess the pooler host from the region) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 577.0 Tm (name.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 561.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 561.0 Tm (Replace the password placeholder with the database password. If it contains characters like &, #, ?,) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 548.0 Tm (or spaces, URL-encode those characters.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 527.0 Tm (Create your private backend .env file) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 506.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 506.0 Tm (Open a new terminal and move into the backend folder, then copy the example file to a private .env) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 493.0 Tm (file.) Tj ET
+q 0.920 0.960 0.920 rg 52 445 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 468.0 Tm (cd "C:\\YOUR-USER\\medifind\\backend") Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 457.0 Tm (Copy-Item .env.example .env) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 431.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 431.0 Tm (Open backend\\.env in VS Code. Replace the example SUPABASE_DB_URL with the full JDBC URL, keeping) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 418.0 Tm (sslmode=require at the end.) Tj ET
+q 0.920 0.960 0.920 rg 52 370 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 393.0 Tm (SUPABASE_DB_URL=jdbc:postgresql://POOLER-HOST:5432/postgres?user=POOLER-) Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 382.0 Tm (USERNAME&password=YOUR-URL-ENCODED-PASSWORD&sslmode=require) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 356.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 356.0 Tm (Save the file. Never commit or send the real .env file. The repository ignores it; .env.example is a) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 343.0 Tm (safe template.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 322.0 Tm (PostGIS and first database startup) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 301.0 Tm (The V1 Flyway migration creates MediFind's tables and asks PostgreSQL to enable PostGIS in the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 287.2 Tm (extensions schema. Supabase users can check Database > Extensions and enable postgis there if the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 273.5 Tm (migration reports that it is unavailable.) Tj ET
+q 0.920 0.960 0.920 rg 52 207.67500000000007 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 244.7 Tm (Use the group's existing project carefully) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 230.7 Tm (If the team already ran Flyway V1 on its shared database, do not delete tables or edit that migration.) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 218.7 Tm (Flyway records which migrations have run and normally does not run V1 a second time.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (5) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 3873 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (5. Start the backend and frontend) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (Keep both development servers running in two separate VS Code terminals.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Terminal 1: start Spring Boot) Tj ET
+q 0.920 0.960 0.920 rg 52 603 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 626.0 Tm (cd "C:\\YOUR-USER\\medifind\\backend") Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 615.0 Tm (mvn spring-boot:run) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 589.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 589.0 Tm (The first startup can take longer because Maven downloads Java libraries. Keep the terminal open) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 576.0 Tm (while you work.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 560.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 560.0 Tm (The backend normally listens at http://localhost:8080. Flyway checks and applies pending database) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 547.0 Tm (migrations during startup.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 531.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 531.0 Tm (Wait until the terminal says the application started. If it fails, read the first useful error above) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 518.0 Tm (the final BUILD or startup failure message.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 497.0 Tm (Check backend and database connection) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 476.0 Tm (Open these addresses in a browser. The first checks that Java is running; the second also tries a) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 462.2 Tm (small PostgreSQL query.) Tj ET
+q 0.920 0.960 0.920 rg 52 411.45000000000005 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 434.5 Tm (http://localhost:8080/api/health) Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 423.5 Tm (http://localhost:8080/api/health/database) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 392.5 Tm (Terminal 2: start React) Tj ET
+q 0.920 0.960 0.920 rg 52 339.45000000000005 508 35 re f Q
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 362.5 Tm (cd "C:\\YOUR-USER\\medifind\\frontend") Tj ET
+BT /F3 8 Tf 0.100 0.250 0.150 rg 1 0 0 1 61.0 351.5 Tm (npm.cmd run dev) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 325.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 325.5 Tm (Open the local address Vite prints, normally http://localhost:5173.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 309.5 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 309.5 Tm (React sends API requests to http://localhost:8080 by default. You do not need to install a separate) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 296.5 Tm (API server or local database.) Tj ET
+q 0.920 0.960 0.920 rg 52 233.45000000000005 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 270.5 Tm (Stop either server) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 256.5 Tm (Click inside its terminal and press Ctrl+C. To run it again, enter the same command. If you change Java) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 244.5 Tm (controller code, restart the backend to load the new routes.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (6) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 5579 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (6. What should work, and common problems) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (Some features need real database rows or are deliberately not finished yet.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Check the homepage) Tj ET
+q 0.920 0.960 0.920 rg 52 617 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 627.0 Tm (Homepage opens) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 627.0 Tm (Visit http://localhost:5173 after starting the Vite server.) Tj ET
+q 1.000 1.000 1.000 rg 52 583 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 605.0 Tm (Guest search) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 605.0 Tm (Search reads medicine and verified pharmacy rows through the) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 593.0 Tm (Java API.) Tj ET
+q 0.920 0.960 0.920 rg 52 549 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 571.0 Tm (Nearby search) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 571.0 Tm (Choose Use my location and allow the browser prompt. Search) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 559.0 Tm (begins at 5 km and can expand to 25 km.) Tj ET
+q 1.000 1.000 1.000 rg 52 515 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 537.0 Tm (Map mockup) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 537.0 Tm (The window below nearby cards is only a drawing; its pins and) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 525.0 Tm (route are not real.) Tj ET
+q 0.920 0.960 0.920 rg 52 481 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 503.0 Tm (Sign in / Register /) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 491.0 Tm (Order) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 503.0 Tm (These buttons show an explanation. Account pages and actual) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 491.0 Tm (orders have not been implemented yet.) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 466.0 Tm (Troubleshooting) Tj ET
+q 0.920 0.960 0.920 rg 52 415 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 437.0 Tm (mvn is not recognized) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 437.0 Tm (Install Maven, add its bin folder to your user Path, and) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 425.0 Tm (reopen the terminal.) Tj ET
+q 1.000 1.000 1.000 rg 52 381 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 403.0 Tm (Java is the wrong) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 391.0 Tm (version) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 403.0 Tm (Check java -version and mvn -version. Install JDK 25 and) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 391.0 Tm (reopen VS Code.) Tj ET
+q 0.920 0.960 0.920 rg 52 359 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 369.0 Tm (npm.ps1 is blocked) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 369.0 Tm (Use npm.cmd, for example npm.cmd install and npm.cmd run dev.) Tj ET
+q 1.000 1.000 1.000 rg 52 325 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 347.0 Tm (Database connection) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 335.0 Tm (fails) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 347.0 Tm (Check backend\\.env, the exact Supabase Session pooler) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 335.0 Tm (host/user/password, port 5432, and sslmode=require.) Tj ET
+q 0.920 0.960 0.920 rg 52 291 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 313.0 Tm (Nearby API returns 404) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 313.0 Tm (The backend may be an old process. Press Ctrl+C in its) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 301.0 Tm (terminal and run mvn spring-boot:run again.) Tj ET
+q 1.000 1.000 1.000 rg 52 257 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 279.0 Tm (Search returns no) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 267.0 Tm (results) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 279.0 Tm (An empty list can mean the API worked but the database has no) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 267.0 Tm (matching verified pharmacy or in-stock medicine yet.) Tj ET
+q 0.920 0.960 0.920 rg 52 223 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 245.0 Tm (Browser refuses location) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 245.0 Tm (Allow location for localhost. Location search needs browser) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 202.0 233.0 Tm (permission; text search does not.) Tj ET
+q 0.960 0.950 0.900 rg 52 166 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 203.0 Tm (If you need help) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 189.0 Tm (Copy the exact first error from the terminal and tell your teammate which command you ran. Do not include) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 177.0 Tm (your .env file, database password, or private connection string.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (7) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 5209 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 8.7 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 775.0 Tm (MEDIFIND  |  WINDOWS INSTALL AND RUN GUIDE) Tj ET
+BT /F2 21 Tf 0.100 0.140 0.110 rg 1 0 0 1 52.0 733.0 Tm (7. Official download and reference links) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 710.0 Tm (These are the official sources used for the setup instructions. Versions were checked 22 Nov 2026.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 52 695 m 560 695 l S Q
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 656.0 Tm (Download pages) Tj ET
+q 0.920 0.960 0.920 rg 52 605 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 627.0 Tm (Java 25 \(Eclipse) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 615.0 Tm (Temurin\)) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 627.0 Tm (https://adoptium.net/temurin/releases/) Tj ET
+q 1.000 1.000 1.000 rg 52 571 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 593.0 Tm (Temurin Windows MSI) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 581.0 Tm (steps) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 593.0 Tm (https://adoptium.net/installation/windows) Tj ET
+q 0.920 0.960 0.920 rg 52 549 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 559.0 Tm (Apache Maven downloads) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 559.0 Tm (https://maven.apache.org/download.cgi) Tj ET
+q 1.000 1.000 1.000 rg 52 515 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 537.0 Tm (Apache Maven install) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 525.0 Tm (guide) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 537.0 Tm (https://maven.apache.org/install.html) Tj ET
+q 0.920 0.960 0.920 rg 52 481 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 503.0 Tm (Node.js Windows) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 491.0 Tm (installer) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 503.0 Tm (https://nodejs.org/en/download/) Tj ET
+q 1.000 1.000 1.000 rg 52 459 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 469.0 Tm (VS Code download) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 469.0 Tm (https://code.visualstudio.com/download) Tj ET
+q 0.920 0.960 0.920 rg 52 425 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 447.0 Tm (Git for Windows) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 435.0 Tm (\(optional\)) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 447.0 Tm (https://git-scm.com/install/windows) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 410.0 Tm (Project and service references) Tj ET
+q 0.920 0.960 0.920 rg 52 371 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 381.0 Tm (Vite Node version needs) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 381.0 Tm (https://vite.dev/guide/) Tj ET
+q 1.000 1.000 1.000 rg 52 349 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 359.0 Tm (VS Code Java extensions) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 359.0 Tm (https://code.visualstudio.com/docs/java/extensions) Tj ET
+q 0.920 0.960 0.920 rg 52 315 508 34 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 337.0 Tm (Supabase PostgreSQL) Tj ET
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 325.0 Tm (connection) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 337.0 Tm (https://supabase.com/docs/guides/database/connecting-to-) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 325.0 Tm (postgres) Tj ET
+q 1.000 1.000 1.000 rg 52 293 508 22 re f Q
+BT /F2 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 303.0 Tm (Supabase PostGIS setup) Tj ET
+BT /F1 8.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 210.0 303.0 Tm (https://supabase.com/docs/guides/database/extensions/postgis) Tj ET
+BT /F2 12.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 52.0 278.0 Tm (Before you start coding) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 257.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 257.0 Tm (Run java -version, javac -version, mvn -version, node --version, and npm --version in a new) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 244.0 Tm (PowerShell terminal.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 228.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 228.0 Tm (Make sure backend\\.env has your own private connection URL and is not being shared.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 55.0 212.0 Tm (-) Tj ET
+BT /F1 9.2 Tf 0.100 0.140 0.110 rg 1 0 0 1 69.0 212.0 Tm (Keep one terminal running mvn spring-boot:run and another running npm.cmd run dev.) Tj ET
+q 0.920 0.960 0.920 rg 52 149 508 52 re f Q
+BT /F2 9 Tf 0.100 0.250 0.150 rg 1 0 0 1 63.0 186.0 Tm (Repository guide) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 172.0 Tm (The README.md at the repository root has the same basic run commands and explains the Flyway database) Tj ET
+BT /F1 8.4 Tf 0.100 0.140 0.110 rg 1 0 0 1 63.0 160.0 Tm (migration files.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 52 47 m 560 47 l S Q
+BT /F1 7.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 52.0 30.0 Tm (Windows setup guide | Official links checked 22 Nov 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 526.0 30.0 Tm (8) Tj ET
+endstream
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000163 00000 n 
+0000000260 00000 n 
+0000000362 00000 n 
+0000000457 00000 n 
+0000000603 00000 n 
+0000002389 00000 n 
+0000002535 00000 n 
+0000007922 00000 n 
+0000008070 00000 n 
+0000012441 00000 n 
+0000012589 00000 n 
+0000017033 00000 n 
+0000017181 00000 n 
+0000021806 00000 n 
+0000021954 00000 n 
+0000025879 00000 n 
+0000026027 00000 n 
+0000031658 00000 n 
+0000031806 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R /Info << /Title (MediFind System Setup Beginner's Guide) /Author (MediFind Team) >> >>
+startxref
+37067
+%%EOF
