@@ -20,8 +20,15 @@ MediFind is a system being built by a group to help customers discover medicines
 - **Frontend:** React Progressive Web App (PWA).
 - **Backend:** Java with Spring Boot. This is the team's final backend framework decision.
 - **Database:** PostgreSQL hosted on Supabase.
+- **Database changes:** Use Flyway migrations. Spring Boot applies pending, numbered SQL migrations at startup; never edit a migration that has already run.
 - **Location features:** Use the PostGIS extension for pharmacy and rider locations and nearby searches. Store points as geographic locations and use spatial indexes for location queries.
 - **Architecture:** Start as a modular monolith unless the team decides otherwise. Keep domain areas separated in code so they can evolve independently.
+- **Target market:** Ghana.
+- **Language:** English only.
+- **Authentication:** Handle authentication in the Java / Spring Boot backend, not with Supabase Auth. The specific security configuration has not yet been decided.
+- **Payments:** Paystack.
+- **Customer messaging:** Send email through the group's email account using an app password. Keep the app password in backend secrets; never commit it or expose it in the PWA.
+- **Roles:** Include a Super Admin role in addition to the roles described in the initial project materials.
 
 The supplied draw.io architecture diagram is design context. Where it specifies a conflicting implementation detail (for example, Node.js/TypeScript for the backend), this file records the team's final choice of Java with Spring Boot. Confirm other unsettled design details with the team rather than assuming every diagram element is an implementation requirement.
 
@@ -48,4 +55,4 @@ The supplied draw.io architecture diagram is design context. Where it specifies 
 
 ## Current repository state
 
-The repository contains the architecture diagram and a beginner-oriented PostgreSQL schema at `database/schema.sql`. The team has selected React for the PWA, Java with Spring Boot for the backend, and Supabase-hosted PostgreSQL with PostGIS for the database and location features. Frontend and backend code, build tools, and API contracts have not yet been established. Confirm team decisions before scaffolding those pieces.
+The repository contains a React/Vite PWA with a public landing page in `frontend/src/pages/LandingPage.jsx`, a Java/Spring Boot API in `backend/`, Flyway SQL migrations in `backend/src/main/resources/db/migration/`, a reference copy of the PostgreSQL schema at `database/schema.sql`, the architecture diagram, and project PDFs. Keep page components in `frontend/src/pages/`, shared interface components in `frontend/src/components/`, and reusable React hooks in `frontend/src/hooks/`. Guests can search medicines and verified pharmacies and request nearby results through the browser's location permission; nearby searches use PostGIS. Ordering requires an account, but registration, login, and order processing are still being built. Prescription uploads are not connected yet. The theme supports light and dark modes, follows the device preference until the visitor chooses a mode, and saves that choice in browser storage. Use the MediFind green (`#2f7047`) as the primary light-theme accent. The implementation uses Maven for the backend build. The team has selected React for the PWA, Java with Spring Boot for the backend and authentication, Supabase-hosted PostgreSQL with PostGIS, Flyway for database migrations, Paystack, and email messaging through an app password. API contracts and product features are still being built.

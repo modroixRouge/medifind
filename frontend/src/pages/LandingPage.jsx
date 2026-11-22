@@ -1,0 +1,551 @@
+import { useState } from 'react'
+import ThemeToggle from '../components/ThemeToggle.jsx'
+import {
+  findNearbyMedicines,
+  findNearbyPharmacies,
+  searchMedicines,
+  searchPharmacies,
+} from '../api.js'
+
+function PharmacyIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+      <path d="M5 27h22M8 27V9h16v18M12 9V5h8v4M12 15h8M16 11v8m-5 8v-4h4v4m3 0v-4h4v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function PrescriptionIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+      <path d="M10 4h9l6 6v18H10a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M19 4v7h6M12 17h10m-10 5h7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function DeliveryIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+      <path d="M4 9h15v14H4zM19 14h5l4 5v4h-9z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <circle cx="10" cy="24" r="2.5" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.7" />
+      <circle cx="23" cy="24" r="2.5" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M22 14v5h6" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function ShieldIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 19 6v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function LocationIllustration() {
+  return (
+    <div className="location-illustration" aria-hidden="true">
+      <svg className="illustration-map" viewBox="0 0 540 380" preserveAspectRatio="xMidYMid slice">
+        <path className="map-block" d="M0 0h170l24 47-41 39-6 67-76 28-31-42-40 4V0Z" />
+        <path className="map-block map-block-alt" d="m214 0 112 0 13 51 65 23-33 52-49 1-36 61-70-26-24-62 41-53-19-47Z" />
+        <path className="map-block" d="m421 0 119 0v129l-56 14-42-41-39-6 33-56-15-40Z" />
+        <path className="map-block map-block-alt" d="M0 183 82 165l42 52-11 51-61 30-52-31v-84Z" />
+        <path className="map-block" d="m153 183 74-28 61 23 27 66-42 52-77-13-51-38 8-62Z" />
+        <path className="map-block map-block-alt" d="m368 140 49 3 37 41 70-18 16 84-63 24-25 65-90-13-23-67 32-53-3-66Z" />
+        <path className="map-block" d="m0 281 53 17 60-28 46 38 38 0 15 72H0v-99Z" />
+        <path className="map-block map-block-alt" d="m228 306 44-34 58 12 31 55 70-12 28 53H214l14-74Z" />
+        <path className="map-road" d="M-15 98 111 129l96-41 85 33 96-18 172 57M49-20l42 138-9 99 73 99 17 87m119-425-13 120 52 83-23 93 62 114M456-14l-31 117 45 73-31 82 30 133" />
+        <path className="map-route" d="M118 243c36-53 78-75 131-65 49 10 63 62 108 58 35-3 49-32 76-51" />
+        <circle className="map-stop" cx="119" cy="243" r="7" />
+        <circle className="map-stop" cx="357" cy="236" r="7" />
+        <g className="map-pin" transform="translate(270 168)">
+          <path d="M0 33s24-24 24-39a24 24 0 1 0-48 0c0 15 24 39 24 39Z" />
+          <circle cx="0" cy="-7" r="8" />
+        </g>
+      </svg>
+
+      <div className="illustration-note note-one">Search nearby</div>
+      <div className="illustration-note note-two">Pharmacy options</div>
+      <div className="illustration-center-mark">+</div>
+    </div>
+  )
+}
+
+function NearbyMapPreview() {
+  return (
+    <div className="nearby-map-preview">
+      <div className="nearby-map-heading">
+        <div>
+          <h3>Map preview</h3>
+          <p>See where nearby pharmacies and your location could appear.</p>
+        </div>
+        <span className="map-preview-badge">Mockup · not live</span>
+      </div>
+
+      <div
+        className="nearby-map-canvas"
+        role="img"
+        aria-label="Illustration of a map with a customer location and two sample pharmacy markers. It does not show real places."
+      >
+        <svg className="nearby-map-drawing" viewBox="0 0 960 420" aria-hidden="true">
+          <rect width="960" height="420" className="map-land" />
+          <path className="map-area map-area-one" d="M20 22h234v120H20zM302 24h170v122H302zM529 21h190v133H529zM765 25h170v120H765z" />
+          <path className="map-area map-area-two" d="M22 190h205v184H22zM276 190h196v184H276zM527 191h198v184H527zM775 187h158v190H775z" />
+          <path className="map-preview-road" d="M0 166h960M0 391h960M268 0v420M498 0v420M746 0v420" />
+          <path className="map-preview-small-road" d="M0 70h960M0 300h960M115 0v420M390 0v420M620 0v420M850 0v420" />
+          <path className="map-preview-route" d="M345 274c55-75 120-80 181-23 46 43 91 38 137-24" />
+          <circle className="map-preview-route-point" cx="345" cy="274" r="8" />
+          <circle className="map-preview-route-point" cx="663" cy="227" r="8" />
+          <g className="map-preview-pharmacy-pin" transform="translate(350 165)">
+            <circle r="19" />
+            <path d="M0-9v18M-9 0h18" />
+          </g>
+          <g className="map-preview-pharmacy-pin" transform="translate(665 165)">
+            <circle r="19" />
+            <path d="M0-9v18M-9 0h18" />
+          </g>
+          <g className="map-preview-user-pin" transform="translate(345 274)">
+            <circle r="20" />
+            <circle r="7" />
+          </g>
+        </svg>
+
+        <div className="map-preview-place place-one">Sample pharmacy</div>
+        <div className="map-preview-place place-two">Sample pharmacy</div>
+        <div className="map-preview-place place-user">Your location</div>
+        <div className="map-preview-controls" aria-hidden="true">
+          <span>+</span>
+          <span>−</span>
+        </div>
+        <span className="map-preview-stamp">Illustrative locations</span>
+      </div>
+
+      <p className="map-preview-disclaimer">
+        This is a static mockup. It does not show real pharmacies, your current location, or navigation directions.
+      </p>
+    </div>
+  )
+}
+
+function LandingPage({ theme, onToggleTheme }) {
+  const [searchType, setSearchType] = useState('medicines')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState([])
+  const [searchMessage, setSearchMessage] = useState('')
+  const [isSearching, setIsSearching] = useState(false)
+  const [noticeType, setNoticeType] = useState('')
+  const [nearbyPharmacies, setNearbyPharmacies] = useState([])
+  const [nearbyMedicines, setNearbyMedicines] = useState([])
+  const [nearbyStatus, setNearbyStatus] = useState('idle')
+  const [nearbyMessage, setNearbyMessage] = useState('')
+
+  async function handleSearch(event) {
+    event.preventDefault()
+    const searchTerm = searchQuery.trim()
+
+    if (!searchTerm) {
+      setSearchResults([])
+      setSearchMessage('Enter a medicine or pharmacy name to search.')
+      return
+    }
+
+    setIsSearching(true)
+    setSearchMessage('')
+
+    try {
+      const results = searchType === 'medicines'
+        ? await searchMedicines(searchTerm)
+        : await searchPharmacies(searchTerm)
+
+      setSearchResults(results)
+      setSearchMessage(results.length === 0 ? 'No matching results were found. Try another search.' : '')
+    } catch (error) {
+      setSearchResults([])
+      setSearchMessage(error.message)
+    } finally {
+      setIsSearching(false)
+    }
+  }
+
+  function changeSearchType(nextType) {
+    setSearchType(nextType)
+    setSearchResults([])
+    setSearchMessage('')
+  }
+
+  // Ask for location only after the visitor chooses the nearby search button.
+  function findOptionsNearMe() {
+    if (!navigator.geolocation) {
+      setNearbyStatus('error')
+      setNearbyMessage('Location search is not supported by this browser.')
+      return
+    }
+
+    setNearbyStatus('loading')
+    setNearbyMessage('')
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords
+          const [pharmacies, medicines] = await Promise.all([
+            findNearbyPharmacies(latitude, longitude),
+            findNearbyMedicines(latitude, longitude),
+          ])
+
+          setNearbyPharmacies(pharmacies)
+          setNearbyMedicines(medicines)
+          const hasFartherResults = [...pharmacies, ...medicines]
+            .some((item) => item.distanceMeters > 5000)
+          const aNearbyListWasEmpty = pharmacies.length === 0 || medicines.length === 0
+
+          if (hasFartherResults || aNearbyListWasEmpty) {
+            setNearbyMessage('We checked up to 25 km for any list that had no results within 5 km.')
+          }
+          setNearbyStatus('success')
+        } catch (error) {
+          setNearbyStatus('error')
+          setNearbyMessage(error.message)
+        }
+      },
+      (error) => {
+        setNearbyStatus('error')
+        if (error.code === error.PERMISSION_DENIED) {
+          setNearbyMessage('Location permission was not given. You can still search by name above.')
+        } else {
+          setNearbyMessage('We could not get your location. Please try again or search by name above.')
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
+    )
+  }
+
+  function showAccountNotice() {
+    setNoticeType('account')
+  }
+
+  return (
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#top" aria-label="MediFind home">
+            <img src="/medifind-mark.svg" alt="" width="38" height="38" />
+            <span>MediFind</span>
+          </a>
+
+          <nav className="main-nav" aria-label="Main navigation">
+            <a href="#what-we-do">What we do</a>
+            <a href="#how-it-works">How it works</a>
+          </nav>
+
+          <div className="header-actions">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+            <button className="header-signin" type="button" onClick={showAccountNotice}>Sign in</button>
+            <button className="header-register" type="button" onClick={showAccountNotice}>Register</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section className="hero-section" id="top" aria-labelledby="hero-title">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Medicine access, designed for Ghana</p>
+              <h1 id="hero-title">Find medicines and pharmacies in Ghana.</h1>
+              <p className="hero-intro">
+                Search as a guest and explore verified pharmacies. Sign in or create an account when you are ready to order.
+              </p>
+
+              <div className="guest-search">
+                <p className="search-caption">Search freely. No account needed.</p>
+                <div className="search-type-controls" aria-label="Choose what to search">
+                  <button
+                    className={searchType === 'medicines' ? 'search-type active' : 'search-type'}
+                    type="button"
+                    aria-pressed={searchType === 'medicines'}
+                    onClick={() => changeSearchType('medicines')}
+                  >
+                    Medicines
+                  </button>
+                  <button
+                    className={searchType === 'pharmacies' ? 'search-type active' : 'search-type'}
+                    type="button"
+                    aria-pressed={searchType === 'pharmacies'}
+                    onClick={() => changeSearchType('pharmacies')}
+                  >
+                    Pharmacies
+                  </button>
+                </div>
+
+                <form className="search-form" onSubmit={handleSearch}>
+                  <label className="visually-hidden" htmlFor="catalog-search">
+                    {searchType === 'medicines' ? 'Medicine name' : 'Pharmacy name or area'}
+                  </label>
+                  <input
+                    id="catalog-search"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder={searchType === 'medicines' ? 'Medicine name, e.g. paracetamol' : 'Pharmacy name or area'}
+                  />
+                  <button className="search-submit" type="submit" disabled={isSearching}>
+                    {isSearching ? 'Searching…' : 'Search'}
+                  </button>
+                </form>
+                <p className="guest-search-note">An account is required to place an order.</p>
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <div className="visual-topline">
+                <span className="visual-kicker">A connected path to medicine</span>
+                <span className="preview-status"><span aria-hidden="true" />In development</span>
+              </div>
+
+              <LocationIllustration />
+
+              <div className="visual-caption">
+                <p>From finding a medicine to following its delivery.</p>
+                <span>A concept preview, not a live map</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {(searchMessage || searchResults.length > 0) && (
+          <section className="search-results-section" aria-labelledby="search-results-title" aria-live="polite">
+            <div className="content-width">
+              <h2 id="search-results-title">{searchType === 'medicines' ? 'Medicine results' : 'Pharmacy results'}</h2>
+              {searchMessage && <p className="search-feedback">{searchMessage}</p>}
+
+              {searchType === 'medicines' && searchResults.length > 0 && (
+                <div className="search-result-list">
+                  {searchResults.map((item) => (
+                    <article className="search-result-card" key={`${item.medicineId}-${item.pharmacyId}`}>
+                      <div>
+                        <h3>{item.brandName}{item.strength ? ` · ${item.strength}` : ''}</h3>
+                        {item.genericName && <p className="result-detail">Generic name: {item.genericName}</p>}
+                        <p className="result-detail">At {item.pharmacyName} · {item.pharmacyAddress}</p>
+                        <p className="result-detail">{item.availableQuantity} in stock at this pharmacy</p>
+                        {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
+                      </div>
+                      <div className="result-order">
+                        <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
+                        <button className="order-button" type="button" onClick={() => setNoticeType('order')}>
+                          Order
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {searchType === 'pharmacies' && searchResults.length > 0 && (
+                <div className="search-result-list">
+                  {searchResults.map((pharmacy) => (
+                    <article className="search-result-card pharmacy-result" key={pharmacy.pharmacyId}>
+                      <div>
+                        <h3>{pharmacy.name}</h3>
+                        <p className="result-detail">{pharmacy.address}</p>
+                      </div>
+                      <span className={pharmacy.open ? 'open-status is-open' : 'open-status'}>
+                        {pharmacy.open ? 'Open' : 'Currently closed'}
+                      </span>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <section className="nearby-section" aria-labelledby="nearby-title">
+          <div className="content-width">
+            <div className="nearby-heading">
+              <div>
+                <p className="eyebrow">Around you</p>
+                <h2 id="nearby-title">Medicines and pharmacies nearby</h2>
+                <p>Share your location to find verified pharmacies and available medicines. If nothing is found within 5 km, we search up to 25 km.</p>
+              </div>
+              <button className="nearby-button" type="button" onClick={findOptionsNearMe} disabled={nearbyStatus === 'loading'}>
+                {nearbyStatus === 'loading' ? 'Finding nearby options...' : 'Use my location'}
+              </button>
+            </div>
+
+            <p className="location-privacy-note">Your browser asks permission first. Your location is used for this nearby search and is not saved to your account.</p>
+            {nearbyMessage && <p className="nearby-feedback" role="status">{nearbyMessage}</p>}
+
+            {nearbyStatus === 'success' && (
+              <div className="nearby-grids">
+                <div>
+                  <h3>Pharmacies</h3>
+                  {nearbyPharmacies.length === 0 ? (
+                    <p className="nearby-empty">No verified pharmacies were found within 25 km.</p>
+                  ) : (
+                    <div className="nearby-card-grid">
+                      {nearbyPharmacies.map((pharmacy) => (
+                        <article className="nearby-card" key={pharmacy.pharmacyId}>
+                          <h4>{pharmacy.name}</h4>
+                          <p>{pharmacy.address}</p>
+                          <div className="nearby-card-footer">
+                            <span>{(pharmacy.distanceMeters / 1000).toFixed(1)} km away</span>
+                            <span className={pharmacy.open ? 'open-status is-open' : 'open-status'}>
+                              {pharmacy.open ? 'Open' : 'Closed'}
+                            </span>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <h3>Available medicines</h3>
+                  {nearbyMedicines.length === 0 ? (
+                    <p className="nearby-empty">No available medicines were found within 25 km.</p>
+                  ) : (
+                    <div className="nearby-card-grid">
+                      {nearbyMedicines.map((item) => (
+                        <article className="nearby-card" key={`${item.medicineId}-${item.pharmacyId}`}>
+                          <h4>{item.brandName}{item.strength ? ` · ${item.strength}` : ''}</h4>
+                          {item.genericName && <p>Generic name: {item.genericName}</p>}
+                          <p>{item.pharmacyName} · {(item.distanceMeters / 1000).toFixed(1)} km away</p>
+                          <div className="nearby-card-footer">
+                            <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
+                            <button className="small-order-button" type="button" onClick={() => setNoticeType('order')}>
+                              Order
+                            </button>
+                          </div>
+                          {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <NearbyMapPreview />
+          </div>
+        </section>
+
+        <section className="what-section" id="what-we-do" aria-labelledby="what-title">
+          <div className="content-width">
+            <div className="section-heading">
+              <p className="eyebrow">One connected service</p>
+              <h2 id="what-title">A little less searching. A little more certainty.</h2>
+              <p>MediFind is designed to make the steps between needing medicine and receiving it easier to follow.</p>
+            </div>
+
+            <div className="feature-list">
+              <article className="feature-item">
+                <div className="feature-icon"><PharmacyIcon /></div>
+                <h3>Find medicines and pharmacies</h3>
+                <p>Explore medicine information and pharmacy options near the area you choose.</p>
+              </article>
+              <article className="feature-item">
+                <div className="feature-icon"><PrescriptionIcon /></div>
+                <h3>Get prescription support</h3>
+                <p>For medicines that need a prescription, include it with your order for pharmacy review.</p>
+              </article>
+              <article className="feature-item">
+                <div className="feature-icon"><DeliveryIcon /></div>
+                <h3>Follow your delivery</h3>
+                <p>Keep order and delivery updates together, from the pharmacy to your door.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="how-section" id="how-it-works" aria-labelledby="how-title">
+          <div className="content-width how-layout">
+            <div className="section-heading how-heading">
+              <p className="eyebrow">The journey</p>
+              <h2 id="how-title">Three steps, one easier experience.</h2>
+              <p>These are the steps MediFind is being built to bring together.</p>
+            </div>
+
+            <div className="steps-list">
+              <article className="step-item">
+                <span className="step-number">01</span>
+                <div>
+                  <h3>Search in your area</h3>
+                  <p>Look for a medicine and choose an area or GhanaPost GPS address.</p>
+                </div>
+              </article>
+              <article className="step-item">
+                <span className="step-number">02</span>
+                <div>
+                  <h3>Choose a pharmacy</h3>
+                  <p>Review pharmacy details and follow prescription steps when needed.</p>
+                </div>
+              </article>
+              <article className="step-item">
+                <span className="step-number">03</span>
+                <div>
+                  <h3>Receive delivery updates</h3>
+                  <p>Keep track of your order as it moves from the pharmacy to you.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="privacy-section" aria-labelledby="privacy-title">
+          <div className="privacy-inner">
+            <div className="privacy-icon"><ShieldIcon /></div>
+            <div>
+              <p className="eyebrow">Built with care</p>
+              <h2 id="privacy-title">Health details deserve care.</h2>
+              <p>
+                Search terms are sent to MediFind to find matching catalogue entries. You do not need an account to search, and this page does not upload prescription files.
+              </p>
+            </div>
+            <a className="privacy-action" href="#top">Back to the beginning</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <a className="brand footer-brand" href="#top" aria-label="MediFind home">
+            <img src="/medifind-mark.svg" alt="" width="32" height="32" />
+            <span>MediFind</span>
+          </a>
+          <p>Medicine discovery and delivery for Ghana.</p>
+          <a href="#what-we-do">What we do</a>
+        </div>
+        <div className="footer-note">MediFind is in development. Accounts, ordering, and delivery workflows are not live yet.</div>
+      </footer>
+
+      {noticeType && (
+        <div className="account-notice-backdrop" role="presentation" onMouseDown={() => setNoticeType('')}>
+          <section
+            className="account-notice"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="account-notice-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <p className="eyebrow">{noticeType === 'order' ? 'Account needed' : 'Coming soon'}</p>
+            <h2 id="account-notice-title">
+              {noticeType === 'order' ? 'Sign in or register to order.' : 'Sign in and registration pages are not ready yet.'}
+            </h2>
+            <p>
+              {noticeType === 'order'
+                ? 'You can search MediFind as a guest. To place an order, you will need to sign in or create an account. Those pages are still being built.'
+                : 'The Sign in and Register buttons are here for the planned account flow. Their pages will be added later.'}
+            </p>
+            <button className="order-button" type="button" onClick={() => setNoticeType('')}>Got it</button>
+          </section>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default LandingPage

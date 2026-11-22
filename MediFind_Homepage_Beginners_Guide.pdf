@@ -1,0 +1,561 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1688 >>
+stream
+q 0.980 0.980 0.950 rg 0 0 612 792 re f Q
+q 0.100 0.250 0.150 rg 0 390 612 402 re f Q
+q 0.540 0.780 0.570 rg 54 675 46 5 re f Q
+BT /F2 10 Tf 0.780 0.900 0.790 rg 1 0 0 1 54.0 644.0 Tm (A FRIENDLY WALK THROUGH THE CODE) Tj ET
+BT /F2 38 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 575.0 Tm (MediFind) Tj ET
+BT /F2 24 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 528.0 Tm (Homepage Beginner's Guide) Tj ET
+BT /F1 12 Tf 0.910 0.950 0.900 rg 1 0 0 1 54.0 484.0 Tm (How the page works and talks to the backend) Tj ET
+BT /F1 10 Tf 0.800 0.910 0.810 rg 1 0 0 1 54.0 445.0 Tm (React + Spring Boot + PostgreSQL + PostGIS) Tj ET
+q 1.000 1.000 1.000 rg 0.840 0.880 0.840 RG 0.8 w 54 251 504 92 re B Q
+BT /F2 12 Tf 0.100 0.250 0.150 rg 1 0 0 1 70.0 318.0 Tm (What this guide explains) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 70.0 295.0 Tm (Guest search, nearby results, location permission, API calls,) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 70.0 279.0 Tm (the Java controller, database tables, and the features that) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 70.0 263.0 Tm (are still only placeholders.) Tj ET
+BT /F1 10 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 204.0 Tm (Written for teammates who are new to React and Spring Boot.) Tj ET
+BT /F1 9 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 185.0 Tm (The source-code paths in this PDF are relative to the repository root.) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 40.0 Tm (MediFind project guide) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5859 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (1. The big picture) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (A simple chain connects what a visitor does to the database answer.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 54 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 60.0 597.0 Tm (Visitor) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 60.0 577.0 Tm (clicks or) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 60.0 565.0 Tm (types) Tj ET
+q 0.180 0.440 0.280 RG 1.5 w 128 582 m 136 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 133 585 m 136 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 133 579 m 136 582 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 139 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 145.0 597.0 Tm (LandingPage.jsx) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 145.0 577.0 Tm (React) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 145.0 565.0 Tm (component) Tj ET
+q 0.180 0.440 0.280 RG 1.5 w 213 582 m 221 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 218 585 m 221 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 218 579 m 221 582 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 224 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 230.0 597.0 Tm (api.js) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 230.0 577.0 Tm (makes a web) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 230.0 565.0 Tm (request) Tj ET
+q 0.180 0.440 0.280 RG 1.5 w 298 582 m 306 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 303 585 m 306 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 303 579 m 306 582 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 309 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 315.0 597.0 Tm (HTTP GET) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 315.0 577.0 Tm (carries search) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 315.0 565.0 Tm (words or GPS) Tj ET
+q 0.180 0.440 0.280 RG 1.5 w 383 582 m 391 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 388 585 m 391 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 388 579 m 391 582 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 394 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 400.0 597.0 Tm (CatalogController) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 400.0 577.0 Tm (Java API) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 400.0 565.0 Tm (route) Tj ET
+q 0.180 0.440 0.280 RG 1.5 w 468 582 m 476 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 473 585 m 476 582 l S Q
+q 0.180 0.440 0.280 RG 1.5 w 473 579 m 476 582 l S Q
+q 0.920 0.960 0.920 rg 0.840 0.880 0.840 RG 0.8 w 479 546 72 73 re B Q
+BT /F2 7.4 Tf 0.100 0.250 0.150 rg 1 0 0 1 485.0 597.0 Tm (PostgreSQL) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 485.0 577.0 Tm (finds rows and) Tj ET
+BT /F1 7.3 Tf 0.100 0.140 0.110 rg 1 0 0 1 485.0 565.0 Tm (returns JSON) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 520.0 Tm (In plain English) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 499.0 Tm (The browser shows the homepage. When a visitor searches or asks for nearby options, React sends) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 484.5 Tm (an HTTP request to the Spring Boot API. The Java controller asks PostgreSQL for matching rows,) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 470.0 Tm (then Spring sends the answer back as JSON. React turns that JSON into result cards.) Tj ET
+q 0.920 0.960 0.920 rg 54 400.5 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 440.5 Tm (A helpful picture) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 425.5 Tm (React is the shop window. The API is the worker who takes the request to the stock room.) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 412.5 Tm (PostgreSQL is the stock room list. JSON is the answer the worker brings back.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 378.5 Tm (Words used in this guide) Tj ET
+q 0.920 0.960 0.920 rg 54 336.5 504 25 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 348.5 Tm (Component) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 348.5 Tm (A React function that describes a part of the screen.) Tj ET
+q 1.000 1.000 1.000 rg 54 298.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 323.5 Tm (State) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 323.5 Tm (Values React remembers while the page is open, such as the) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 310.5 Tm (search text or results.) Tj ET
+q 0.920 0.960 0.920 rg 54 260.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 285.5 Tm (API endpoint) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 285.5 Tm (A web address the frontend calls to ask the backend for one) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 272.5 Tm (kind of data.) Tj ET
+q 1.000 1.000 1.000 rg 54 222.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 247.5 Tm (JSON) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 247.5 Tm (A text format used to send named values between frontend and) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 234.5 Tm (backend.) Tj ET
+q 0.920 0.960 0.920 rg 54 184.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 209.5 Tm (Database query) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 209.5 Tm (A SQL instruction that asks PostgreSQL to find or calculate) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 196.5 Tm (information.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5322 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (2. How the frontend is organized) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (Start at the application entry point, then follow the page and its small helpers.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (The startup files) Tj ET
+q 0.920 0.960 0.920 rg 54 602 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 627.0 Tm (frontend/src/main.jsx) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 627.0 Tm (Starts React, displays App, imports the styles, and registers) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 614.0 Tm (the PWA service worker.) Tj ET
+q 1.000 1.000 1.000 rg 54 564 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 589.0 Tm (frontend/src/App.jsx) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 589.0 Tm (Calls useTheme\(\) and gives the theme and theme-toggle function) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 576.0 Tm (to LandingPage.) Tj ET
+q 0.920 0.960 0.920 rg 54 526 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 551.0 Tm (frontend/src/pages/Landin) Tj ET
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 538.0 Tm (gPage.jsx) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 551.0 Tm (Contains the homepage, its search fields, result cards, nearby) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 538.0 Tm (section, and account notices.) Tj ET
+q 1.000 1.000 1.000 rg 54 488 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 513.0 Tm (frontend/src/api.js) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 513.0 Tm (Builds URLs, sends fetch requests to Java, checks for errors,) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 500.0 Tm (and reads JSON replies.) Tj ET
+q 0.920 0.960 0.920 rg 54 450 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 475.0 Tm (frontend/src/style.css) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 475.0 Tm (Controls the look, responsive layout, dark mode colors, and) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 462.0 Tm (sticky navigation.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 435.0 Tm (LandingPage component: its main jobs) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 414.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 414.0 Tm (useState\(...\) remembers values like medicines vs pharmacies, the typed search, search results,) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 400.5 Tm (loading status, location results, and which notice to show.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 384.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 384.0 Tm (handleSearch\(event\) runs when the search form is submitted. It checks the text and calls the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 370.5 Tm (matching API helper.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 354.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 354.0 Tm (changeSearchType\(nextType\) switches between medicine search and pharmacy search, and clears old) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 340.5 Tm (results.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 324.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 324.0 Tm (findOptionsNearMe\(\) asks the browser for location only after the visitor clicks the nearby) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 310.5 Tm (button.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 294.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 294.0 Tm (The JSX below these functions describes the buttons, forms, headings, and cards that React) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 280.5 Tm (places on screen.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 259.0 Tm (Small visual components) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 238.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 238.0 Tm (ThemeToggle.jsx is the light/dark button. LocationIllustration is a decorative hero) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 224.5 Tm (illustration.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 208.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 208.0 Tm (NearbyMapPreview is a static drawing. Its sample pins and route are not based on real pharmacy) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 194.5 Tm (coordinates.) Tj ET
+q 0.920 0.960 0.920 rg 54 128.0 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 168.0 Tm (CSS colors) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 153.0 Tm (style.css defines green and neutral colors as variables. The dark theme changes those variables) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 140.0 Tm (when the HTML root gets data-theme='dark'.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4868 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (3. Guest medicine and pharmacy search) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (Searching is public. It does not create an account or place an order.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (What happens after the visitor clicks Search) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 636.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 636.0 Tm (The form calls handleSearch\(event\). event.preventDefault\(\) stops the browser from reloading the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 622.5 Tm (whole page.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 606.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 606.0 Tm (The page trims spaces from the search text. If it is empty, it displays a helpful message) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 592.5 Tm (instead of sending a request.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 576.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 576.0 Tm (The selected tab decides whether React calls searchMedicines\(text\) or searchPharmacies\(text\) in) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 562.5 Tm (api.js.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 546.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 546.0 Tm (api.js adds the search text to a URL, for example /api/catalog/medicines?query=paracetamol, and) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 532.5 Tm (calls fetch\(\).) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 516.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 516.0 Tm (If the backend returns an error, api.js throws a friendly error. Otherwise it converts the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 502.5 Tm (response body from JSON into JavaScript values.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 486.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 486.0 Tm (LandingPage maps each result into a card. map\(\) means 'repeat this card layout for each item in) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 472.5 Tm (the list'.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 451.0 Tm (The matching Java routes) Tj ET
+q 0.920 0.960 0.920 rg 54 396.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 421.0 Tm (GET /api/catalog/medicine) Tj ET
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 408.0 Tm (s?query=...) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 421.0 Tm (Finds active medicine entries that have available, unexpired) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 408.0 Tm (stock at verified pharmacies. Matches brand or generic name.) Tj ET
+q 1.000 1.000 1.000 rg 54 358.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 383.0 Tm (GET /api/catalog/pharmaci) Tj ET
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 370.0 Tm (es?query=...) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 383.0 Tm (Finds verified pharmacies whose name or address contains the) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 370.0 Tm (search text.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 343.0 Tm (Why SQL uses question marks) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 322.0 Tm (CatalogController uses JdbcTemplate and SQL placeholders \(?\) for the search words. Spring) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 307.5 Tm (supplies the words separately from the SQL command. This is a safer way to handle user text) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 293.0 Tm (than joining the text directly into the SQL.) Tj ET
+q 0.920 0.960 0.920 rg 54 241.5 504 36 re f Q
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 263.5 Tm (String searchPattern = "%" + searchTerm + "%";) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 252.5 Tm (return jdbcTemplate.query\(sql, rowMapper, searchPattern, searchPattern\);) Tj ET
+q 0.920 0.960 0.920 rg 54 176.5 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 216.5 Tm (No fake listings) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 201.5 Tm (If PostgreSQL has no matching records, the API returns an empty list. The homepage then shows a) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 188.5 Tm (no-results message; it does not invent sample medicines or pharmacies.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 4658 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (4. Nearby results and PostGIS) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (The visitor decides whether to share location. The page does not ask as soon as it opens.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (From the location button to two lists) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 636.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 636.0 Tm (findOptionsNearMe\(\) checks whether browser geolocation is available, then requests the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 622.5 Tm (visitor's permission.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 606.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 606.0 Tm (After permission, the browser supplies latitude and longitude. React calls both nearby API) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 592.5 Tm (helpers at the same time with Promise.all\(\).) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 576.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 576.0 Tm (Each request starts at 5,000 metres \(5 km\). Each backend list expands on its own to 25,000) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 562.5 Tm (metres if its 5 km result is empty.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 546.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 546.0 Tm (The nearby cards display pharmacy details, stock, prices, and distance. The frontend changes) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 532.5 Tm (metres to kilometres for display.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 511.0 Tm (What PostGIS contributes) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 490.0 Tm (PostgreSQL stores each pharmacy location as a geographic point. PostGIS adds distance functions) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 475.5 Tm (so the API can ask which points are inside a radius and how far each one is from the visitor.) Tj ET
+q 0.920 0.960 0.920 rg 54 413.0 504 47 re f Q
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 446.0 Tm (ST_MakePoint\(longitude, latitude\)) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 435.0 Tm (ST_DWithin\(pharmacy.location, visitor_location, radius_meters\)) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 424.0 Tm (ST_Distance\(pharmacy.location, visitor_location\)) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 398.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 398.0 Tm (A map point is longitude first, then latitude. This order matters when ST_MakePoint creates the) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 384.5 Tm (visitor's point.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 368.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 368.0 Tm (ST_DWithin checks whether the pharmacy is inside the radius. The location column has a GiST) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 354.5 Tm (spatial index to help these checks scale.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 338.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 338.0 Tm (For medicine lists, a SQL CTE named available_stock sums quantities from unexpired inventory) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 324.5 Tm (batches before the results are returned.) Tj ET
+q 0.920 0.960 0.920 rg 54 258.0 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 298.0 Tm (Location privacy) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 283.0 Tm (The browser asks before sharing. The current backend uses the coordinates for these requests and) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 270.0 Tm (does not save them as a customer address.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 236.0 Tm (Example request) Tj ET
+q 0.920 0.960 0.920 rg 54 183.0 504 36 re f Q
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 205.0 Tm (GET /api/catalog/nearby/pharmacies?latitude=5.60&longitude=-0.20&radiusMeters=5000) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 194.0 Tm (GET /api/catalog/nearby/medicines?latitude=5.60&longitude=-0.20&radiusMeters=5000) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 5) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 5215 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (5. The Java controller) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (CatalogController.java connects HTTP requests to SQL queries and response objects.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (How to read the class) Tj ET
+q 0.920 0.960 0.920 rg 54 602 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 627.0 Tm (@RestController) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 627.0 Tm (Tells Spring that this Java class handles web requests and) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 614.0 Tm (returns response data.) Tj ET
+q 1.000 1.000 1.000 rg 54 564 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 589.0 Tm (@RequestMapping\('/api/cat) Tj ET
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 576.0 Tm (alog'\)) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 589.0 Tm (Adds this shared starting path before each route in the class.) Tj ET
+q 0.920 0.960 0.920 rg 54 539 504 25 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 551.0 Tm (@GetMapping\('/medicines'\)) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 551.0 Tm (Connects a GET web request to the searchMedicines method.) Tj ET
+q 1.000 1.000 1.000 rg 54 501 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 526.0 Tm (JdbcTemplate) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 526.0 Tm (A Spring helper that runs SQL and turns each returned row into) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 513.0 Tm (a Java object.) Tj ET
+q 0.920 0.960 0.920 rg 54 463 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 488.0 Tm (record) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 488.0 Tm (A short Java data class. Spring serializes its named fields) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 475.0 Tm (into JSON for React.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 448.0 Tm (Methods worth knowing) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 427.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 427.0 Tm (searchMedicines\(query\) cleans the search text, runs SQL, and returns MedicineSearchResult) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 413.5 Tm (entries.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 397.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 397.0 Tm (searchPharmacies\(query\) returns PharmacySearchResult entries for verified pharmacies.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 380.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 380.5 Tm (findNearbyPharmacies\(...\) and findNearbyMedicines\(...\) validate coordinates, try 5 km, then) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 367.0 Tm (call a private query method at 25 km if needed.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 350.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 350.5 Tm (queryNearbyPharmacies\(...\) and queryNearbyMedicines\(...\) contain the PostGIS SQL and convert) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 337.0 Tm (database rows into result records.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 320.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 320.5 Tm (checkCoordinates\(...\) prevents invalid latitude or longitude values. Invalid coordinates) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 307.0 Tm (receive HTTP 400 \(Bad Request\).) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 290.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 290.5 Tm (makeSearchTerm\(...\) trims whitespace and limits long text to 100 characters.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 269.0 Tm (The response records) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 248.0 Tm (MedicineSearchResult, PharmacySearchResult, NearbyMedicineResult, and NearbyPharmacyResult are) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 233.5 Tm (response shapes. Their names become JSON properties such as brandName, pharmacyAddress, price,) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 219.0 Tm (and distanceMeters. The frontend reads those same names.) Tj ET
+q 0.950 0.960 0.920 rg 54 136.5 504 69 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 189.5 Tm (HTTP status basics) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 174.5 Tm (200 means the request worked. 400 means the request values were invalid. 404 means Spring did not) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 161.5 Tm (find a route. 500 usually means the server hit a problem while processing a route, such as a) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 148.5 Tm (database or SQL error.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 6) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3875 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (6. Accounts, ordering, themes, and the map) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (The guide distinguishes working page behavior from unfinished account and map features.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (Sign in, Register, and Order buttons) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 636.0 Tm (The Sign in and Register buttons call showAccountNotice\(\). The Order buttons set the notice) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 621.5 Tm (type to 'order'. The page then shows a message explaining that an account will be required.) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 607.0 Tm (This repository does not yet contain the sign-in page, registration page, Spring Security) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 592.5 Tm (setup, or order workflow. The buttons do not authenticate anyone or submit an order.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 568.0 Tm (Light and dark mode) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 547.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 547.0 Tm (App.jsx calls useTheme\(\) from frontend/src/hooks/useTheme.js.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 530.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 530.5 Tm (getSavedTheme\(\) looks for 'medifind-theme' in browser localStorage. If there is no saved) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 517.0 Tm (choice, getSystemTheme\(\) checks the device setting.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 500.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 500.5 Tm (toggleTheme\(\) switches between light and dark and tries to save that choice. The page keeps) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 487.0 Tm (working for the current visit if storage is unavailable.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 470.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 470.5 Tm (An effect writes data-theme on the HTML root. style.css sees that value and changes CSS color) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 457.0 Tm (variables.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 435.5 Tm (The map window is only a mockup) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 414.5 Tm (NearbyMapPreview in LandingPage.jsx draws an illustrative map with two example pharmacy pins, a) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 400.0 Tm (user marker, and a dotted sample route. It is not connected to location results. It does not) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 385.5 Tm (show real locations, support zoom, or provide directions. The nearby results above it are real) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 371.0 Tm (API results when the database has data.) Tj ET
+q 0.920 0.960 0.920 rg 54 288.5 504 69 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 341.5 Tm (PWA note) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 326.5 Tm (vite.config.js defines the MediFind install name, icons, and theme color. main.jsx registers a) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 313.5 Tm (service worker so the built app shell can open offline. Searching still needs the running backend) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 300.5 Tm (and database.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 7) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 5062 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (7. Database tables used by the homepage) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (Most of the full MediFind schema is not needed for public catalogue search.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+q 0.920 0.960 0.920 rg 54 628 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 653.0 Tm (pharmacy) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 653.0 Tm (Name, address, verification_status, is_open, and the PostGIS) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 640.0 Tm (location point.) Tj ET
+q 1.000 1.000 1.000 rg 54 590 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 615.0 Tm (medicine) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 615.0 Tm (Brand name, generic name, strength, and whether a prescription) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 602.0 Tm (is required.) Tj ET
+q 0.920 0.960 0.920 rg 54 552 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 577.0 Tm (pharmacy_inventory) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 577.0 Tm (Connects a medicine to a pharmacy and stores its price and) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 564.0 Tm (availability flag.) Tj ET
+q 1.000 1.000 1.000 rg 54 514 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 539.0 Tm (inventory_batch) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 539.0 Tm (Stores quantities and expiry dates. Search ignores expired or) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 526.0 Tm (empty batches.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 499.0 Tm (Why some rows do not appear) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 478.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 478.0 Tm (Only medicine rows marked active can appear.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 461.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 461.5 Tm (The pharmacy must be marked verified. New pharmacies default to pending in the schema.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 445.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 445.0 Tm (The pharmacy inventory item must be available, and at least one stock batch must have quantity) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 431.5 Tm (above zero and not be expired.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 415.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 415.0 Tm (Nearby results also require a pharmacy location. The user-provided coordinates are checked) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 401.5 Tm (against the pharmacy's point.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 380.0 Tm (Database and setup files) Tj ET
+q 0.920 0.960 0.920 rg 54 325.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 350.0 Tm (V1__create_initial_schema) Tj ET
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 337.0 Tm (.sql) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 350.0 Tm (Flyway migration that creates the pharmacy, medicine,) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 337.0 Tm (inventory, and PostGIS location tables.) Tj ET
+q 1.000 1.000 1.000 rg 54 287.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 312.0 Tm (application.properties) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 312.0 Tm (Sets port 8080, reads SUPABASE_DB_URL, and turns on Flyway) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 299.0 Tm (migrations.) Tj ET
+q 0.920 0.960 0.920 rg 54 249.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 274.0 Tm (WebConfig.java) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 274.0 Tm (Allows the local frontend at http://localhost:5173 to call) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 261.0 Tm (/api routes during development.) Tj ET
+q 1.000 1.000 1.000 rg 54 211.0 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 236.0 Tm (MediFindApplication.java) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 236.0 Tm (Starts Spring Boot and scans classes inside the com.medifind) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 223.0 Tm (package.) Tj ET
+q 0.920 0.960 0.920 rg 54 151.0 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 191.0 Tm (Changing an old migration) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 176.0 Tm (If V1 already ran in a shared database, do not edit it to add a change. Create the next numbered) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 163.0 Tm (Flyway migration instead.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 8) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 4785 >>
+stream
+q 0.180 0.440 0.280 rg 0 764 612 28 re f Q
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.0 775.0 Tm (MEDIFIND  |  HOMEPAGE BEGINNER'S GUIDE) Tj ET
+BT /F2 22 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 733.0 Tm (8. Run it and understand common problems) Tj ET
+BT /F1 9.5 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 710.0 Tm (Use this checklist when the page shows errors or empty results.) Tj ET
+q 0.840 0.880 0.840 RG 1 w 54 695 m 558 695 l S Q
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 657.0 Tm (Local startup) Tj ET
+q 0.920 0.960 0.920 rg 54 571 504 69 re f Q
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 626.0 Tm (# Terminal 1: from the backend folder) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 615.0 Tm (mvn spring-boot:run) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 604.0 Tm () Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 593.0 Tm (# Terminal 2: from the frontend folder) Tj ET
+BT /F3 8.2 Tf 0.100 0.250 0.150 rg 1 0 0 1 64.0 582.0 Tm (npm.cmd run dev) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 556.0 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 556.0 Tm (The frontend normally runs on http://localhost:5173 and the backend on http://localhost:8080.) Tj ET
+BT /F2 10 Tf 0.180 0.440 0.280 rg 1 0 0 1 58.0 539.5 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 539.5 Tm (frontend/.env can set VITE_API_BASE_URL if the API uses a different address. Otherwise api.js) Tj ET
+BT /F1 9.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 73.0 526.0 Tm (uses localhost:8080.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 504.5 Tm (Quick error guide) Tj ET
+q 0.920 0.960 0.920 rg 54 449.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 474.5 Tm (404 Not Found) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 474.5 Tm (The running Java program may be old. Stop it with Ctrl+C and) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 461.5 Tm (run mvn spring-boot:run again from backend.) Tj ET
+q 1.000 1.000 1.000 rg 54 411.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 436.5 Tm (Empty list / no results) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 436.5 Tm (The route worked, but the database has no matching verified) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 423.5 Tm (pharmacy or available stock inside the searched area.) Tj ET
+q 0.920 0.960 0.920 rg 54 360.5 504 51 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 398.5 Tm (500 server error) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 398.5 Tm (Read the backend terminal. Check the Supabase connection,) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 385.5 Tm (enabled PostGIS extension, SQL error, and pharmacy location) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 372.5 Tm (data.) Tj ET
+q 1.000 1.000 1.000 rg 54 322.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 347.5 Tm (Browser location denied) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 347.5 Tm (The visitor declined permission or browser location is) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 334.5 Tm (unavailable. Name search still works.) Tj ET
+q 0.920 0.960 0.920 rg 54 284.5 504 38 re f Q
+BT /F2 8.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 62.0 309.5 Tm (Blocked by CORS) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 309.5 Tm (WebConfig currently allows localhost:5173 only. The) Tj ET
+BT /F1 8.5 Tf 0.100 0.140 0.110 rg 1 0 0 1 199.0 296.5 Tm (development frontend must use that origin.) Tj ET
+BT /F2 13 Tf 0.100 0.250 0.150 rg 1 0 0 1 54.0 269.5 Tm (A good reading order) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 248.5 Tm (Start with LandingPage.jsx, then follow the matching helper in api.js, then read) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 234.0 Tm (CatalogController.java. For the nearby data, compare its query with) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 219.5 Tm (V1__create_initial_schema.sql. For themes, read App.jsx, useTheme.js, ThemeToggle.jsx, and the) Tj ET
+BT /F1 10 Tf 0.100 0.140 0.110 rg 1 0 0 1 54.0 205.0 Tm (theme rules in style.css.) Tj ET
+q 0.920 0.960 0.920 rg 54 135.5 504 56 re f Q
+BT /F2 9.5 Tf 0.100 0.250 0.150 rg 1 0 0 1 66.0 175.5 Tm (Remember) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 160.5 Tm (The homepage is the public starting point. Guests may search. A registered account will be) Tj ET
+BT /F1 8.8 Tf 0.100 0.140 0.110 rg 1 0 0 1 66.0 147.5 Tm (required to place orders, but account and order features are not implemented yet.) Tj ET
+q 0.840 0.880 0.840 RG 0.7 w 54 48 m 558 48 l S Q
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 54.0 31.0 Tm (Based on the MediFind repository code | November 2026) Tj ET
+BT /F1 8 Tf 0.320 0.370 0.330 rg 1 0 0 1 520.0 31.0 Tm (Page 9) Tj ET
+endstream
+endobj
+xref
+0 24
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000170 00000 n 
+0000000267 00000 n 
+0000000369 00000 n 
+0000000464 00000 n 
+0000000610 00000 n 
+0000002349 00000 n 
+0000002495 00000 n 
+0000008405 00000 n 
+0000008553 00000 n 
+0000013927 00000 n 
+0000014075 00000 n 
+0000018995 00000 n 
+0000019143 00000 n 
+0000023853 00000 n 
+0000024001 00000 n 
+0000029268 00000 n 
+0000029416 00000 n 
+0000033343 00000 n 
+0000033491 00000 n 
+0000038605 00000 n 
+0000038753 00000 n 
+trailer
+<< /Size 24 /Root 1 0 R /Info << /Title (MediFind Homepage Beginner's Guide) /Author (MediFind Team) >> >>
+startxref
+43590
+%%EOF

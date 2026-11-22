@@ -1,1 +1,85 @@
-# medifind
+# MediFind
+
+MediFind is a Ghana-focused medicine discovery and delivery platform. The group is building it as a React Progressive Web App (PWA) with a Java / Spring Boot backend and PostgreSQL on Supabase.
+
+## Repository layout
+
+- `frontend/` - React PWA built with Vite.
+- `backend/` - Java / Spring Boot REST API built with Maven.
+- `database/schema.sql` - readable reference copy of the database schema.
+- `backend/src/main/resources/db/migration/` - Flyway migrations run automatically by the backend.
+- `MediFind_Database_Schema_Guide.pdf` - beginner-friendly explanation of the tables and relationships.
+- `MediFind_Homepage_Beginners_Guide.pdf` - beginner-friendly explanation of the homepage and its backend connection.
+- `MediFind Platform Architecture Summary.pdf` - the original project idea.
+- `MediFind_Project_Overview.pdf` - a companion project overview.
+
+## What is implemented so far
+
+- The PWA includes a responsive public landing page in `frontend/src/pages/` and can cache its built app shell for offline opening.
+- Visitors can switch between light and dark themes. MediFind remembers their choice and otherwise follows their device setting.
+- Guests can search active medicines with available stock and verified pharmacies. They can also choose to share their location to see nearby results within 5 km. If either nearby list is empty, that search expands to 25 km. Nearby lookups use PostGIS. Results come from the Spring Boot API and PostgreSQL database; no sample results are shown.
+- Ordering requires an account. Registration, sign-in, and order processing are still being built.
+- Prescription uploads are not connected yet.
+- The Spring Boot API has a basic `/api/health` endpoint.
+- The PWA has a button that checks whether the local backend is reachable.
+
+Authentication, payment processing, email sending, and MediFind workflows have not been implemented yet. The backend database connection is configured through a private `.env` file or the `SUPABASE_DB_URL` environment variable.
+
+## Start the frontend
+
+Install Node.js and npm, then open a terminal in the `frontend` folder and run:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the local address printed by Vite (normally `http://localhost:5173`). The `.cmd` form also works when PowerShell blocks the `npm.ps1` script.
+
+To build the PWA files for production:
+
+```powershell
+npm.cmd run build
+```
+
+## Start the backend
+
+Install Java 25 or newer and Maven 3.9 or newer. Open a terminal in the `backend` folder and run:
+
+```powershell
+mvn spring-boot:run
+```
+
+The API starts at `http://localhost:8080`. On startup, Flyway applies any database migrations that have not run yet. Check `http://localhost:8080/api/health` to see whether the API is running, and `http://localhost:8080/api/health/database` to check its database connection.
+
+### Connect the backend to Supabase and create the schema
+
+1. In the Supabase dashboard, open your project and select **Connect**. Copy the **Session pooler** connection string in the **JDBC** format. The session pooler is suitable for IPv4-only networks.
+2. In the `backend` folder, copy the example environment file to make your private file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+3. Open `backend/.env` and replace the example `SUPABASE_DB_URL` value with the JDBC connection string from Supabase, including your database password and `sslmode=require`. If your password has reserved characters such as `&`, `#`, `?`, or spaces, URL-encode those characters. Keep the real `.env` file private; Git ignores it.
+
+4. Start the backend from the `backend` folder:
+
+```powershell
+mvn spring-boot:run
+```
+
+5. Open `http://localhost:8080/api/health/database`. On first startup, Flyway records baseline version `0` for existing Supabase objects, then runs `backend/src/main/resources/db/migration/V1__create_initial_schema.sql` to create MediFind's tables. Version 0 is below V1, so it does not skip the initial migration. Flyway records completed migrations in `flyway_schema_history` and does not run them again on later starts.
+
+Spring Boot loads the private `.env` file at startup. The committed `.env.example` is only a template and contains no real credentials. The old `database/schema.sql` is kept as a reference copy; the migration file is the one Flyway executes.
+
+### Add a future database change
+
+Create a new SQL file in `backend/src/main/resources/db/migration/` with the next number, for example `V2__add_pharmacy_description.sql`. Put only the new SQL change in that file. When the backend next starts, Flyway applies V2 once. Never edit a migration that has already run; add a new numbered migration instead.
+
+## Beginner-friendly development notes
+
+- Keep frontend screens and backend business rules in their own folders.
+- Add a feature in small steps and keep names clear.
+- Ask the group before changing an idea or requirement from the original project materials.
+- Do not put passwords, Paystack keys, or the email app password in frontend files or commit them to the repository.

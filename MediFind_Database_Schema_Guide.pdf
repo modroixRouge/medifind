@@ -1,0 +1,743 @@
+%PDF-1.4
+% MediFind beginner guide
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1480 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.000 0.550 0.530 rg 0.00 0.00 14.00 841.89 re f Q
+q 0.000 0.550 0.530 rg 54.00 690.00 82.00 5.00 re f Q
+0.720 0.850 0.910 rg BT /F2 10.00 Tf 1 0 0 1 54.00 657.00 Tm (MEDIFIND  /  TEAM LEARNING GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F2 32.00 Tf 1 0 0 1 54.00 570.00 Tm (Understanding the) Tj ET
+1.000 1.000 1.000 rg BT /F2 32.00 Tf 1 0 0 1 54.00 526.00 Tm (database schema) Tj ET
+0.750 0.840 0.900 rg BT /F1 14.00 Tf 1 0 0 1 56.00 476.00 Tm (A friendly guide for first-time database learners) Tj ET
+q 0.280 0.400 0.520 rg 54.00 360.00 450.00 1.00 re f Q
+1.000 1.000 1.000 rg BT /F2 14.00 Tf 1 0 0 1 56.00 328.00 Tm (What is inside) Tj ET
+0.850 0.900 0.940 rg BT /F1 11.00 Tf 1 0 0 1 62.00 297.00 Tm (- How tables, IDs, and relationships work) Tj ET
+0.850 0.900 0.940 rg BT /F1 11.00 Tf 1 0 0 1 62.00 272.00 Tm (- What MediFind stores in its 30 tables) Tj ET
+0.850 0.900 0.940 rg BT /F1 11.00 Tf 1 0 0 1 62.00 247.00 Tm (- How pharmacy, prescription, order, and delivery data connect) Tj ET
+0.850 0.900 0.940 rg BT /F1 11.00 Tf 1 0 0 1 62.00 222.00 Tm (- How map locations and Flyway migrations fit in) Tj ET
+0.680 0.780 0.860 rg BT /F1 9.00 Tf 1 0 0 1 56.00 92.00 Tm (Based on the current V1 Flyway migration in this repository.) Tj ET
+0.680 0.780 0.860 rg BT /F1 9.00 Tf 1 0 0 1 56.00 75.00 Tm (Plain language first. SQL names are kept as they appear in the code.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 4339 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (START HERE) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 2) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (Start with the big idea) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (A database is a set of connected tables. Each table keeps one kind of information.) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 718.89 Tm (Think of a table like a spreadsheet tab. Each row is one thing, and each column is one detail) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 704.89 Tm (about that thing. For example, one row in users is one sign-in account; its columns store that) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 690.89 Tm (account's email, phone, and password hash.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 606.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 606.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 659.89 Tm (Table) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 646.89 Tm (A named collection of similar records. MediFind has tables for users, pharmacies, medicines,) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 635.39 Tm (orders, payments, and more.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 622.89 Tm (Useful fields: users, pharmacy, medicine, orders) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 545.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 545.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 586.89 Tm (Row) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 573.89 Tm (One saved record in a table. One row in pharmacy could represent one pharmacy branch.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 561.39 Tm (Useful fields: A particular row has one id value) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 472.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 472.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 525.39 Tm (Column) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 512.39 Tm (One kind of detail stored for each row. The email column stores an account email; created_at stores) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 500.89 Tm (when a row was added.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 488.39 Tm (Useful fields: email, price, order_status, created_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 410.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 410.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 452.39 Tm (ID / primary key) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 439.39 Tm (The id is the row's unique number. Other tables use it to point back to this row.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 426.89 Tm (Useful fields: id SERIAL PRIMARY KEY) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 337.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 337.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 390.89 Tm (Foreign key) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 377.89 Tm (A column that points to an id in another table. It links related rows and helps prevent references) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 366.39 Tm (to records that do not exist.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 353.89 Tm (Useful fields: customer_id REFERENCES customer\(id\)) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 329.89 Tm (SIMPLE EXAMPLE) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 314.89 Tm (A pharmacy row has id 12. A pharmacy_inventory row with pharmacy_id 12 means that medicine and) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 300.89 Tm (price belong to that pharmacy. The number 12 is the link between the rows.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5288 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (READING TABLE DEFINITIONS) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 3) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (Common SQL words in this schema) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (You do not need to memorize these. Use this page when a line looks unfamiliar.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 665.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 665.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (SERIAL) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (PostgreSQL automatically chooses the next whole number for a new id.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 681.39 Tm (Useful fields: id SERIAL) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 603.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 603.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 645.39 Tm (PRIMARY KEY) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 632.39 Tm (Marks the column that uniquely identifies each row. In this schema, that is usually id.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 619.89 Tm (Useful fields: PRIMARY KEY) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 542.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 542.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 583.89 Tm (REFERENCES) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 570.89 Tm (Connects a column to a row in another table. It is also called a foreign key.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 558.39 Tm (Useful fields: REFERENCES orders\(id\)) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 480.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 480.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 522.39 Tm (NOT NULL) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 509.39 Tm (This detail must be supplied when a new row is saved.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 496.89 Tm (Useful fields: name VARCHAR\(200\) NOT NULL) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 419.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 419.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 460.89 Tm (UNIQUE) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 447.89 Tm (PostgreSQL rejects a duplicate value, or duplicate combination of values.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 435.39 Tm (Useful fields: UNIQUE \(pharmacy_id, medicine_id\)) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 357.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 357.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 399.39 Tm (DEFAULT) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 386.39 Tm (A starting value used when the app does not provide one.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 373.89 Tm (Useful fields: is_active BOOLEAN DEFAULT TRUE) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 296.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 296.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 337.89 Tm (BOOLEAN) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 324.89 Tm (A yes/no value: TRUE or FALSE.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 312.39 Tm (Useful fields: is_open, is_active, is_default) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 234.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 234.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 276.39 Tm (DATE, TIME, TIMESTAMP) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 263.39 Tm (DATE is a calendar date; TIME is a time of day; TIMESTAMP stores a date and time.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 250.89 Tm (Useful fields: date_of_birth, opens_at, created_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 173.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 173.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 214.89 Tm (DECIMAL\(10, 2\)) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 201.89 Tm (A number stored with two digits after the decimal point, useful for money amounts.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 189.39 Tm (Useful fields: price, subtotal, delivery_fee, amount) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.20 Tf 1 0 0 1 39.00 165.39 Tm (Important: IF NOT EXISTS prevents an error when a named table or index already exists. It does not add a) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.20 Tf 1 0 0 1 39.00 152.39 Tm (missing column or change an existing table. Flyway migrations handle later changes.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3549 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (HOW RECORDS CONNECT) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 4) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (MediFind data, as a simple map) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (The arrows mean one row points to another row using its ID.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 718.89 Tm (PEOPLE AND PHARMACY WORK) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 703.89 Tm (users -> customer -> customer_address) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 689.89 Tm (users -> pharmacy_staff -> pharmacy) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 675.89 Tm (users -> rider) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 661.89 Tm (users -> user_role -> roles) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 642.89 Tm (MEDICINE AND STOCK) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 627.89 Tm (medicine_category -> medicine -> pharmacy_inventory <- pharmacy) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 613.89 Tm (pharmacy_inventory -> inventory_batch) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 594.89 Tm (PRESCRIPTION AND ORDERING) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 579.89 Tm (customer -> prescription -> prescription_review <- pharmacy_staff) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 565.89 Tm (customer -> cart -> cart_item -> pharmacy_inventory) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 551.89 Tm (customer -> orders -> order_item -> pharmacy_inventory) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 532.89 Tm (PAYMENT AND DELIVERY) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 517.89 Tm (orders -> payment -> financial_ledger) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 503.89 Tm (orders -> deliveries -> delivery_assignment <- rider) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 489.89 Tm (deliveries -> delivery_proof) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 475.89 Tm (deliveries -> rider_earning) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 391.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 391.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 444.89 Tm (The important pattern) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 431.89 Tm (A customer does not copy all pharmacy, medicine, and rider details into every record. Instead, rows) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 420.39 Tm (store IDs that point to those records. This keeps the information connected.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 407.89 Tm (Useful fields: For example, orders.customer_id points to customer.id) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.30 Tf 1 0 0 1 39.00 383.89 Tm (In the current design, each order is for one pharmacy. The cart is also created for one pharmacy, so) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.30 Tf 1 0 0 1 39.00 370.89 Tm (medicines from different pharmacies are handled in separate carts/orders.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 5742 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (ACCOUNTS AND PHARMACIES) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 5) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (1. Accounts and pharmacy records) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (These tables describe who can use MediFind and which pharmacy or rider they work with.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 653.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 653.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (users - sign-in accounts) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (One row per account. It stores contact details and a password hash. The app must store a secure) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (hash, never the original password.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 669.89 Tm (Useful fields: id, email, phone, password_hash, full_name, is_active) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 580.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 580.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 633.89 Tm (roles - named permissions groups) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (Lists role names such as customer, pharmacist, rider, admin, or Super Admin. The app decides what) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 609.39 Tm (each role is allowed to do.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 596.89 Tm (Useful fields: role_name, role_description) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 507.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 507.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 560.89 Tm (user_role - roles assigned to accounts) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (Joins users to roles. A user can have multiple roles. UNIQUE\(user_id, role_id\) prevents assigning) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 536.39 Tm (the same role twice to one user.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 523.89 Tm (Useful fields: user_id, role_id, assigned_at, assigned_by) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 434.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 434.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 487.89 Tm (customer - customer-specific details) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (Adds customer information linked to a sign-in account. The date of birth is optional. The current) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 463.39 Tm (schema does not collect gender.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 450.89 Tm (Useful fields: user_id, date_of_birth) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 361.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 361.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 414.89 Tm (customer_address - saved delivery addresses) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 401.89 Tm (A customer can save more than one address. A map location can be stored alongside the written) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 390.39 Tm (address.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 377.89 Tm (Useful fields: customer_id, address_line, digital_address, location, is_default) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 288.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 288.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 341.89 Tm (pharmacy - pharmacy branch details) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 328.89 Tm (Stores the name, license number, address, map point, verification status, and current open flag for) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 317.39 Tm (a pharmacy.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 304.89 Tm (Useful fields: license_number, location, verification_status, is_open) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 215.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 215.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 268.89 Tm (pharmacy_staff - staff at a branch) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 255.89 Tm (Connects a user account to a pharmacy. The unique pair prevents the same account being added to the) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 244.39 Tm (same pharmacy twice.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 231.89 Tm (Useful fields: pharmacy_id, user_id, staff_role, council_registration_number, is_verified) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 154.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 154.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 195.89 Tm (pharmacy_hours - opening schedule) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 182.89 Tm (Stores one row per pharmacy per day. In this schema, Sunday is day 0 and Saturday is day 6.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 170.39 Tm (Useful fields: day_of_week, opens_at, closes_at, is_closed) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3854 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (CATALOGUE AND STOCK) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 6) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (2. Medicines, prices, and stock) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (The shared medicine description is separate from what each pharmacy sells and has available.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 665.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 665.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (medicine_category - browse categories) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (Groups medicines so customers can browse the catalogue by category.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 681.39 Tm (Useful fields: name, description) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 592.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 592.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 645.39 Tm (medicine - shared medicine information) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 632.39 Tm (Stores general medicine details. Pharmacy-specific price and availability are stored in) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (pharmacy_inventory.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 608.39 Tm (Useful fields: brand_name, generic_name, strength, prescription_required, is_active) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 519.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 519.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 572.39 Tm (pharmacy_inventory - a pharmacy listing) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 559.39 Tm (Links one medicine to one pharmacy and stores that pharmacy's price and availability. The) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (pharmacy/medicine pair is unique.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 535.39 Tm (Useful fields: pharmacy_id, medicine_id, price, is_available) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 446.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 446.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 499.39 Tm (inventory_batch - dated stock batches) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 486.39 Tm (Tracks stock by batch because batches can have different expiry dates. Available stock can be) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (calculated by adding batch quantities.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 462.39 Tm (Useful fields: inventory_id, batch_number, expiry_date, quantity) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 373.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 373.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 426.39 Tm (stock_movement - stock changes) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 413.39 Tm (Records additions, sales, returns, and corrections. A negative change_quantity can represent stock) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 401.89 Tm (leaving, depending on the app rules.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 389.39 Tm (Useful fields: inventory_id, batch_id, change_quantity, movement_type, order_id) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 3327 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (PRESCRIPTIONS AND CARTS) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 7) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (3. Prescriptions and shopping carts) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (Prescription files are stored outside PostgreSQL; the database keeps their private storage keys and review history.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 653.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 653.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (prescription - uploaded prescription record) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (Connects a customer to a prescription file and its status. file_storage_key identifies the private) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (file; the file itself is not saved in this table.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 669.89 Tm (Useful fields: customer_id, file_storage_key, doctor_name, prescription_status, uploaded_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 580.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 580.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 633.89 Tm (prescription_review - pharmacist decisions) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (Stores each review decision and its notes. It links the decision to the prescription and pharmacy) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 609.39 Tm (staff member.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 596.89 Tm (Useful fields: prescription_id, pharmacy_staff_id, decision, notes, reviewed_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 519.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 519.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 560.89 Tm (cart - a customer's cart for one pharmacy) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (Stores the customer, pharmacy, cart status, and last update time.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 535.39 Tm (Useful fields: customer_id, pharmacy_id, cart_status, updated_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 446.39 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 446.39 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 499.39 Tm (cart_item - medicines requested in a cart) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 486.39 Tm (Each row points to a pharmacy inventory listing and gives the requested quantity. A cart cannot) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (contain duplicate rows for the same inventory item.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 462.39 Tm (Useful fields: cart_id, inventory_id, quantity) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 4125 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (ORDERS AND PAYMENTS) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 8) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (4. Orders and money records) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (An order saves what the customer bought and records attempts to pay and how funds are split.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 653.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 653.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (orders - the order summary) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (One row is one customer order from one pharmacy. It stores status and the subtotal, delivery fee,) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (and total.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 669.89 Tm (Useful fields: customer_id, pharmacy_id, prescription_id, order_status, subtotal, delivery_fee, total) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 580.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 580.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 633.89 Tm (order_item - items purchased) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (Stores each medicine and quantity in an order. medicine_name and price_each are copied so the old) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 609.39 Tm (order remains understandable if the listing changes later.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 596.89 Tm (Useful fields: order_id, inventory_id, batch_id, medicine_name, quantity, price_each) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 507.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 507.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 560.89 Tm (payment - payment attempts) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (There can be multiple attempts for an order, such as an unsuccessful attempt followed by a) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 536.39 Tm (successful one. provider_reference links to the payment provider reference.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 523.89 Tm (Useful fields: order_id, provider, payment_method, payment_status, amount, provider_reference) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 434.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 434.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 487.89 Tm (financial_ledger - payment allocation) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (Records what amount is due to the pharmacy, rider, or MediFind. The CHECK rule requires exactly one) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 463.39 Tm (destination for each row.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 450.89 Tm (Useful fields: payment_id, entry_type, pharmacy_id, rider_id, is_platform_entry, amount, settled_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 361.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 361.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 414.89 Tm (What this does not store) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 401.89 Tm (The payment table does not contain card numbers or mobile money PINs. Those sensitive payment) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 390.39 Tm (details must stay with the payment provider.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 377.89 Tm (Useful fields: Use Paystack references for payment tracking) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 4651 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (RIDERS AND DELIVERY) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 9) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (5. Riders and delivery records) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (Delivery information links an order, a customer address, a rider, and proof of handover.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 653.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 653.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (rider - rider profile) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (Connects a rider profile to a sign-in account and stores verification and account status.) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (current_location is a map point updated while online or delivering.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 669.89 Tm (Useful fields: user_id, rider_type, verification_status, account_status, current_location) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 580.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 580.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 633.89 Tm (rider_document - verification files) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (Stores a private storage key for each rider document, its type, review status, and optional expiry) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 609.39 Tm (date.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 596.89 Tm (Useful fields: rider_id, document_type, file_storage_key, verification_status, expires_on) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 507.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 507.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 560.89 Tm (deliveries - delivery for an order) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (Stores delivery status and estimated distance. Each order can have at most one delivery because) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 536.39 Tm (order_id is UNIQUE.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 523.89 Tm (Useful fields: order_id, destination_address_id, delivery_status, estimated_distance_km) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 434.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 434.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 487.89 Tm (delivery_assignment - rider offers) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (Each row records one delivery offer to one rider. Multiple rows can preserve declined or timed-out) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 463.39 Tm (offers.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 450.89 Tm (Useful fields: delivery_id, rider_id, delivery_assignment_status, offered_at, responded_at) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 361.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 361.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 414.89 Tm (delivery_proof - handover evidence) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 401.89 Tm (Stores a hash of the one-time code, confirmation time, optional handover location, and optional) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 390.39 Tm (photo storage key. It never stores the code itself.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 377.89 Tm (Useful fields: delivery_id, otp_hash, confirmed_at, handover_location, photo_storage_key) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 300.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 300.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 341.89 Tm (rider_earning - rider delivery pay) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 328.89 Tm (Stores the base fee, distance bonus, total rider pay, and payout status for a delivery.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 316.39 Tm (Useful fields: rider_id, delivery_id, base_delivery_fee, distance_bonus, net_rider_pay, payout_status) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2589 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (SUPPORT AND RECORDS) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 10) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (6. Reminders, support, and audit trail) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (These tables cover customer reminders, requests for help, and records of important system actions.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 665.39 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 665.39 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (medication_reminder - customer reminders) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (Stores the medicine or medicine name, schedule, date range, and whether a reminder is active.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 681.39 Tm (Useful fields: customer_id, medicine_id, medicine_name, dosage_schedule, reminder_start_date, reminder_end_date) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 603.89 523.28 57.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 603.89 4.00 57.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 645.39 Tm (support_ticket - requests for help) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 632.39 Tm (Connects a question to the person who raised it and optionally to a related order.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 619.89 Tm (Useful fields: requester_user_id, related_order_id, category, ticket_status) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 530.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 530.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 583.89 Tm (system_audit_log - important actions) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 570.89 Tm (Records who performed an action and a description. Do not put passwords, payment secrets, or) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 559.39 Tm (prescription contents in the description.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 546.89 Tm (Useful fields: actor_user_id, user_action, action_description, created_at) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 4850 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (LOCATIONS AND PRIVACY) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 11) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (Location data and PostGIS) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (PostGIS is a PostgreSQL add-on that understands map points and distances.) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 718.89 Tm (A location column in this schema uses geography\(POINT, 4326\). POINT means one map point. 4326) Tj ET
+0.120 0.170 0.230 rg BT /F1 10.00 Tf 1 0 0 1 39.00 704.89 Tm (identifies the common GPS coordinate system used for latitude and longitude on Earth.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 620.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 620.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 673.89 Tm (Coordinate order matters) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 660.89 Tm (When creating a point in PostGIS, give longitude first and latitude second. For example, the) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 649.39 Tm (example point in the schema is written as longitude -0.1870, then latitude 5.6037.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 636.89 Tm (Useful fields: POINT\(longitude, latitude\)) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 537.89 523.28 79.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 537.89 4.00 79.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 600.89 Tm (Where locations are stored) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 587.89 Tm (Pharmacy location is required. A customer address location, rider current location, and delivery) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 576.39 Tm (handover location can be empty when not yet provided.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 563.89 Tm (Useful fields: pharmacy.location; customer_address.location; rider.current_location;) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 553.89 Tm (delivery_proof.handover_location) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 464.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 464.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 517.89 Tm (Spatial indexes) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 504.89 Tm (The schema creates GiST indexes for pharmacy locations, customer address locations, and rider) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 493.39 Tm (current locations. An index helps PostgreSQL find nearby points faster as data grows.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 480.89 Tm (Useful fields: pharmacies_location_index; customer_addresses_location_index; riders_current_location_index) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 456.89 Tm (PRIVACY REMINDERS) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 441.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 441.89 Tm (Location data can reveal where a customer or rider lives or travels. Only collect and expose it) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 428.89 Tm (when the feature needs it.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 412.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 412.89 Tm (Prescription and rider document files belong in private file storage. Store only the protected) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 399.89 Tm (storage key in PostgreSQL.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 383.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 383.89 Tm (The password_hash column must hold a secure password hash, never a readable password.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 367.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 367.89 Tm (Keep the backend .env file and database password private; never put them in the React frontend) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 354.89 Tm (or commit them.) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.20 Tf 1 0 0 1 39.00 338.89 Tm (MediFind is a medicine marketplace and delivery system. The current database does not include a gender) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.20 Tf 1 0 0 1 39.00 325.89 Tm (field. Add sensitive profile details only when the team identifies a specific need for them.) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 4499 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (ONE ORDER FROM START TO FINISH) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 12) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (Example: a customer buys medicine) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (This walkthrough follows the IDs from the first saved account to the delivery.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 663.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 663.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (1. Account) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (A sign-in account is saved in users. Its id is used by customer to attach customer-specific) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (information.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 600.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 600.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 643.89 Tm (2. Address) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 630.89 Tm (The customer saves a delivery address in customer_address. That row has its own id and points back) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 619.39 Tm (to the customer.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 537.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 537.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 580.89 Tm (3. Catalogue) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 567.89 Tm (A pharmacy has a pharmacy_inventory row for a medicine. That row connects pharmacy and medicine and) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 556.39 Tm (supplies the price.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 474.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 474.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 517.89 Tm (4. Cart) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 504.89 Tm (The customer creates a cart for that pharmacy. A cart_item points to pharmacy_inventory and stores) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 493.39 Tm (the quantity.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 411.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 411.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 454.89 Tm (5. Order) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 441.89 Tm (At checkout, the app creates an orders row and one or more order_item rows. The order item keeps a) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 430.39 Tm (copy of the name and price at purchase time.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 348.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 348.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 391.89 Tm (6. Payment) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 378.89 Tm (A payment row records an attempt and the Paystack reference. If successful, financial_ledger rows) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 367.39 Tm (record the intended allocations.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 285.89 523.28 59.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 285.89 4.00 59.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 328.89 Tm (7. Delivery) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 315.89 Tm (A deliveries row points to the selected customer_address. delivery_assignment records rider offers,) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 304.39 Tm (and delivery_proof records confirmation.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 234.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 234.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 265.89 Tm (8. Rider pay) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 252.89 Tm (A rider_earning row records the delivery pay and whether it has been paid out.) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 4557 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (FLYWAY AND FUTURE CHANGES) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 13) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (How Flyway keeps the database updated) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (Flyway applies numbered SQL files when the Spring Boot backend starts.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 653.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 653.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (First setup: V1) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (V1__create_initial_schema.sql contains the initial tables and PostGIS setup. On the first start,) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 682.39 Tm (Flyway applies V1 and records that it ran in flyway_schema_history.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 669.89 Tm (Useful fields: backend/src/main/resources/db/migration/) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 580.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 580.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 633.89 Tm (Later change: V2, V3, ...) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 620.89 Tm (For a new column or table, add a new file such as V2__add_pharmacy_description.sql. Flyway applies) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 609.39 Tm (it at the next backend start, then records it.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 596.89 Tm (Useful fields: V1__name.sql, V2__name.sql, V3__name.sql) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 507.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 507.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 560.89 Tm (Never rewrite history) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 547.89 Tm (Once a migration has run on a shared database, do not edit it. Create the next numbered migration.) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 536.39 Tm (This lets every teammate apply changes in the same order.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 523.89 Tm (Useful fields: One migration file = one saved database change) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 434.89 523.28 69.00 re B Q
+q 0.000 0.550 0.530 rg 36.00 434.89 4.00 69.00 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 487.89 Tm (IF NOT EXISTS is not an updater) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 474.89 Tm (It skips creating an object that is already there. It will not change an existing column. Use a new) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 463.39 Tm (migration with ALTER TABLE when the structure needs to change.) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.10 Tf 1 0 0 1 50.00 450.89 Tm (Useful fields: Example future change: ALTER TABLE ... ADD COLUMN ...) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 39.00 426.89 Tm (The backend and database must be able to connect during startup for Flyway to run. If a migration has) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 39.00 413.89 Tm (a SQL error, startup will report the failed migration; fix the cause before continuing.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.00 Tf 1 0 0 1 39.00 395.89 Tm (THE CURRENT FILES) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 380.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 380.89 Tm (V1 migration: backend/src/main/resources/db/migration/V1__create_initial_schema.sql) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 364.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 364.89 Tm (Readable reference copy: database/schema.sql. Flyway executes the V1 migration, not this) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 351.89 Tm (reference file.) Tj ET
+0.000 0.550 0.530 rg BT /F2 9.50 Tf 1 0 0 1 44.00 335.89 Tm (-) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.50 Tf 1 0 0 1 58.00 335.89 Tm (Private connection settings: backend/.env. Never share this file or commit it.) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 5081 >>
+stream
+q 0.950 0.970 0.985 rg 0.00 0.00 595.28 841.89 re f Q
+q 0.080 0.160 0.280 rg 0.00 784.89 595.28 57.00 re f Q
+0.730 0.840 0.910 rg BT /F2 9.00 Tf 1 0 0 1 35.00 806.89 Tm (MEDIFIND  /  DATABASE GUIDE) Tj ET
+1.000 1.000 1.000 rg BT /F1 9.00 Tf 1 0 0 1 35.00 790.89 Tm (QUICK GLOSSARY) Tj ET
+q 0.850 0.890 0.930 rg 35.00 38.00 525.28 0.80 re f Q
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 35.00 23.00 Tm (MediFind  |  Beginner-friendly schema guide) Tj ET
+0.320 0.390 0.470 rg BT /F1 8.00 Tf 1 0 0 1 520.28 23.00 Tm (Page 14) Tj ET
+0.080 0.160 0.280 rg BT /F2 20.00 Tf 1 0 0 1 37.00 759.89 Tm (Quick glossary) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 38.00 736.89 Tm (Short translations for words you will see in the schema or backend code.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 675.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 675.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 706.89 Tm (Database) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 693.89 Tm (The organized place where the system saves information.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 623.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 623.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 655.39 Tm (Schema) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 642.39 Tm (The plan that describes the database tables and how they connect.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 572.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 572.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 603.89 Tm (Record) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 590.89 Tm (One row in a table.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 520.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 520.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 552.39 Tm (Primary key) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 539.39 Tm (The unique ID for one row.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 469.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 469.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 500.89 Tm (Foreign key) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 487.89 Tm (An ID column that points to a related row in another table.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 417.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 417.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 449.39 Tm (Constraint) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 436.39 Tm (A rule PostgreSQL checks before accepting saved information.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 366.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 366.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 397.89 Tm (Index) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 384.89 Tm (A lookup structure that helps PostgreSQL find rows faster.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 314.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 314.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 346.39 Tm (Migration) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 333.39 Tm (A numbered SQL change that updates the database in a tracked order.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 263.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 263.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 294.89 Tm (PostGIS) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 281.89 Tm (The PostgreSQL add-on used here for map locations and distance searches.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 211.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 211.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 243.39 Tm (Password hash) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 230.39 Tm (A one-way protected form of a password used for login verification.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 160.39 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 160.39 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 191.89 Tm (Storage key) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 178.89 Tm (A reference to a private file saved outside the database.) Tj ET
+q 1.000 1.000 1.000 rg 0.850 0.890 0.930 RG 0.7 w 36.00 108.89 523.28 47.50 re B Q
+q 0.000 0.550 0.530 rg 36.00 108.89 4.00 47.50 re f Q
+0.130 0.330 0.520 rg BT /F2 11.00 Tf 1 0 0 1 50.00 140.39 Tm (Nullable) Tj ET
+0.120 0.170 0.230 rg BT /F1 9.20 Tf 1 0 0 1 50.00 127.39 Tm (A column may be left empty for that row.) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 39.00 100.89 Tm (Beginner tip: follow the REFERENCES clause whenever you see an unfamiliar *_id field. It tells you) Tj ET
+0.320 0.390 0.470 rg BT /F1 9.50 Tf 1 0 0 1 39.00 87.89 Tm (which table that ID belongs to.) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 31 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R] /Count 14 >>
+endobj
+32 0 obj
+<< /Type /Catalog /Pages 31 0 R >>
+endobj
+xref
+0 33
+0000000000 65535 f 
+0000000035 00000 n 
+0000000132 00000 n 
+0000000234 00000 n 
+0000001766 00000 n 
+0000001909 00000 n 
+0000006300 00000 n 
+0000006443 00000 n 
+0000011783 00000 n 
+0000011926 00000 n 
+0000015527 00000 n 
+0000015671 00000 n 
+0000021466 00000 n 
+0000021611 00000 n 
+0000025518 00000 n 
+0000025663 00000 n 
+0000029043 00000 n 
+0000029188 00000 n 
+0000033366 00000 n 
+0000033511 00000 n 
+0000038215 00000 n 
+0000038360 00000 n 
+0000041002 00000 n 
+0000041147 00000 n 
+0000046050 00000 n 
+0000046195 00000 n 
+0000050747 00000 n 
+0000050892 00000 n 
+0000055502 00000 n 
+0000055647 00000 n 
+0000060781 00000 n 
+0000060926 00000 n 
+0000061074 00000 n 
+trailer
+<< /Size 33 /Root 32 0 R >>
+startxref
+61125
+%%EOF
