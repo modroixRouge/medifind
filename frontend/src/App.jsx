@@ -1,10 +1,17 @@
 import LandingPage from './pages/LandingPage.jsx'
 import { useTheme } from './hooks/useTheme.js'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import CustomerDashboardPage from './pages/CustomerDashboardPage.jsx'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
 
-  return <LandingPage theme={theme} onToggleTheme={toggleTheme} />
+  const pageProps = { theme, onToggleTheme: toggleTheme }
+  if (window.location.pathname === '/login') return <LoginPage {...pageProps} />
+  if (window.location.pathname === '/register') return <RegisterPage {...pageProps} />
+  if (window.location.pathname === '/customer/dashboard') return <CustomerDashboardPage {...pageProps} />
+  return <LandingPage {...pageProps} />
 }
 
 export default App

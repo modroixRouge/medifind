@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import {
   findNearbyMedicines,
   findNearbyPharmacies,
+  getCurrentAccount,
+  logoutAccount,
   searchMedicines,
   searchPharmacies,
 } from '../api.js'
@@ -136,10 +138,20 @@ function LandingPage({ theme, onToggleTheme }) {
   const [searchMessage, setSearchMessage] = useState('')
   const [isSearching, setIsSearching] = useState(false)
   const [noticeType, setNoticeType] = useState('')
+  const [signOutMessage, setSignOutMessage] = useState('')
+  const [account, setAccount] = useState(null)
+  const [accountLoaded, setAccountLoaded] = useState(false)
   const [nearbyPharmacies, setNearbyPharmacies] = useState([])
   const [nearbyMedicines, setNearbyMedicines] = useState([])
   const [nearbyStatus, setNearbyStatus] = useState('idle')
   const [nearbyMessage, setNearbyMessage] = useState('')
+
+  useEffect(() => {
+    getCurrentAccount()
+      .then(setAccount)
+      .catch(() => setAccount(null))
+      .finally(() => setAccountLoaded(true))
+  }, [])
 
   async function handleSearch(event) {
     event.preventDefault()
@@ -175,8 +187,39 @@ function LandingPage({ theme, onToggleTheme }) {
     setSearchMessage('')
   }
 
-  // Ask for location only after the visitor chooses the nearby search button.
+  async function loadNearbyOptions(latitude, longitude) {
+    try {
+      const [pharmacies, medicines] = await Promise.all([
+        findNearbyPharmacies(latitude, longitude),
+        findNearbyMedicines(latitude, longitude),
+      ])
+
+      setNearbyPharmacies(pharmacies)
+      setNearbyMedicines(medicines)
+      const hasFartherResults = [...pharmacies, ...medicines]
+        .some((item) => item.distanceMeters > 5000)
+      const aNearbyListWasEmpty = pharmacies.length === 0 || medicines.length === 0
+
+      if (hasFartherResults || aNearbyListWasEmpty) {
+        setNearbyMessage('We checked up to 25 km for any list that had no results within 5 km.')
+      }
+      setNearbyStatus('success')
+    } catch (error) {
+      setNearbyStatus('error')
+      setNearbyMessage(error.message)
+    }
+  }
+
+  // Signed-in customers search from their saved default location.
+  // Guests can still choose their current location for a one-time search.
   function findOptionsNearMe() {
+    if (account?.latitude != null && account?.longitude != null) {
+      setNearbyStatus('loading')
+      setNearbyMessage('')
+      loadNearbyOptions(account.latitude, account.longitude)
+      return
+    }
+
     if (!navigator.geolocation) {
       setNearbyStatus('error')
       setNearbyMessage('Location search is not supported by this browser.')
@@ -187,29 +230,7 @@ function LandingPage({ theme, onToggleTheme }) {
     setNearbyMessage('')
 
     navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        try {
-          const { latitude, longitude } = position.coords
-          const [pharmacies, medicines] = await Promise.all([
-            findNearbyPharmacies(latitude, longitude),
-            findNearbyMedicines(latitude, longitude),
-          ])
-
-          setNearbyPharmacies(pharmacies)
-          setNearbyMedicines(medicines)
-          const hasFartherResults = [...pharmacies, ...medicines]
-            .some((item) => item.distanceMeters > 5000)
-          const aNearbyListWasEmpty = pharmacies.length === 0 || medicines.length === 0
-
-          if (hasFartherResults || aNearbyListWasEmpty) {
-            setNearbyMessage('We checked up to 25 km for any list that had no results within 5 km.')
-          }
-          setNearbyStatus('success')
-        } catch (error) {
-          setNearbyStatus('error')
-          setNearbyMessage(error.message)
-        }
-      },
+      (position) => loadNearbyOptions(position.coords.latitude, position.coords.longitude),
       (error) => {
         setNearbyStatus('error')
         if (error.code === error.PERMISSION_DENIED) {
@@ -222,8 +243,18 @@ function LandingPage({ theme, onToggleTheme }) {
     )
   }
 
-  function showAccountNotice() {
-    setNoticeType('account')
+  async function signOut() {
+    try {
+      await logoutAccount()
+      window.location.assign('/')
+    } catch (error) {
+      setSignOutMessage(error.message)
+      setNoticeType('session-error')
+    }
+  }
+
+  function showOrderNotice() {
+    setNoticeType(account ? 'order-in-development' : 'order')
   }
 
   return (
@@ -244,8 +275,17 @@ function LandingPage({ theme, onToggleTheme }) {
 
           <div className="header-actions">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            <button className="header-signin" type="button" onClick={showAccountNotice}>Sign in</button>
-            <button className="header-register" type="button" onClick={showAccountNotice}>Register</button>
+            {account ? (
+              <>
+                <span className="header-greeting">Hi, {account.fullName.split(' ')[0]}</span>
+                <button className="header-signin" type="button" onClick={signOut}>Sign out</button>
+              </>
+            ) : (
+              <>
+                <a className="header-signin" href="/login">Sign in</a>
+                <a className="header-register" href="/register">Register</a>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -335,7 +375,7 @@ function LandingPage({ theme, onToggleTheme }) {
                       </div>
                       <div className="result-order">
                         <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
-                        <button className="order-button" type="button" onClick={() => setNoticeType('order')}>
+                        <button className="order-button" type="button" onClick={showOrderNotice}>
                           Order
                         </button>
                       </div>
@@ -369,14 +409,19 @@ function LandingPage({ theme, onToggleTheme }) {
               <div>
                 <p className="eyebrow">Around you</p>
                 <h2 id="nearby-title">Medicines and pharmacies nearby</h2>
-                <p>Share your location to find verified pharmacies and available medicines. If nothing is found within 5 km, we search up to 25 km.</p>
+                <p>Find verified pharmacies and available medicines near your saved location. If nothing is found within 5 km, we search up to 25 km.</p>
               </div>
-              <button className="nearby-button" type="button" onClick={findOptionsNearMe} disabled={nearbyStatus === 'loading'}>
-                {nearbyStatus === 'loading' ? 'Finding nearby options...' : 'Use my location'}
+              <button className="nearby-button" type="button" onClick={findOptionsNearMe}
+                disabled={nearbyStatus === 'loading' || !accountLoaded}>
+                {!accountLoaded ? 'Loading account...' : nearbyStatus === 'loading' ? 'Finding nearby options...' : account?.latitude != null ? 'Search near my default location' : 'Use my location'}
               </button>
             </div>
 
-            <p className="location-privacy-note">Your browser asks permission first. Your location is used for this nearby search and is not saved to your account.</p>
+            <p className="location-privacy-note">
+              {account?.latitude != null
+                ? 'Using the location you saved as Home during registration.'
+                : 'Your browser asks permission first. Guest location is used for this search and is not saved to an account.'}
+            </p>
             {nearbyMessage && <p className="nearby-feedback" role="status">{nearbyMessage}</p>}
 
             {nearbyStatus === 'success' && (
@@ -416,7 +461,7 @@ function LandingPage({ theme, onToggleTheme }) {
                           <p>{item.pharmacyName} · {(item.distanceMeters / 1000).toFixed(1)} km away</p>
                           <div className="nearby-card-footer">
                             <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
-                            <button className="small-order-button" type="button" onClick={() => setNoticeType('order')}>
+                            <button className="small-order-button" type="button" onClick={showOrderNotice}>
                               Order
                             </button>
                           </div>
@@ -531,15 +576,18 @@ function LandingPage({ theme, onToggleTheme }) {
             aria-labelledby="account-notice-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <p className="eyebrow">{noticeType === 'order' ? 'Account needed' : 'Coming soon'}</p>
+            <p className="eyebrow">{noticeType === 'order' ? 'Account needed' : 'MediFind update'}</p>
             <h2 id="account-notice-title">
-              {noticeType === 'order' ? 'Sign in or register to order.' : 'Sign in and registration pages are not ready yet.'}
+              {noticeType === 'order' ? 'Sign in or register to order.' : noticeType === 'order-in-development' ? 'Ordering is still being built.' : 'We could not sign you out.'}
             </h2>
             <p>
               {noticeType === 'order'
-                ? 'You can search MediFind as a guest. To place an order, you will need to sign in or create an account. Those pages are still being built.'
-                : 'The Sign in and Register buttons are here for the planned account flow. Their pages will be added later.'}
+                ? 'You can search as a guest. Create an account or sign in to prepare for ordering.'
+                : noticeType === 'order-in-development'
+                  ? 'Your account is ready, but placing and paying for orders is not available yet.'
+                  : signOutMessage || 'Please try signing out again.'}
             </p>
+            {noticeType === 'order' && <div className="notice-links"><a href="/login">Sign in</a><a href="/register">Register</a></div>}
             <button className="order-button" type="button" onClick={() => setNoticeType('')}>Got it</button>
           </section>
         </div>

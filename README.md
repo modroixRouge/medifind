@@ -8,23 +8,30 @@ MediFind is a Ghana-focused medicine discovery and delivery platform. The group 
 - `backend/` - Java / Spring Boot REST API built with Maven.
 - `database/schema.sql` - readable reference copy of the database schema.
 - `backend/src/main/resources/db/migration/` - Flyway migrations run automatically by the backend.
-- `MediFind_Database_Schema_Guide.pdf` - beginner-friendly explanation of the tables and relationships.
-- `MediFind_Homepage_Beginners_Guide.pdf` - beginner-friendly explanation of the homepage and its backend connection.
-- `MediFind_System_Setup_Beginners_Guide.pdf` - step-by-step Windows guide for installing tools, configuring Supabase, and running both apps.
-- `MediFind Platform Architecture Summary.pdf` - the original project idea.
-- `MediFind_Project_Overview.pdf` - a companion project overview.
+
+## Beginner guide reading order
+
+Read the numbered guides in order. They start with installing and running the project, then explain its database and how the Java backend connects to it, before covering the pages people use.
+
+1. [System setup guide](documents/01_MediFind_System_Setup_Beginners_Guide.pdf) - install the tools, configure Supabase, and run the apps.
+2. [Database schema guide](documents/02_MediFind_Database_Schema_Guide.pdf) - understand the database tables and their relationships.
+3. [Java and PostgreSQL connection guide](documents/03_MediFind_Java_PostgreSQL_Connection_Beginners_Guide.pdf) - follow the connection from Spring Boot settings to PostgreSQL queries and results.
+4. [Homepage guide](documents/04_MediFind_Homepage_Beginners_Guide.pdf) - understand the React page and how it requests data from the backend.
+5. [Sign-in and registration guide](documents/05_MediFind_SignIn_Registration_Beginners_Guide.pdf) - understand account creation, login, and their backend flow.
+
+The unnumbered [Platform Architecture Summary](documents/MediFind%20Platform%20Architecture%20Summary.pdf) contains the group's original idea. The [Project Overview](documents/MediFind_Project_Overview.pdf) is a companion reference. Consult both when checking product requirements; the numbered guides explain implementation.
 
 ## What is implemented so far
 
 - The PWA includes a responsive public landing page in `frontend/src/pages/` and can cache its built app shell for offline opening.
 - Visitors can switch between light and dark themes. MediFind remembers their choice and otherwise follows their device setting.
 - Guests can search active medicines with available stock and verified pharmacies. They can also choose to share their location to see nearby results within 5 km. If either nearby list is empty, that search expands to 25 km. Nearby lookups use PostGIS. Results come from the Spring Boot API and PostgreSQL database; no sample results are shown.
-- Ordering requires an account. Registration, sign-in, and order processing are still being built.
+- Guests can search without an account. Registration and sign-in are connected to the backend, and a customer dashboard page exists as a placeholder. Ordering and order processing are still being built.
 - Prescription uploads are not connected yet.
-- The Spring Boot API has a basic `/api/health` endpoint.
+- The Spring Boot API has `/api/health` to check that the API is running and `/api/health/database` to check its PostgreSQL connection.
 - The PWA has a button that checks whether the local backend is reachable.
 
-Authentication, payment processing, email sending, and MediFind workflows have not been implemented yet. The backend database connection is configured through a private `.env` file or the `SUPABASE_DB_URL` environment variable.
+Payment processing, email sending, and order workflows have not been implemented yet. The backend database connection is configured through a private `.env` file or the `SUPABASE_DB_URL` environment variable.
 
 ## Start the frontend
 

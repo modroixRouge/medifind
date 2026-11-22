@@ -1,4 +1,58 @@
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+// In development, Vite forwards /api requests to Spring Boot on the same browser origin.
+// Set VITE_API_BASE_URL only when the deployed API uses a different domain.
+const apiBaseUrl = import.meta.env.DEV
+  ? window.location.origin
+  : import.meta.env.VITE_API_BASE_URL || window.location.origin
+
+// Read the CSRF token that Spring Security requires for account changes.
+async function getCsrfToken() {
+  const response = await fetch(`${apiBaseUrl}/api/auth/csrf`, { credentials: 'include' })
+  if (!response.ok) throw new Error('Could not prepare a secure account request.')
+  return response.json()
+}
+
+async function sendAccountRequest(path, details) {
+  let response
+  try {
+    const csrf = await getCsrfToken()
+    response = await fetch(`${apiBaseUrl}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token },
+      body: JSON.stringify(details),
+    })
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error('Could not reach the MediFind API. Make sure Spring Boot is running on port 8080.')
+    }
+    throw error
+  }
+
+  if (!response.ok) {
+    const problem = await response.json().catch(() => ({}))
+    throw new Error(problem.detail || 'We could not complete that request. Please try again.')
+  }
+  return response.status === 204 ? null : response.json()
+}
+
+export function registerAccount(details) {
+  return sendAccountRequest('/api/auth/register', details)
+}
+
+export function loginAccount(details) {
+  return sendAccountRequest('/api/auth/login', details)
+}
+
+export function logoutAccount() {
+  return sendAccountRequest('/api/auth/logout', {})
+}
+
+export async function getCurrentAccount() {
+  const response = await fetch(`${apiBaseUrl}/api/auth/me`, { credentials: 'include' })
+  if (response.status === 401) return null
+  if (!response.ok) throw new Error('Could not check your account right now.')
+  return response.json()
+}
 
 // Ask the Spring Boot API whether it is running.
 export async function getApiStatus() {
