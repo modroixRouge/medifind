@@ -1,0 +1,400 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2183 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (What the backend is) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(MediFind backend - Beginner guide 07) Tj 0 -15 Td
+(The backend is the server-side part of MediFind. It receives requests from the React PWA,) Tj 0 -15 Td
+(checks rules and permissions, reads or saves data, and sends a response back.) Tj 0 -15 Td
+0 -8 Td
+(Technology used now) Tj 0 -15 Td
+(- Java is the programming language used for the server.) Tj 0 -15 Td
+(- Spring Boot starts the server and connects URL routes to Java controller methods.) Tj 0 -15 Td
+(- PostgreSQL stores MediFind data. The team's hosted PostgreSQL database is in Supabase.) Tj 0 -15 Td
+(- PostGIS adds map points and distance calculations to PostgreSQL.) Tj 0 -15 Td
+(- Maven downloads Java libraries, compiles the backend, and can run the application.) Tj 0 -15 Td
+0 -8 Td
+(What is a request and response?) Tj 0 -15 Td
+(A request is a message sent by the browser asking the backend to do something. A response) Tj 0 -15 Td
+(is the backend's reply, such as search results, an account summary, or an error message.) Tj 0 -15 Td
+(JSON is the text format used for most data sent between React and the Java API.) Tj 0 -15 Td
+0 -8 Td
+(The backend currently provides:) Tj 0 -15 Td
+(- Public medicine and pharmacy searches.) Tj 0 -15 Td
+(- Nearby pharmacy and medicine searches using PostGIS.) Tj 0 -15 Td
+(- Customer registration, sign-in, current-account, and sign-out routes.) Tj 0 -15 Td
+(- API and database health-check routes.) Tj 0 -15 Td
+0 -8 Td
+(Not yet implemented: checkout and order processing, Paystack payments, sending email,) Tj 0 -15 Td
+(prescription uploads/review, rider operations, and live map navigation. A database table) Tj 0 -15 Td
+(or architecture diagram for a future feature does not mean its workflow is already live.) Tj 0 -15 Td
+0 -8 Td
+(Reading map: this guide explains how existing backend pieces work together. The separate) Tj 0 -15 Td
+(line-by-line PDFs in documents/backend/ explain what individual source files say.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 1 of 8) Tj ET
+Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1916 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (How Spring Boot starts) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(Startup path) Tj 0 -15 Td
+0 -8 Td
+(1. A teammate opens PowerShell in the backend folder and runs:) Tj 0 -15 Td
+(   mvn spring-boot:run) Tj 0 -15 Td
+0 -8 Td
+(2. Maven reads backend/pom.xml. It gets the libraries needed by Spring Boot, JDBC,) Tj 0 -15 Td
+(   Spring Security, the PostgreSQL driver, and Flyway.) Tj 0 -15 Td
+0 -8 Td
+(3. Java runs MediFindApplication.main\(\). Its call to SpringApplication.run\(...\) starts) Tj 0 -15 Td
+(   the Spring Boot application and its web server.) Tj 0 -15 Td
+0 -8 Td
+(4. Spring reads backend/src/main/resources/application.properties. The server listens) Tj 0 -15 Td
+(   on port 8080. The database URL is read from the SUPABASE_DB_URL setting.) Tj 0 -15 Td
+0 -8 Td
+(5. Spring loads the private backend/.env file if present. The file contains local) Tj 0 -15 Td
+(   connection settings; never copy a real password into code, a PDF, or Git.) Tj 0 -15 Td
+0 -8 Td
+(6. Spring Boot uses the PostgreSQL JDBC driver to make a database connection. JDBC is) Tj 0 -15 Td
+(   Java's standard way to communicate with relational databases.) Tj 0 -15 Td
+0 -8 Td
+(7. Flyway checks numbered SQL files under) Tj 0 -15 Td
+(   backend/src/main/resources/db/migration/ and runs migrations not recorded as done.) Tj 0 -15 Td
+(   V1 creates the first schema; V2 prepares customer accounts.) Tj 0 -15 Td
+0 -8 Td
+(8. Spring creates the controllers and security settings. The API is ready at) Tj 0 -15 Td
+(   http://localhost:8080.) Tj 0 -15 Td
+0 -8 Td
+(The frontend's Vite server runs separately on port 5173. In development, vite.config.js) Tj 0 -15 Td
+(forwards browser requests beginning with /api to the Java server on port 8080.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 2 of 8) Tj ET
+Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2036 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (How requests pass through security) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(Before many requests reach a controller, Spring Security checks them.) Tj 0 -15 Td
+0 -8 Td
+(SecurityConfig.java defines the rules:) Tj 0 -15 Td
+(- /api/health, /api/catalog/**, /api/auth/csrf, /api/auth/register, and) Tj 0 -15 Td
+(  /api/auth/login are public routes.) Tj 0 -15 Td
+(- Other routes require a signed-in session.) Tj 0 -15 Td
+(- CSRF protection asks React to send a session token with account-changing requests.) Tj 0 -15 Td
+(- Successful logins are kept in a server session identified by a browser cookie.) Tj 0 -15 Td
+(- The built-in Spring HTML form and HTTP Basic login are disabled; MediFind uses its own) Tj 0 -15 Td
+(  React sign-in page and JSON API routes.) Tj 0 -15 Td
+0 -8 Td
+(AuthenticationManager is Spring Security's coordinator for checking login credentials.) Tj 0 -15 Td
+(In LoginController the field is named loginVerifier. It calls authenticate\(...\) with the) Tj 0 -15 Td
+(email and password. SecurityConfig supplies a user lookup and password encoder for the) Tj 0 -15 Td
+(actual check.) Tj 0 -15 Td
+0 -8 Td
+(UserDetailsService loads the user's email, saved password hash, account active status,) Tj 0 -15 Td
+(and assigned role names from PostgreSQL. The raw password is never saved. The saved hash) Tj 0 -15 Td
+(is checked against the password the customer typed.) Tj 0 -15 Td
+0 -8 Td
+(WebConfig.java configures CORS. CORS is a browser rule that controls which website address) Tj 0 -15 Td
+(may call a server. It allows the local React development website to call this API and) Tj 0 -15 Td
+(include its session cookie.) Tj 0 -15 Td
+0 -8 Td
+(An HTTP 401 means the request needs a valid login \(or login failed\). A CSRF error usually) Tj 0 -15 Td
+(means the browser did not send the current token with a protected request.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 3 of 8) Tj ET
+Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2254 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (Customer registration flow) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(From the Register page to PostgreSQL) Tj 0 -15 Td
+0 -8 Td
+(1. RegisterPage.jsx collects the customer's name, email, phone, password, delivery) Tj 0 -15 Td
+(   address, and required current location. The browser asks the customer to allow GPS.) Tj 0 -15 Td
+0 -8 Td
+(2. api.js first requests a CSRF token, then sends a POST request to) Tj 0 -15 Td
+(   /api/auth/register. POST means the browser is submitting data. The JSON body contains) Tj 0 -15 Td
+(   the registration fields; the request also includes the CSRF header and cookies.) Tj 0 -15 Td
+0 -8 Td
+(3. Spring Security permits this public route and checks the CSRF token.) Tj 0 -15 Td
+0 -8 Td
+(4. RegisterController.register\(...\) receives the JSON as a RegisterRequest record.) Tj 0 -15 Td
+(   It checks required name/email/phone/password values, password length, address, and) Tj 0 -15 Td
+(   that latitude/longitude are within their legal ranges.) Tj 0 -15 Td
+0 -8 Td
+(5. The controller trims extra spaces, lowercases the email, and asks PostgreSQL whether) Tj 0 -15 Td
+(   the email or phone is already in use. A duplicate receives HTTP 409 Conflict.) Tj 0 -15 Td
+0 -8 Td
+(6. passwordHasher encodes the password before saving it. It does not store the readable) Tj 0 -15 Td
+(   password. The controller inserts a users row and gets its new id.) Tj 0 -15 Td
+0 -8 Td
+(7. That user id is used to create a customer profile and assign the customer role.) Tj 0 -15 Td
+0 -8 Td
+(8. saveDefaultAddress\(...\) stores the required Home address and a PostGIS geography point.) Tj 0 -15 Td
+(   PostGIS point order is longitude first, latitude second.) Tj 0 -15 Td
+0 -8 Td
+(9. @Transactional makes these database writes one unit. If a required step fails, the) Tj 0 -15 Td
+(   database can roll back the partial account creation.) Tj 0 -15 Td
+0 -8 Td
+(10. The backend returns an AccountSummary with id, name, email, and coordinates. It does) Tj 0 -15 Td
+(    not return the password. React uses the response to show registration success.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 4 of 8) Tj ET
+Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2197 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (Sign-in, session, and sign-out) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(Sign-in flow) Tj 0 -15 Td
+0 -8 Td
+(1. LoginPage.jsx collects email and password and calls loginAccount\(\) in api.js.) Tj 0 -15 Td
+(2. api.js gets the CSRF token, then sends POST /api/auth/login with JSON and cookies.) Tj 0 -15 Td
+(3. LoginController checks the fields and calls loginVerifier.authenticate\(...\).) Tj 0 -15 Td
+(4. Spring Security finds the user, checks the password hash, and checks account status.) Tj 0 -15 Td
+(5. After success, LoginController saves the verified identity in a SecurityContext and) Tj 0 -15 Td
+(   contextRepository stores it in a server session. The browser receives the session) Tj 0 -15 Td
+(cookie.) Tj 0 -15 Td
+(6. LoginController returns the customer's AccountSummary. React opens the dashboard.) Tj 0 -15 Td
+0 -8 Td
+(Keeping the session) Tj 0 -15 Td
+(The session cookie identifies the server-side session. The browser sends it with later) Tj 0 -15 Td
+(requests. The password and the session identity are not stored in browser local storage.) Tj 0 -15 Td
+0 -8 Td
+(Checking the current account) Tj 0 -15 Td
+(GET /api/auth/me asks the backend who is signed in. LoginController uses the verified) Tj 0 -15 Td
+(email to read the customer's id, name, email, and default Home coordinates from PostgreSQL.) Tj 0 -15 Td
+(GET means retrieve information; the request has no account-creation JSON body.) Tj 0 -15 Td
+0 -8 Td
+(Sign-out) Tj 0 -15 Td
+(POST /api/auth/logout asks Spring Security to invalidate the server session, clear the) Tj 0 -15 Td
+(authentication, and delete the JSESSIONID cookie. On success the server returns HTTP 204) Tj 0 -15 Td
+(No Content. That means it succeeded and sent no response body, so the frontend must not) Tj 0 -15 Td
+(try to parse the empty response as JSON.) Tj 0 -15 Td
+0 -8 Td
+(Account profile details are queried from users, customer, and customer_address. A left) Tj 0 -15 Td
+(join lets the account still be found if its default-address row is absent.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 5 of 8) Tj ET
+Q
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2344 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (Catalogue search and nearby locations) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(Public catalogue requests) Tj 0 -15 Td
+0 -8 Td
+(React calls api.js. The browser sends GET requests such as:) Tj 0 -15 Td
+(- /api/catalog/medicines?query=paracetamol) Tj 0 -15 Td
+(- /api/catalog/pharmacies?query=accra) Tj 0 -15 Td
+(- /api/catalog/nearby/pharmacies?latitude=...&longitude=...) Tj 0 -15 Td
+0 -8 Td
+(CatalogController receives these routes. GET is used because the visitor is asking to) Tj 0 -15 Td
+(read results. The controller uses its databaseAccess field \(a JdbcTemplate\) to run SQL.) Tj 0 -15 Td
+(JdbcTemplate is Spring's helper for sending SQL to PostgreSQL and mapping returned rows.) Tj 0 -15 Td
+0 -8 Td
+(Search details) Tj 0 -15 Td
+(- Medicine search joins medicine, pharmacy_inventory, pharmacy, and inventory_batch.) Tj 0 -15 Td
+(- It excludes inactive medicines, unverified pharmacies, unavailable listings, expired) Tj 0 -15 Td
+(  batches, and stock with zero quantity. It sums the eligible batch quantities.) Tj 0 -15 Td
+(- Pharmacy search includes verified pharmacies and matches name or address.) Tj 0 -15 Td
+(- Question marks in SQL are placeholders. JdbcTemplate supplies the search values) Tj 0 -15 Td
+(  separately instead of joining untrusted text into SQL.) Tj 0 -15 Td
+0 -8 Td
+(Nearby search details) Tj 0 -15 Td
+(- The browser supplies latitude and longitude after the person shares a location or uses) Tj 0 -15 Td
+(  their saved Home location.) Tj 0 -15 Td
+(- The controller rejects coordinates outside latitude -90..90 and longitude -180..180.) Tj 0 -15 Td
+(- The radius is limited to at most 25,000 meters. The default first search is 5,000 meters.) Tj 0 -15 Td
+(- PostGIS builds the visitor's point, checks ST_DWithin for radius membership, and uses) Tj 0 -15 Td
+(  ST_Distance to return the distance. Results are ordered by distance.) Tj 0 -15 Td
+(- If the first-radius list is empty, the controller retries that list up to 25 km.) Tj 0 -15 Td
+0 -8 Td
+(Java maps database rows into result records. Spring turns the returned records into JSON;) Tj 0 -15 Td
+(React reads that JSON and renders medicine or pharmacy cards.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 6 of 8) Tj ET
+Q
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 1896 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (Database connection and health checks) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(How Java reaches PostgreSQL) Tj 0 -15 Td
+0 -8 Td
+(application.properties names the SUPABASE_DB_URL setting and PostgreSQL driver.) Tj 0 -15 Td
+(backend/.env supplies the private JDBC URL. It identifies the database host, port, database) Tj 0 -15 Td
+(name, username, password, and connection options. Keep that password secret.) Tj 0 -15 Td
+0 -8 Td
+(The PostgreSQL JDBC driver speaks the database protocol for Java. Spring Boot configures) Tj 0 -15 Td
+(a DataSource \(the provider of database connections\) from the datasource settings.) Tj 0 -15 Td
+(JdbcTemplate borrows a connection, sends parameterized SQL, and maps result rows.) Tj 0 -15 Td
+0 -8 Td
+(Flyway and migrations) Tj 0 -15 Td
+(Flyway runs SQL files in numbered order and stores migration history in the database.) Tj 0 -15 Td
+(V1 creates tables and PostGIS location support. V2 seeds the customer role and adds a) Tj 0 -15 Td
+(case-insensitive email uniqueness index. Do not edit a migration after it has run; create) Tj 0 -15 Td
+(a new numbered migration for a later database change.) Tj 0 -15 Td
+0 -8 Td
+(Two health routes) Tj 0 -15 Td
+(- GET /api/health only confirms that the API responds. It does not check PostgreSQL.) Tj 0 -15 Td
+(- GET /api/health/database runs SELECT 1 through databaseAccess. If the query succeeds,) Tj 0 -15 Td
+(  it returns status connected.) Tj 0 -15 Td
+0 -8 Td
+(If the API health check works but the database check fails, Spring Boot is running, but) Tj 0 -15 Td
+(it could not complete a database query. Check the private URL, password, network access,) Tj 0 -15 Td
+(PostgreSQL driver, and Flyway/startup error messages.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 7 of 8) Tj ET
+Q
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2383 >>
+stream
+q
+0.16 0.39 0.25 rg
+BT /F1 10 Tf 50 812 Td (MediFind - Backend workflow guide 07 ) Tj
+0 -28 Td /F1 20 Tf (Backend file map and current boundaries) Tj
+0 -28 Td /F1 10 Tf 0 0 0 rg
+0 -8 Td
+(Files you will see in this backend) Tj 0 -15 Td
+0 -8 Td
+(backend/src/main/java/com/medifind/MediFindApplication.java - application startup.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/auth/LoginController.java - CSRF, login, account lookup.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/auth/RegisterController.java - registration and Home) Tj 0 -15 Td
+(address.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/catalog/CatalogController.java - search and nearby) Tj 0 -15 Td
+(routes.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/health/HealthController.java - API and DB health routes.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/config/SecurityConfig.java - authentication and access) Tj 0 -15 Td
+(rules.) Tj 0 -15 Td
+(backend/src/main/java/com/medifind/config/WebConfig.java - local browser CORS settings.) Tj 0 -15 Td
+(backend/src/main/resources/application.properties - port and database/Flyway settings.) Tj 0 -15 Td
+(backend/src/main/resources/db/migration/ - numbered database change instructions.) Tj 0 -15 Td
+(backend/pom.xml - Maven build, Java version, and dependencies.) Tj 0 -15 Td
+(backend/.env.example - safe placeholder format for private database settings.) Tj 0 -15 Td
+0 -8 Td
+(Current boundaries) Tj 0 -15 Td
+(- Authentication is handled by Spring Security in Java, not Supabase Auth.) Tj 0 -15 Td
+(- Customers can register with a required Home address and location; staff roles are not) Tj 0 -15 Td
+(  automatically granted by public registration.) Tj 0 -15 Td
+(- Catalogue and location routes exist, and use PostgreSQL/PostGIS.) Tj 0 -15 Td
+(- Order/payment/email/prescription/rider processes remain future work.) Tj 0 -15 Td
+(- The homepage map is illustrative; it is not powered by a live navigation provider.) Tj 0 -15 Td
+0 -8 Td
+(Request path to remember) Tj 0 -15 Td
+(React page -> frontend/src/api.js -> Spring Security -> Java controller -> JdbcTemplate) Tj 0 -15 Td
+(-> PostgreSQL/PostGIS -> Java result record -> JSON response -> React page.) Tj 0 -15 Td
+0 -8 Td
+(Start with the setup guide, then database schema and Java/PostgreSQL connection guides.) Tj 0 -15 Td
+ET
+BT /F1 8 Tf 50 28 Td (MediFind - Current backend behavior - Page 8 of 8) Tj ET
+Q
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000162 00000 n 
+0000000232 00000 n 
+0000000358 00000 n 
+0000002593 00000 n 
+0000002719 00000 n 
+0000004687 00000 n 
+0000004813 00000 n 
+0000006901 00000 n 
+0000007029 00000 n 
+0000009336 00000 n 
+0000009464 00000 n 
+0000011714 00000 n 
+0000011842 00000 n 
+0000014239 00000 n 
+0000014367 00000 n 
+0000016316 00000 n 
+0000016444 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+18880
+%%EOF
+

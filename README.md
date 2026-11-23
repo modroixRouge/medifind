@@ -19,6 +19,7 @@ Read the numbered guides in order. They start with installing and running the pr
 4. [Homepage guide](documents/04_MediFind_Homepage_Beginners_Guide.pdf) - understand the React page and how it requests data from the backend.
 5. [Sign-in and registration guide](documents/05_MediFind_SignIn_Registration_Beginners_Guide.pdf) - understand account creation, login, and their backend flow.
 6. [Project file guide](documents/06_MediFind_Project_File_Guide.pdf) - understand what the repository's source, settings, database, and documentation files do.
+7. [Backend workflow guide](documents/07_MediFind_Backend_Workflow_Beginners_Guide.pdf) - follow the current Spring Boot backend from startup through security, account requests, searches, and PostgreSQL.
 
 For an explanation of every backend source/configuration line, see the [backend file-by-file PDF guides](documents/backend/README.md).
 
