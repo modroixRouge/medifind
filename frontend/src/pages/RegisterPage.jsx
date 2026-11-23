@@ -14,6 +14,24 @@ export default function RegisterPage({ theme, onToggleTheme }) {
   const [createdEmail, setCreatedEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  let locationButtonLabel = 'Choose my current location'
+  if (coordinates) {
+    locationButtonLabel = 'Update selected location'
+  }
+  if (isFindingLocation) {
+    locationButtonLabel = 'Finding your location...'
+  }
+
+  let locationStatus = 'Choose a location to continue.'
+  if (coordinates) {
+    locationStatus = 'Your current location is selected.'
+  }
+
+  let submitButtonLabel = 'Create account'
+  if (isSubmitting) {
+    submitButtonLabel = 'Creating account...'
+  }
+
   function updateField(event) {
     setDetails({ ...details, [event.target.name]: event.target.value })
   }
@@ -63,8 +81,8 @@ export default function RegisterPage({ theme, onToggleTheme }) {
         password: details.password,
         addressLine: details.addressLine,
         digitalAddress: details.digitalAddress,
-        latitude: coordinates?.latitude ?? null,
-        longitude: coordinates?.longitude ?? null,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
       })
       setCreatedEmail(account.email)
     } catch (error) {
@@ -77,14 +95,15 @@ export default function RegisterPage({ theme, onToggleTheme }) {
   return (
     <AuthLayout theme={theme} onToggleTheme={onToggleTheme} wide>
       <section className="auth-card" aria-labelledby="register-title">
-        {createdEmail ? (
+        {createdEmail && (
           <>
             <p className="eyebrow">Account created</p>
             <h1 id="register-title">You’re ready to sign in.</h1>
             <p className="auth-intro">Your customer account was created for {createdEmail}.</p>
             <a className="header-register auth-submit auth-link-button" href="/login">Continue to sign in</a>
           </>
-        ) : (
+        )}
+        {!createdEmail && (
           <>
             <p className="eyebrow">Create an account</p>
             <h1 id="register-title">Join MediFind</h1>
@@ -113,17 +132,17 @@ export default function RegisterPage({ theme, onToggleTheme }) {
                 <input id="register-digital-address" name="digitalAddress" maxLength="50"
                   placeholder="For example, GA-123-4567" value={details.digitalAddress} onChange={updateField} />
                 <button className="location-choice-button" type="button" onClick={chooseCurrentLocation} disabled={isFindingLocation}>
-                  {isFindingLocation ? 'Finding your location...' : coordinates ? 'Update selected location' : 'Choose my current location'}
+                  {locationButtonLabel}
                 </button>
                 <p className="location-selection-status" role="status">
-                  {coordinates ? 'Your current location is selected.' : 'Choose a location to continue.'}
+                  {locationStatus}
                 </p>
                 <p className="location-privacy-note">Your browser will ask permission. The selected coordinates and address will be saved as your default Home location.</p>
                 {locationMessage && <p className="auth-help" role="status">{locationMessage}</p>}
               </div>
               {message && <p className="auth-message" role="alert">{message}</p>}
               <button className="header-register auth-submit" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? 'Creating account...' : 'Create account'}
+                {submitButtonLabel}
               </button>
             </form>
           </>

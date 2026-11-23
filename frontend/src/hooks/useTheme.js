@@ -32,7 +32,11 @@ export function useTheme() {
 
     const themeColor = document.querySelector('meta[name="theme-color"]')
     if (themeColor) {
-      themeColor.content = theme === 'dark' ? '#141914' : '#2f7047'
+      if (theme === 'dark') {
+        themeColor.content = '#141914'
+      } else {
+        themeColor.content = '#2f7047'
+      }
     }
   }, [theme])
 
@@ -46,7 +50,11 @@ export function useTheme() {
     function followSystemTheme(event) {
       // Only follow system changes while the visitor has not chosen a theme.
       if (!getSavedTheme()) {
-        setTheme(event.matches ? 'dark' : 'light')
+        if (event.matches) {
+          setTheme('dark')
+        } else {
+          setTheme('light')
+        }
       }
     }
 
@@ -56,7 +64,10 @@ export function useTheme() {
   }, [])
 
   function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    let nextTheme = 'dark'
+    if (theme === 'dark') {
+      nextTheme = 'light'
+    }
 
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme)

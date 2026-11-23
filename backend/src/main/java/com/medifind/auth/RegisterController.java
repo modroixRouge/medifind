@@ -84,7 +84,10 @@ public class RegisterController {
     private void saveDefaultAddress(Integer userId, RegisterRequest request) {
         Integer customerId = jdbcTemplate.queryForObject(
                 "SELECT id FROM customer WHERE user_id = ?", Integer.class, userId);
-        String digitalAddress = request.digitalAddress() == null ? null : request.digitalAddress().trim();
+        String digitalAddress = null;
+        if (request.digitalAddress() != null) {
+            digitalAddress = request.digitalAddress().trim();
+        }
 
         // PostGIS expects longitude first, then latitude.
         jdbcTemplate.update("""

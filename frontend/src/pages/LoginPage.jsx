@@ -8,6 +8,11 @@ export default function LoginPage({ theme, onToggleTheme }) {
   const [message, setMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  let submitButtonLabel = 'Sign in'
+  if (isSubmitting) {
+    submitButtonLabel = 'Signing in...'
+  }
+
   async function handleSubmit(event) {
     event.preventDefault()
     setMessage('')
@@ -37,7 +42,7 @@ export default function LoginPage({ theme, onToggleTheme }) {
             onChange={(event) => setPassword(event.target.value)} />
           {message && <p className="auth-message" role="alert">{message}</p>}
           <button className="header-register auth-submit" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Signing in...' : 'Sign in'}
+            {submitButtonLabel}
           </button>
         </form>
         <p className="auth-switch">New to MediFind? <a href="/register">Create a customer account</a></p>

@@ -1,6 +1,11 @@
 import ThemeToggle from './ThemeToggle.jsx'
 
 export default function AuthLayout({ theme, onToggleTheme, wide = false, children }) {
+  let contentClassName = 'auth-content'
+  if (wide) {
+    contentClassName = 'auth-content auth-content-wide'
+  }
+
   return (
     <main className="auth-page">
       <header className="auth-header">
@@ -10,7 +15,7 @@ export default function AuthLayout({ theme, onToggleTheme, wide = false, childre
         </a>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </header>
-      <div className={wide ? 'auth-content auth-content-wide' : 'auth-content'}>{children}</div>
+      <div className={contentClassName}>{children}</div>
       <p className="auth-footer"><a href="/">Return to medicine search</a></p>
     </main>
   )

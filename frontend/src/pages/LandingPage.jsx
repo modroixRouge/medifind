@@ -46,6 +46,20 @@ function ShieldIcon() {
   )
 }
 
+function getSearchTypeClass(currentType, buttonType) {
+  if (currentType === buttonType) {
+    return 'search-type active'
+  }
+  return 'search-type'
+}
+
+function getOpenStatusClass(isOpen) {
+  if (isOpen) {
+    return 'open-status is-open'
+  }
+  return 'open-status'
+}
+
 function LocationIllustration() {
   return (
     <div className="location-illustration" aria-hidden="true">
@@ -146,6 +160,41 @@ function LandingPage({ theme, onToggleTheme }) {
   const [nearbyStatus, setNearbyStatus] = useState('idle')
   const [nearbyMessage, setNearbyMessage] = useState('')
 
+  let searchFieldLabel = 'Medicine name'
+  let searchPlaceholder = 'Medicine name, e.g. paracetamol'
+  let searchResultsTitle = 'Medicine results'
+  if (searchType === 'pharmacies') {
+    searchFieldLabel = 'Pharmacy name or area'
+    searchPlaceholder = 'Pharmacy name or area'
+    searchResultsTitle = 'Pharmacy results'
+  }
+
+  let nearbyButtonLabel = 'Use my location'
+  if (account?.latitude != null) {
+    nearbyButtonLabel = 'Search near my default location'
+  }
+  if (nearbyStatus === 'loading') {
+    nearbyButtonLabel = 'Finding nearby options...'
+  }
+  if (!accountLoaded) {
+    nearbyButtonLabel = 'Loading account...'
+  }
+
+  let locationPrivacyMessage = 'Your browser asks permission first. Guest location is used for this search and is not saved to an account.'
+  if (account?.latitude != null) {
+    locationPrivacyMessage = 'Using the location you saved as Home during registration.'
+  }
+
+  let noticeTitle = 'We could not sign you out.'
+  let noticeDescription = signOutMessage || 'Please try signing out again.'
+  if (noticeType === 'order') {
+    noticeTitle = 'Sign in or register to order.'
+    noticeDescription = 'You can search as a guest. Create an account or sign in to prepare for ordering.'
+  } else if (noticeType === 'order-in-development') {
+    noticeTitle = 'Ordering is still being built.'
+    noticeDescription = 'Your account is ready, but placing and paying for orders is not available yet.'
+  }
+
   useEffect(() => {
     getCurrentAccount()
       .then(setAccount)
@@ -167,12 +216,19 @@ function LandingPage({ theme, onToggleTheme }) {
     setSearchMessage('')
 
     try {
-      const results = searchType === 'medicines'
-        ? await searchMedicines(searchTerm)
-        : await searchPharmacies(searchTerm)
+      let results
+      if (searchType === 'medicines') {
+        results = await searchMedicines(searchTerm)
+      } else {
+        results = await searchPharmacies(searchTerm)
+      }
 
       setSearchResults(results)
-      setSearchMessage(results.length === 0 ? 'No matching results were found. Try another search.' : '')
+      if (results.length === 0) {
+        setSearchMessage('No matching results were found. Try another search.')
+      } else {
+        setSearchMessage('')
+      }
     } catch (error) {
       setSearchResults([])
       setSearchMessage(error.message)
@@ -254,7 +310,11 @@ function LandingPage({ theme, onToggleTheme }) {
   }
 
   function showOrderNotice() {
-    setNoticeType(account ? 'order-in-development' : 'order')
+    if (account) {
+      setNoticeType('order-in-development')
+    } else {
+      setNoticeType('order')
+    }
   }
 
   return (
@@ -275,12 +335,13 @@ function LandingPage({ theme, onToggleTheme }) {
 
           <div className="header-actions">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            {account ? (
+            {account && (
               <>
                 <span className="header-greeting">Hi, {account.fullName.split(' ')[0]}</span>
                 <button className="header-signin" type="button" onClick={signOut}>Sign out</button>
               </>
-            ) : (
+            )}
+            {!account && (
               <>
                 <a className="header-signin" href="/login">Sign in</a>
                 <a className="header-register" href="/register">Register</a>
@@ -304,7 +365,7 @@ function LandingPage({ theme, onToggleTheme }) {
                 <p className="search-caption">Search freely. No account needed.</p>
                 <div className="search-type-controls" aria-label="Choose what to search">
                   <button
-                    className={searchType === 'medicines' ? 'search-type active' : 'search-type'}
+                    className={getSearchTypeClass(searchType, 'medicines')}
                     type="button"
                     aria-pressed={searchType === 'medicines'}
                     onClick={() => changeSearchType('medicines')}
@@ -312,7 +373,7 @@ function LandingPage({ theme, onToggleTheme }) {
                     Medicines
                   </button>
                   <button
-                    className={searchType === 'pharmacies' ? 'search-type active' : 'search-type'}
+                    className={getSearchTypeClass(searchType, 'pharmacies')}
                     type="button"
                     aria-pressed={searchType === 'pharmacies'}
                     onClick={() => changeSearchType('pharmacies')}
@@ -323,17 +384,18 @@ function LandingPage({ theme, onToggleTheme }) {
 
                 <form className="search-form" onSubmit={handleSearch}>
                   <label className="visually-hidden" htmlFor="catalog-search">
-                    {searchType === 'medicines' ? 'Medicine name' : 'Pharmacy name or area'}
+                    {searchFieldLabel}
                   </label>
                   <input
                     id="catalog-search"
                     type="search"
                     value={searchQuery}
                     onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder={searchType === 'medicines' ? 'Medicine name, e.g. paracetamol' : 'Pharmacy name or area'}
+                    placeholder={searchPlaceholder}
                   />
                   <button className="search-submit" type="submit" disabled={isSearching}>
-                    {isSearching ? 'Searching…' : 'Search'}
+                    {isSearching && 'Searching…'}
+                    {!isSearching && 'Search'}
                   </button>
                 </form>
                 <p className="guest-search-note">An account is required to place an order.</p>
@@ -359,7 +421,7 @@ function LandingPage({ theme, onToggleTheme }) {
         {(searchMessage || searchResults.length > 0) && (
           <section className="search-results-section" aria-labelledby="search-results-title" aria-live="polite">
             <div className="content-width">
-              <h2 id="search-results-title">{searchType === 'medicines' ? 'Medicine results' : 'Pharmacy results'}</h2>
+              <h2 id="search-results-title">{searchResultsTitle}</h2>
               {searchMessage && <p className="search-feedback">{searchMessage}</p>}
 
               {searchType === 'medicines' && searchResults.length > 0 && (
@@ -367,7 +429,7 @@ function LandingPage({ theme, onToggleTheme }) {
                   {searchResults.map((item) => (
                     <article className="search-result-card" key={`${item.medicineId}-${item.pharmacyId}`}>
                       <div>
-                        <h3>{item.brandName}{item.strength ? ` · ${item.strength}` : ''}</h3>
+                        <h3>{item.brandName}{item.strength && ` · ${item.strength}`}</h3>
                         {item.genericName && <p className="result-detail">Generic name: {item.genericName}</p>}
                         <p className="result-detail">At {item.pharmacyName} · {item.pharmacyAddress}</p>
                         <p className="result-detail">{item.availableQuantity} in stock at this pharmacy</p>
@@ -392,8 +454,9 @@ function LandingPage({ theme, onToggleTheme }) {
                         <h3>{pharmacy.name}</h3>
                         <p className="result-detail">{pharmacy.address}</p>
                       </div>
-                      <span className={pharmacy.open ? 'open-status is-open' : 'open-status'}>
-                        {pharmacy.open ? 'Open' : 'Currently closed'}
+                      <span className={getOpenStatusClass(pharmacy.open)}>
+                        {pharmacy.open && 'Open'}
+                        {!pharmacy.open && 'Currently closed'}
                       </span>
                     </article>
                   ))}
@@ -413,14 +476,12 @@ function LandingPage({ theme, onToggleTheme }) {
               </div>
               <button className="nearby-button" type="button" onClick={findOptionsNearMe}
                 disabled={nearbyStatus === 'loading' || !accountLoaded}>
-                {!accountLoaded ? 'Loading account...' : nearbyStatus === 'loading' ? 'Finding nearby options...' : account?.latitude != null ? 'Search near my default location' : 'Use my location'}
+                {nearbyButtonLabel}
               </button>
             </div>
 
             <p className="location-privacy-note">
-              {account?.latitude != null
-                ? 'Using the location you saved as Home during registration.'
-                : 'Your browser asks permission first. Guest location is used for this search and is not saved to an account.'}
+              {locationPrivacyMessage}
             </p>
             {nearbyMessage && <p className="nearby-feedback" role="status">{nearbyMessage}</p>}
 
@@ -428,9 +489,10 @@ function LandingPage({ theme, onToggleTheme }) {
               <div className="nearby-grids">
                 <div>
                   <h3>Pharmacies</h3>
-                  {nearbyPharmacies.length === 0 ? (
+                  {nearbyPharmacies.length === 0 && (
                     <p className="nearby-empty">No verified pharmacies were found within 25 km.</p>
-                  ) : (
+                  )}
+                  {nearbyPharmacies.length > 0 && (
                     <div className="nearby-card-grid">
                       {nearbyPharmacies.map((pharmacy) => (
                         <article className="nearby-card" key={pharmacy.pharmacyId}>
@@ -438,8 +500,9 @@ function LandingPage({ theme, onToggleTheme }) {
                           <p>{pharmacy.address}</p>
                           <div className="nearby-card-footer">
                             <span>{(pharmacy.distanceMeters / 1000).toFixed(1)} km away</span>
-                            <span className={pharmacy.open ? 'open-status is-open' : 'open-status'}>
-                              {pharmacy.open ? 'Open' : 'Closed'}
+                            <span className={getOpenStatusClass(pharmacy.open)}>
+                              {pharmacy.open && 'Open'}
+                              {!pharmacy.open && 'Closed'}
                             </span>
                           </div>
                         </article>
@@ -450,13 +513,14 @@ function LandingPage({ theme, onToggleTheme }) {
 
                 <div>
                   <h3>Available medicines</h3>
-                  {nearbyMedicines.length === 0 ? (
+                  {nearbyMedicines.length === 0 && (
                     <p className="nearby-empty">No available medicines were found within 25 km.</p>
-                  ) : (
+                  )}
+                  {nearbyMedicines.length > 0 && (
                     <div className="nearby-card-grid">
                       {nearbyMedicines.map((item) => (
                         <article className="nearby-card" key={`${item.medicineId}-${item.pharmacyId}`}>
-                          <h4>{item.brandName}{item.strength ? ` · ${item.strength}` : ''}</h4>
+                          <h4>{item.brandName}{item.strength && ` · ${item.strength}`}</h4>
                           {item.genericName && <p>Generic name: {item.genericName}</p>}
                           <p>{item.pharmacyName} · {(item.distanceMeters / 1000).toFixed(1)} km away</p>
                           <div className="nearby-card-footer">
@@ -576,17 +640,12 @@ function LandingPage({ theme, onToggleTheme }) {
             aria-labelledby="account-notice-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <p className="eyebrow">{noticeType === 'order' ? 'Account needed' : 'MediFind update'}</p>
+            <p className="eyebrow">{noticeType === 'order' && 'Account needed'}</p>
+            {noticeType !== 'order' && <p className="eyebrow">MediFind update</p>}
             <h2 id="account-notice-title">
-              {noticeType === 'order' ? 'Sign in or register to order.' : noticeType === 'order-in-development' ? 'Ordering is still being built.' : 'We could not sign you out.'}
+              {noticeTitle}
             </h2>
-            <p>
-              {noticeType === 'order'
-                ? 'You can search as a guest. Create an account or sign in to prepare for ordering.'
-                : noticeType === 'order-in-development'
-                  ? 'Your account is ready, but placing and paying for orders is not available yet.'
-                  : signOutMessage || 'Please try signing out again.'}
-            </p>
+            <p>{noticeDescription}</p>
             {noticeType === 'order' && <div className="notice-links"><a href="/login">Sign in</a><a href="/register">Register</a></div>}
             <button className="order-button" type="button" onClick={() => setNoticeType('')}>Got it</button>
           </section>

@@ -1,8 +1,9 @@
 // In development, Vite forwards /api requests to Spring Boot on the same browser origin.
 // Set VITE_API_BASE_URL only when the deployed API uses a different domain.
-const apiBaseUrl = import.meta.env.DEV
-  ? window.location.origin
-  : import.meta.env.VITE_API_BASE_URL || window.location.origin
+let apiBaseUrl = window.location.origin
+if (!import.meta.env.DEV && import.meta.env.VITE_API_BASE_URL) {
+  apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+}
 
 // Read the CSRF token that Spring Security requires for account changes.
 async function getCsrfToken() {
@@ -32,7 +33,10 @@ async function sendAccountRequest(path, details) {
     const problem = await response.json().catch(() => ({}))
     throw new Error(problem.detail || 'We could not complete that request. Please try again.')
   }
-  return response.status === 204 ? null : response.json()
+  if (response.status === 204) {
+    return null
+  }
+  return response.json()
 }
 
 export function registerAccount(details) {

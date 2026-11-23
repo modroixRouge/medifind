@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import AuthLayout from '../components/AuthLayout.jsx'
 import { getCurrentAccount, logoutAccount } from '../api.js'
@@ -7,6 +8,16 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [message, setMessage] = useState('Loading your account...')
   const [isSigningOut, setIsSigningOut] = useState(false)
   const [signOutMessage, setSignOutMessage] = useState('')
+
+  let accountName = 'Your dashboard'
+  if (account) {
+    accountName = `Welcome, ${account.fullName.split(' ')[0]}`
+  }
+
+  let signOutButtonLabel = 'Sign out'
+  if (isSigningOut) {
+    signOutButtonLabel = 'Signing out...'
+  }
 
   useEffect(() => {
     let isPageOpen = true
@@ -46,15 +57,14 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     <AuthLayout theme={theme} onToggleTheme={onToggleTheme}>
       <section className="auth-card dashboard-placeholder" aria-labelledby="dashboard-title">
         <p className="eyebrow">Customer account</p>
-        <h1 id="dashboard-title">{account ? `Welcome, ${account.fullName.split(' ')[0]}` : 'Your dashboard'}</h1>
-        {message ? (
-          <p className="auth-intro" role="status">{message}</p>
-        ) : (
+        <h1 id="dashboard-title">{accountName}</h1>
+        {message && <p className="auth-intro" role="status">{message}</p>}
+        {!message && (
           <>
             <p className="auth-intro">Your customer dashboard is planned, but its features are not available yet.</p>
             <a className="header-register auth-submit auth-link-button" href="/">Search medicines and pharmacies</a>
             <button className="dashboard-signout" type="button" onClick={signOut} disabled={isSigningOut}>
-              {isSigningOut ? 'Signing out...' : 'Sign out'}
+              {signOutButtonLabel}
             </button>
             {signOutMessage && <p className="auth-message" role="alert">{signOutMessage}</p>}
           </>

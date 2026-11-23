@@ -16,16 +16,24 @@ function SunIcon() {
 }
 
 export default function ThemeToggle({ theme, onToggle }) {
+  let modeLabel = 'Dark mode'
+  let nextModeLabel = 'light'
+  if (theme === 'dark') {
+    modeLabel = 'Light mode'
+    nextModeLabel = 'dark'
+  }
+
   return (
     <button
       className="theme-toggle"
       type="button"
       aria-pressed={theme === 'dark'}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={`Switch to ${nextModeLabel} mode`}
       onClick={onToggle}
     >
-      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-      <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+      {theme === 'dark' && <SunIcon />}
+      {theme !== 'dark' && <MoonIcon />}
+      <span>{modeLabel}</span>
     </button>
   )
 }
