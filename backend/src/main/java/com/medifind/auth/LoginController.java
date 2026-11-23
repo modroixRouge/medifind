@@ -50,16 +50,16 @@ public class LoginController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter your email and password.");
         }
         try {
-            Authentication signedInAuthentication = loginVerifier.authenticate(
+            Authentication verifiedLoginDetails = loginVerifier.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated(request.email(), request.password()));
             if (servletRequest.getSession(false) != null) {
                 servletRequest.changeSessionId();
             }
-            SecurityContext context = SecurityContextHolder.createEmptyContext();
-            context.setAuthentication(signedInAuthentication);
-            SecurityContextHolder.setContext(context);
-            contextRepository.saveContext(context, servletRequest, response);
-            return findAccount(signedInAuthentication.getName());
+            SecurityContext signedInUserDetails = SecurityContextHolder.createEmptyContext();
+            signedInUserDetails.setAuthentication(verifiedLoginDetails);
+            SecurityContextHolder.setContext(signedInUserDetails);
+            contextRepository.saveContext(signedInUserDetails, servletRequest, response);
+            return findAccount(verifiedLoginDetails.getName());
         } catch (BadCredentialsException error) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email or password is incorrect.");
         }
