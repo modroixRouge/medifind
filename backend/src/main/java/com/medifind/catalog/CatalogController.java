@@ -15,10 +15,10 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/catalog")
 public class CatalogController {
 
-    private final JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate databaseAccess;
 
-    public CatalogController(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+    public CatalogController(JdbcTemplate databaseAccess) {
+        this.databaseAccess = databaseAccess;
     }
 
     // Public search lets visitors browse the catalogue before creating an account.
@@ -59,7 +59,7 @@ public class CatalogController {
                 """;
 
         String searchPattern = "%" + searchTerm + "%";
-        return jdbcTemplate.query(sql, (row, rowNumber) -> new MedicineSearchResult(
+        return databaseAccess.query(sql, (row, rowNumber) -> new MedicineSearchResult(
                 row.getInt("medicine_id"),
                 row.getString("brand_name"),
                 row.getString("generic_name"),
@@ -91,7 +91,7 @@ public class CatalogController {
                 """;
 
         String searchPattern = "%" + searchTerm + "%";
-        return jdbcTemplate.query(sql, (row, rowNumber) -> new PharmacySearchResult(
+        return databaseAccess.query(sql, (row, rowNumber) -> new PharmacySearchResult(
                 row.getInt("id"),
                 row.getString("name"),
                 row.getString("address"),
@@ -143,7 +143,7 @@ public class CatalogController {
                 LIMIT 20
                 """;
 
-        return jdbcTemplate.query(sql, (row, rowNumber) -> new NearbyPharmacyResult(
+        return databaseAccess.query(sql, (row, rowNumber) -> new NearbyPharmacyResult(
                 row.getInt("id"),
                 row.getString("name"),
                 row.getString("address"),
@@ -215,7 +215,7 @@ public class CatalogController {
                 LIMIT 50
                 """;
 
-        return jdbcTemplate.query(sql, (row, rowNumber) -> new NearbyMedicineResult(
+        return databaseAccess.query(sql, (row, rowNumber) -> new NearbyMedicineResult(
                 row.getInt("medicine_id"),
                 row.getString("brand_name"),
                 row.getString("generic_name"),

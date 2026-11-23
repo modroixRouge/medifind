@@ -18,12 +18,12 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/auth")
 public class RegisterController {
 
-    private final JdbcTemplate jdbcTemplate;
-    private final PasswordEncoder passwordEncoder;
+    private final JdbcTemplate databaseAccess;
+    private final PasswordEncoder passwordHasher;
 
-    public RegisterController(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
-        this.jdbcTemplate = jdbcTemplate;
-        this.passwordEncoder = passwordEncoder;
+    public RegisterController(JdbcTemplate databaseAccess, PasswordEncoder passwordHasher) {
+        this.databaseAccess = databaseAccess;
+        this.passwordHasher = passwordHasher;
     }
 
     @PostMapping("/register")
@@ -52,7 +52,7 @@ public class RegisterController {
             String email = request.email().trim().toLowerCase(Locale.ROOT);
             String phone = request.phone().trim();
 
-            Integer existingAccounts = jdbcTemplate.queryForObject(
+            Integer existingAccounts = databaseAccess.queryForObject(
                     "SELECT COUNT(*) FROM users WHERE LOWER(email) = LOWER(?) OR phone = ?",
                     Integer.class, email, phone);
             if (existingAccounts != null && existingAccounts > 0) {
@@ -60,14 +60,14 @@ public class RegisterController {
                         "That email or phone number is already registered.");
             }
 
-            Integer userId = jdbcTemplate.queryForObject("""
+            Integer userId = databaseAccess.queryForObject("""
                     INSERT INTO users (email, phone, password_hash, full_name)
                     VALUES (?, ?, ?, ?)
                     RETURNING id
-                    """, Integer.class, email, phone, passwordEncoder.encode(request.password()), fullName);
+                    """, Integer.class, email, phone, passwordHasher.encode(request.password()), fullName);
 
-            jdbcTemplate.update("INSERT INTO customer (user_id) VALUES (?)", userId);
-            jdbcTemplate.update("""
+            databaseAccess.update("INSERT INTO customer (user_id) VALUES (?)", userId);
+            databaseAccess.update("""
                     INSERT INTO user_role (user_id, role_id)
                     SELECT ?, id FROM roles WHERE role_name = 'customer'
                     """, userId);
@@ -82,7 +82,7 @@ public class RegisterController {
     }
 
     private void saveDefaultAddress(Integer userId, RegisterRequest request) {
-        Integer customerId = jdbcTemplate.queryForObject(
+        Integer customerId = databaseAccess.queryForObject(
                 "SELECT id FROM customer WHERE user_id = ?", Integer.class, userId);
         String digitalAddress = null;
         if (request.digitalAddress() != null) {
@@ -90,7 +90,7 @@ public class RegisterController {
         }
 
         // PostGIS expects longitude first, then latitude.
-        jdbcTemplate.update("""
+        databaseAccess.update("""
                 INSERT INTO customer_address
                     (customer_id, label, address_line, digital_address, location, is_default)
                 VALUES (?, 'Home', ?, ?,

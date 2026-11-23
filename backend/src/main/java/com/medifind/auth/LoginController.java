@@ -24,15 +24,15 @@ import jakarta.servlet.http.HttpServletResponse;
 @RequestMapping("/api/auth")
 public class LoginController {
 
-    private final AuthenticationManager authenticationManager;
+    private final AuthenticationManager loginVerifier;
     private final SecurityContextRepository contextRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate databaseAccess;
 
-    public LoginController(AuthenticationManager authenticationManager,
-            SecurityContextRepository contextRepository, JdbcTemplate jdbcTemplate) {
-        this.authenticationManager = authenticationManager;
+    public LoginController(AuthenticationManager loginVerifier, SecurityContextRepository contextRepository,
+            JdbcTemplate databaseAccess) {
+        this.loginVerifier = loginVerifier;
         this.contextRepository = contextRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.databaseAccess = databaseAccess;
     }
 
     @GetMapping("/csrf")
@@ -47,7 +47,7 @@ public class LoginController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter your email and password.");
         }
         try {
-            Authentication authentication = authenticationManager.authenticate(
+            Authentication authentication = loginVerifier.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated(request.email(), request.password()));
             if (servletRequest.getSession(false) != null) {
                 servletRequest.changeSessionId();
@@ -68,7 +68,7 @@ public class LoginController {
     }
 
     private RegisterController.AccountSummary findAccount(String email) {
-        return jdbcTemplate.queryForObject("""
+        return databaseAccess.queryForObject("""
                 SELECT users.id, users.full_name, users.email,
                        extensions.ST_Y(customer_address.location::extensions.geometry) AS latitude,
                        extensions.ST_X(customer_address.location::extensions.geometry) AS longitude

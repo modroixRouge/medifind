@@ -11,13 +11,16 @@ MediFind is a Ghana-focused medicine discovery and delivery platform. The group 
 
 ## Beginner guide reading order
 
-Read the numbered guides in order. They start with installing and running the project, then explain its database and how the Java backend connects to it, before covering the pages people use.
+Read the numbered guides in order. They start with installing and running the project, then explain its database and how the Java backend connects to it, before covering the pages people use and the files that make up the repository.
 
 1. [System setup guide](documents/01_MediFind_System_Setup_Beginners_Guide.pdf) - install the tools, configure Supabase, and run the apps.
 2. [Database schema guide](documents/02_MediFind_Database_Schema_Guide.pdf) - understand the database tables and their relationships.
 3. [Java and PostgreSQL connection guide](documents/03_MediFind_Java_PostgreSQL_Connection_Beginners_Guide.pdf) - follow the connection from Spring Boot settings to PostgreSQL queries and results.
 4. [Homepage guide](documents/04_MediFind_Homepage_Beginners_Guide.pdf) - understand the React page and how it requests data from the backend.
 5. [Sign-in and registration guide](documents/05_MediFind_SignIn_Registration_Beginners_Guide.pdf) - understand account creation, login, and their backend flow.
+6. [Project file guide](documents/06_MediFind_Project_File_Guide.pdf) - understand what the repository's source, settings, database, and documentation files do.
+
+For an explanation of every backend source/configuration line, see the [backend file-by-file PDF guides](documents/backend/README.md).
 
 The unnumbered [Platform Architecture Summary](documents/MediFind%20Platform%20Architecture%20Summary.pdf) contains the group's original idea. The [Project Overview](documents/MediFind_Project_Overview.pdf) is a companion reference. Consult both when checking product requirements; the numbered guides explain implementation.
 
