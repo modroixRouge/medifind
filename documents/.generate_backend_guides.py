@@ -88,8 +88,13 @@ def explain_sql_line(text, state):
     if "CHECK" in line:
         return "Add a rule that each saved value must satisfy the condition in parentheses."
     if line.startswith("CONSTRAINT"):
+        if "CHECK" in line:
+            state["inside_check"] = True
         return "Give a database rule a readable name. The rest of this line or the next lines define what the rule checks."
+    if line.startswith("AND ") and state.get("inside_check"):
+        return f"Add this second requirement (`{line[4:]}`) to the table CHECK rule. The row is accepted only when both this requirement and the earlier one are true."
     if line == ");" or line == ");":
+        state["inside_check"] = False
         return "Close the CREATE TABLE or CREATE INDEX statement."
     if line.startswith("CREATE "):
         return "Start creating a database object. The following lines specify its name and settings."
@@ -107,7 +112,7 @@ def explain_sql_line(text, state):
         return "Set a default or boolean value used by this table definition."
     if line.startswith("extensions.") or "extensions.ST_" in line:
         return "Use a PostGIS geographic function or type in the `extensions` schema. This part creates or compares map locations."
-    if re.match(r"[a-zA-Z_][\w]*\s+[A-Z][A-Z0-9_]*(\(|\s|,|$)", line):
+    if re.match(r"[a-zA-Z_][\w]*\s+[A-Za-z][A-Za-z0-9_.]*(\s*\([^)]*\))?(\s|,|$)", line):
         name = line.split()[0].rstrip(",")
         purpose = {
             "id": "This is the row's unique id.",
@@ -152,7 +157,43 @@ def explain_sql_line(text, state):
             "password_hash": "This stores a one-way protected password value.",
         }.get(name, f"This stores the `{name.replace('_', ' ')}` value used by the `{state.get('table', 'current')}` records.")
         details = line[len(name):].strip().rstrip(",")
-        return f"Declare `{name}` in the `{state.get('table', 'current')}` table. {purpose} Its SQL type and rules are `{details}`."
+        sql_type = details.split()[0] if details else ""
+        type_meanings = {
+            "SERIAL": "PostgreSQL automatically assigns the next whole-number id.",
+            "INTEGER": "Stores a whole number.",
+            "BIGINT": "Stores a large whole number.",
+            "SMALLINT": "Stores a small whole number.",
+            "VARCHAR": "Stores text up to the character limit in parentheses.",
+            "TEXT": "Stores text without a fixed short character limit.",
+            "BOOLEAN": "Stores true or false.",
+            "DATE": "Stores a calendar date.",
+            "TIME": "Stores a time of day.",
+            "TIMESTAMP": "Stores a date and time.",
+            "NUMERIC": "Stores an exact decimal number, suitable for prices and money amounts.",
+            "DECIMAL": "Stores an exact decimal number, suitable for prices and money amounts.",
+            "extensions.geography": "Stores a geographic point or shape that PostGIS can measure in real-world distances.",
+            "JSONB": "Stores structured JSON data in PostgreSQL's binary JSON format.",
+        }
+        type_note = type_meanings.get(sql_type, f"The declared type is `{sql_type}`.")
+        rules = []
+        if "NOT NULL" in details:
+            rules.append("`NOT NULL` means a row must provide a value")
+        if "DEFAULT" in details:
+            rules.append("`DEFAULT` provides a value when the insert leaves this column out")
+        if "PRIMARY KEY" in details:
+            rules.append("`PRIMARY KEY` makes this the unique row id")
+        if "UNIQUE" in details:
+            rules.append("`UNIQUE` rejects duplicate values")
+        if "REFERENCES" in details:
+            rules.append("`REFERENCES` links this value to an existing row in another table")
+        if "CHECK" in details:
+            rules.append("`CHECK` requires the value to satisfy its condition")
+        rule_note = "; ".join(rules)
+        if rule_note:
+            rule_note = " Its rules say " + rule_note + "."
+        return f"Declare `{name}` in the `{state.get('table', 'current')}` table. {purpose} {type_note}{rule_note}"
+    if ">=" in line or "<=" in line or re.search(r"\s[<>]\s", line):
+        return f"This is part of a database CHECK condition: `{line}`. PostgreSQL uses it to reject a row when the stated allowed range/rule is broken."
     if line in {")", "),", "END", "END;", "$$;", "$$"}:
         return "Close the grouped SQL expression or statement that began above."
     return "This line continues the SQL statement above. Read it together with the surrounding lines to see the complete database rule or query."
@@ -224,6 +265,16 @@ def explain_java_line(text, previous, path, blocks):
         java_types = {"Int": "integer", "Long": "long whole number", "String": "text", "Boolean": "true/false value", "BigDecimal": "precise decimal", "Double": "decimal number", "Object": "object"}
         meaning = meanings.get(column, f"the `{column}` column returned by this SQL query")
         return f"Read `{column}` from the current PostgreSQL row as a Java {java_types[getter]}. This argument supplies {meaning} to the response record being built."
+    if line.startswith('"status", "ok"'):
+        return "Set the JSON response field named `status` to `ok`, telling the caller that this API health check succeeded."
+    if line.startswith('"application", "MediFind API"'):
+        return "Set the JSON response field named `application` to `MediFind API`, identifying which service answered the health request."
+    if line.startswith('"status", "connected"'):
+        return "Set the database-health response field `status` to `connected` after the preceding `SELECT 1` query succeeds."
+    if line.startswith('"database", "Supabase PostgreSQL"'):
+        return "Label the connected data store in the response as Supabase PostgreSQL so the health page identifies what was checked."
+    if line.startswith('"status", "'):
+        return "Set the named JSON response field to the status text shown here; the frontend reads this value to show the operation's result."
     if line.startswith(".password("):
         return "Give Spring Security the stored encoded password so it can compare the submitted password with the saved hash. It never recovers the original password from the hash."
     if line.startswith(".disabled("):
@@ -242,6 +293,46 @@ def explain_java_line(text, previous, path, blocks):
         return "Allow the JSON content-type and CSRF-token headers that the frontend sends."
     if line.startswith(".allowCredentials("):
         return "Allow the browser to include the session cookie with requests, so the backend can recognize a signed-in customer."
+    if line.startswith("registry.addMapping("):
+        return "Apply the CORS rules being configured here to every URL beginning with `/api/`, which covers MediFind's API routes."
+    if line.startswith(".allowedHeaders("):
+        return "Allow the JSON content-type and CSRF-token headers that the React app sends."
+    if line.startswith(".allowCredentials("):
+        return "Allow the browser to include the session cookie when React calls the API."
+    if line.startswith("provider.setPasswordEncoder("):
+        return "Give the authentication provider the password encoder bean so it can compare the submitted password with the stored encoded password."
+    if line.startswith("provider.set"):
+        return "Configure the authentication provider with the named Spring Security setting shown in this method call."
+    if line.startswith(".sessionCreationPolicy("):
+        return "Configure Spring to create a login session only when an endpoint needs one; this is required for the project's session-cookie login."
+    if line.startswith(".securityContext("):
+        return "Tell Spring to use this project's session-backed repository when it saves or loads a signed-in user's identity."
+    if line.startswith(".exceptionHandling("):
+        return "Configure unauthenticated API requests to receive an HTTP error response instead of a browser login page."
+    if line.startswith(".formLogin("):
+        return "Turn off Spring Security's built-in HTML login form because MediFind has its own React login page and API route."
+    if line.startswith(".httpBasic("):
+        return "Turn off HTTP Basic authentication; MediFind uses a session cookie created by its login route instead."
+    if line.startswith(".csrf("):
+        return "Keep CSRF protection enabled and connect it to the token repository used by the React account forms."
+    if line.startswith(".cors("):
+        return "Enable the browser-origin rules configured in WebConfig so local React requests can reach the Java API."
+    if line.startswith(".requestMatchers("):
+        return "Mark health, catalogue, CSRF setup, registration, and login routes as public so guests can use them without an account."
+    if line.startswith(".anyRequest().authenticated"):
+        return "Require a valid signed-in session for every route not explicitly allowed above."
+    if line.startswith(".logout("):
+        return "Set `/api/auth/logout` as the sign-out route and configure the session cleanup actions that follow."
+    if line.startswith(".invalidateHttpSession("):
+        return "Delete the server-side login session when the customer signs out."
+    if line.startswith(".clearAuthentication("):
+        return "Remove the current signed-in identity from Spring Security's context during sign-out."
+    if line.startswith(".deleteCookies("):
+        return "Ask the browser to remove the `JSESSIONID` cookie that points to the signed-in session."
+    if "logoutSuccessHandler" in line:
+        return "Set a custom successful-logout response so the API returns 204 No Content rather than redirecting to a web page."
+    if "response.setStatus(HttpStatus.NO_CONTENT.value())" in line:
+        return "Return HTTP 204 No Content to tell React that logout succeeded and there is no JSON body to read."
     if line.startswith("@RestController"):
         return "Tell Spring this class handles web/API requests and returns response data, often as JSON."
     if line.startswith("@RequestMapping"):
@@ -259,7 +350,9 @@ def explain_java_line(text, previous, path, blocks):
     if line.startswith("@RequestBody"):
         return "Tell Spring to read the request's JSON body and convert it into the Java value that follows."
     if line.startswith("@RequestParam"):
-        return "Tell Spring to read this value from the URL query parameters."
+        setting = re.search(r"defaultValue\s*=\s*\"([^\"]+)\"", line)
+        default = f" If the visitor omits it, use `{setting.group(1)}`." if setting else ""
+        return f"Read this value from the URL query string and pass it into the Java method.{default}"
     if line.startswith("@Transactional"):
         return "Run this method's database changes as one transaction: if a step fails, the group of changes can be rolled back together."
     if line.startswith("@Configuration"):
@@ -286,11 +379,70 @@ def explain_java_line(text, previous, path, blocks):
         method_name = method.group(1) if method else "method"
         if method_name == "main":
             return "Declare the Java startup method that the runtime calls first."
-        return f"Declare the `{method_name}` method. Its return type tells what value it gives back, and the parentheses list information it receives."
+        if method_name in {"MediFindApplication", "HealthController", "LoginController", "RegisterController", "CatalogController"}:
+            return f"Declare the `{method_name}` constructor. Spring supplies the required helper objects in its parameters, and this constructor stores them so the controller can use them later."
+        method_purposes = {
+            "getHealth": "reports that the API is running without checking PostgreSQL",
+            "getDatabaseHealth": "runs a small query to check that Java can reach PostgreSQL",
+            "searchMedicines": "searches medicine names and returns stocked listings from verified pharmacies",
+            "searchPharmacies": "searches verified pharmacy names and addresses",
+            "findNearbyPharmacies": "searches nearby pharmacies and retries up to 25 km if no pharmacies are found",
+            "findNearbyMedicines": "searches nearby available medicine and retries up to 25 km if none is found",
+            "register": "validates the submitted details, creates the customer records, and returns an account summary",
+            "saveDefaultAddress": "saves the customer's Home address and PostGIS location point",
+            "hasText": "checks that required address text is not null or blank",
+            "login": "checks the credentials, stores the verified login in a session, and returns account details",
+            "csrfToken": "returns the browser's CSRF protection token",
+            "currentAccount": "returns details for the currently authenticated customer",
+            "findAccount": "loads a customer's name, email, and saved coordinates from PostgreSQL",
+            "addCorsMappings": "allows the local React development site to call the backend",
+            "passwordEncoder": "provides Spring Security's password-hashing helper",
+            "authenticationManager": "provides the credential-checking component to Spring Security",
+            "userDetailsService": "loads the saved hash, account status, and roles for a login email",
+            "securityContextRepository": "provides session storage for the verified login identity",
+            "csrfTokenRepository": "provides session storage for CSRF protection tokens",
+            "securityFilterChain": "defines public routes, protected routes, CSRF checks, sessions, and logout behavior",
+        }.get(method_name, "performs the specific operation named by the method")
+        return f"Declare `{method_name}`. Here it {method_purposes}. Its return type tells what it sends back to the caller."
     if line.startswith("private ") and "(" in line and ("{" in line or line.endswith("{")):
         method = re.search(r"\b(\w+)\s*\(", line)
         method_name = method.group(1) if method else "helper"
-        return f"Declare a private helper method named `{method_name}`. Private means other classes cannot call it directly."
+        helper_purposes = {
+            "queryNearbyPharmacies": "runs the pharmacy distance query for a coordinate and radius",
+            "queryNearbyMedicines": "runs the in-stock medicine distance query for a coordinate and radius",
+            "checkCoordinates": "rejects invalid GPS values before a PostGIS search",
+            "makeSearchTerm": "trims and shortens search text before it reaches SQL",
+            "saveDefaultAddress": "writes the customer's address and geographic point during registration",
+            "hasText": "checks that a required text value contains non-space characters",
+            "findAccount": "retrieves one customer's account and saved location from the database",
+        }.get(method_name, "supports this class's account or catalogue operation")
+        return f"Declare the private helper `{method_name}`. It {helper_purposes}. `private` means only this class can call it directly."
+    if "AuthenticationManager loginVerifier" in line:
+        return "This constructor parameter is Spring Security's login-checking service. Spring supplies the service when it creates LoginController, and the constructor saves it in the `loginVerifier` field."
+    if "PasswordEncoder passwordHasher" in line:
+        return "This constructor parameter is Spring Security's password-hashing helper. Spring supplies it, and the constructor saves it in the `passwordHasher` field for registration."
+    if "JdbcTemplate databaseAccess" in line:
+        return "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL."
+    if "SecurityContextRepository contextRepository" in line:
+        return "This constructor parameter is Spring's session-storage helper. The constructor saves it so LoginController can keep a successful sign-in active across browser requests."
+    if "@RequestParam double latitude" in line:
+        return "Read the latitude query parameter (north/south position) from the URL and pass it into the nearby-search method."
+    if "@RequestParam double longitude" in line:
+        return "Read the longitude query parameter (east/west position) from the URL and pass it into the nearby-search method."
+    if "@RequestParam(defaultValue = \"5000\") int radiusMeters" in line:
+        return "Read the requested search radius in meters. If the URL omits it, start at 5,000 meters (5 km)."
+    if "HttpServletRequest servletRequest" in line:
+        return "Receive the current browser request so the login method can inspect and, when needed, renew its session id."
+    if "HttpServletResponse response" in line:
+        return "Receive the response being sent to the browser so Spring Security can save the new login session/cookie."
+    field_explanations = {
+        "private final AuthenticationManager loginVerifier;": "Declare a private field named `loginVerifier` that holds Spring Security's `AuthenticationManager`. Spring supplies this object through the LoginController constructor, and the login method calls `loginVerifier.authenticate(...)` to check the submitted email and password. `private` keeps this field inside LoginController; `final` means it is assigned once in the constructor and cannot later be replaced. `AuthenticationManager` is the object's type; `loginVerifier` is this field's descriptive name.",
+        "private final JdbcTemplate databaseAccess;": "Declare a private field named `databaseAccess` that holds Spring's `JdbcTemplate`. The controller uses it to send SQL to PostgreSQL, such as looking up accounts or searching medicines. `private` keeps it inside this controller; `final` means the constructor sets it once and it cannot later be replaced. `JdbcTemplate` is the object's type; `databaseAccess` is this field's name.",
+        "private final PasswordEncoder passwordHasher;": "Declare a private field named `passwordHasher` that holds Spring Security's password-encoding helper. RegisterController calls it to hash a new password before saving it, and Spring Security uses the same kind of helper when checking a login. `private` keeps it inside this controller; `final` means the constructor sets it once. `PasswordEncoder` is the object's type; `passwordHasher` is this field's descriptive name.",
+        "private final SecurityContextRepository contextRepository;": "Declare a private field named `contextRepository` that holds the component used to save a verified login in the server session. LoginController uses it after successful authentication so later browser requests can remain signed in. `private` keeps it inside the controller; `final` means the constructor sets it once. `SecurityContextRepository` is the type; `contextRepository` is the field name.",
+    }
+    if line in field_explanations:
+        return field_explanations[line]
     record_field = re.match(r"(Integer|String|Double|Boolean|Long|BigDecimal)\s+(\w+),?", line)
     if record_field:
         field_type, field_name = record_field.groups()
@@ -337,31 +489,32 @@ def explain_java_line(text, previous, path, blocks):
         "return new AccountSummary(userId, fullName, email, request.latitude(), request.longitude());": "Create the registration response using the new user id, cleaned name and email, and the submitted map coordinates. The password is deliberately not included.",
         "return accounts.getFirst();": "Use the first account row PostgreSQL found for this email. The email uniqueness rule means there should be at most one such row.",
         "return id;": "Return the value of the id field from this record so Java or JSON serialization can read it.",
-        "return null;": "Tell the caller that there is no current account value to return."
+        "return null;": "Tell the caller that there is no current account value to return.",
+        "return value != null && !value.isBlank();": "Return true only when `value` exists and contains at least one non-space character. The registration helper uses this to require a delivery address."
     }
     if line in specific_returns:
         return specific_returns[line]
     specific_lines = {
         "String searchTerm = makeSearchTerm(query);": "Take the text from the URL's `query` parameter, trim its outside spaces, and cap it at 100 characters using the helper below.",
-        "Integer existingAccounts = jdbcTemplate.queryForObject(": "Ask PostgreSQL to count users with a matching email or phone number. The returned count decides whether registration should be rejected as a duplicate.",
-        "Integer userId = jdbcTemplate.queryForObject(\"\"\"": "Insert the new user row, then use PostgreSQL's `RETURNING id` result to save the new account id for the customer, role, address, and response steps.",
-        "Integer customerId = jdbcTemplate.queryForObject(": "Look up the customer-profile id linked to the new user id so the Home address can be attached to the correct customer.",
+        "Integer existingAccounts = databaseAccess.queryForObject(": "Ask PostgreSQL to count users with a matching email or phone number. The returned count decides whether registration should be rejected as a duplicate.",
+        "Integer userId = databaseAccess.queryForObject(\"\"\"": "Insert the new user row, then use PostgreSQL's `RETURNING id` result to save the new account id for the customer, role, address, and response steps.",
+        "Integer customerId = databaseAccess.queryForObject(": "Look up the customer-profile id linked to the new user id so the Home address can be attached to the correct customer.",
         "String searchPattern = \"%\" + searchTerm + \"%\";": "Wrap the words in SQL `%` wildcards. PostgreSQL's `ILIKE` will then find brand or generic names containing those words, ignoring upper/lowercase.",
         "String searchPattern = \"%\" + searchTerm + \"%\";": "Wrap the words in SQL `%` wildcards. PostgreSQL's `ILIKE` will then find brand or generic names containing those words, ignoring upper/lowercase.",
         "int safeRadius = Math.max(100, Math.min(radiusMeters, 25000));": "Clamp the radius to 100–25,000 metres so a caller cannot request a negative/tiny distance or an unbounded search.",
         "String fullName = request.fullName().trim();": "Remove spaces at the start and end of the submitted name before saving it.",
         "String email = request.email().trim().toLowerCase(Locale.ROOT);": "Remove outside spaces and lowercase the submitted email in a locale-independent way before checking duplicates and saving it.",
         "String phone = request.phone().trim();": "Remove outside spaces from the phone number before duplicate checking and saving.",
-        "Authentication authentication = authenticationManager.authenticate(": "Ask Spring Security to verify the submitted email and password against the saved user and password hash. If they do not match, Spring throws an authentication error.",
+        "Authentication authentication = loginVerifier.authenticate(": "Ask Spring Security to verify the submitted email and password against the saved account and password hash. If they do not match, Spring throws an authentication error.",
         "SecurityContext context = SecurityContextHolder.createEmptyContext();": "Create an empty holder for the identity Spring has just verified; the next lines place that identity in it and save it to the browser session.",
-        "List<AccountLogin> accounts = jdbcTemplate.query(": "Search the users table by email and convert each matching row into an AccountLogin containing its saved email, password hash, and active status.",
+        "List<AccountLogin> accounts = jdbcTemplate.query(": "Search the users table by email and convert the matching row into an AccountLogin containing its saved email, password hash, and active status.",
         "List<String> roles = jdbcTemplate.queryForList(\"\"\"": "Query the role tables for every role attached to this account. The resulting list becomes the account's Spring Security permissions.",
         "String searchPattern = \"%\" + searchTerm + \"%\";": "Put SQL wildcard percent signs around the user's words. This lets ILIKE find those words anywhere inside a medicine or pharmacy name.",
         "List<NearbyPharmacyResult> nearbyPharmacies = queryNearbyPharmacies(": "Run the first nearby-pharmacy SQL search using the validated customer coordinates and the safely limited radius.",
         "List<NearbyMedicineResult> nearbyMedicines = queryNearbyMedicines(": "Run the first nearby-medicine SQL search using the validated customer coordinates and the safely limited radius.",
-        "Integer existingAccounts = jdbcTemplate.queryForObject(": "Ask PostgreSQL to count users with this email or phone. The count is used immediately below to reject duplicate registration.",
-        "Integer userId = jdbcTemplate.queryForObject(\"\"\"": "Insert the new user row and capture its generated id using PostgreSQL's `RETURNING id` clause. The id is then used for the customer, role, and address rows.",
-        "Integer customerId = jdbcTemplate.queryForObject(": "Find the customer-profile id linked to this new user so the address is saved under the correct customer.",
+        "Integer existingAccounts = databaseAccess.queryForObject(": "Ask PostgreSQL to count users with this email or phone. The count is used immediately below to reject duplicate registration.",
+        "Integer userId = databaseAccess.queryForObject(\"\"\"": "Insert the new user row and capture its generated id using PostgreSQL's `RETURNING id` clause. The id is then used for the customer, role, and address rows.",
+        "Integer customerId = databaseAccess.queryForObject(": "Find the customer-profile id linked to this new user so the address is saved under the correct customer.",
         "String sql = \"\"\"": "Start the multi-line SQL used by this controller. The following lines select and filter exactly the data returned to the page.",
         "String searchPattern = \"%\" + searchTerm + \"%\";": "Wrap the cleaned search phrase in SQL wildcards so PostgreSQL can find it inside a medicine/pharmacy name.",
         "if (searchTerm.isEmpty()) {": "Check whether trimming left no search words. The next line returns an empty result list instead of searching every medicine.",
@@ -376,22 +529,103 @@ def explain_java_line(text, previous, path, blocks):
         "if (!Double.isFinite(latitude) || latitude < -90 || latitude > 90": "Reject missing/non-number-like or out-of-range latitude/longitude values before asking PostGIS to search.",
         "String digitalAddress = null;": "Start with no GhanaPost GPS value. If the optional field was supplied, the following `if` replaces null with its trimmed text.",
         "String sql = \"\"\"": "Begin a multi-line SQL string. The following SELECT/JOIN/WHERE lines define the exact search sent to PostgreSQL.",
-        "jdbcTemplate.queryForObject(\"SELECT 1\", Integer.class);": "Send the tiny SQL query `SELECT 1` to PostgreSQL. If it succeeds, Java could connect and the endpoint can report the database as connected.",
+        "databaseAccess.queryForObject(\"SELECT 1\", Integer.class);": "Send the tiny SQL query `SELECT 1` to PostgreSQL. If it succeeds, Java could connect and the endpoint can report the database as connected.",
         "String email = request.email().trim().toLowerCase(Locale.ROOT);": "Normalize the email so `Name@example.com` and `name@example.com` are treated consistently during lookup.",
     }
     if line in specific_lines:
         return specific_lines[line]
     if line.startswith("return jdbcTemplate.query("):
         return "Run this controller's SQL against PostgreSQL, turn every returned row into the result record described below, and return that list to the browser as JSON."
+    if line.startswith("return databaseAccess.query("):
+        return "Run this SQL through the configured PostgreSQL connection, convert each database row into the result record shown below, and return those results to the browser as JSON."
     if line.startswith("return jdbcTemplate.queryForObject("):
         return "Run this SQL and return its single mapped result. In this method the result is the matching customer's id, profile, or coordinate values."
+    if line.startswith("return databaseAccess.queryForObject("):
+        return "Run this SQL through the configured PostgreSQL connection and return the one account/profile value built from the matching database row."
+    if line.startswith("databaseAccess.update(\"INSERT INTO customer (user_id)"):
+        return "Insert the customer profile and connect it to the newly created user id using the `?` parameter."
+    if line.startswith("databaseAccess.update("):
+        return "Send this INSERT statement to PostgreSQL to save the registration data. The following SQL lines name the table and columns, and Java supplies each `?` value separately."
+    if line.startswith('""", Integer.class, email, phone);'):
+        return "Finish the duplicate-count query and bind the cleaned email to the first `?` and the cleaned phone to the second. The result is read as an Integer count."
+    if line.startswith('""", Integer.class, email, phone, passwordHasher.encode'):
+        return "Finish inserting the new account: bind email, phone, encoded password, and full name in the same order as the SQL columns, then read the generated id as an Integer."
+    if line.startswith('""", Integer.class, userId);'):
+        return "Finish the profile lookup by binding the new user's id to the SQL placeholder and reading the matching customer id as an Integer."
+    if line.startswith('""", Integer.class, account.email()).stream()'):
+        return "Finish loading role names for this email, then begin a stream so each lowercase database role can be converted to Spring's role naming format."
+    if line.startswith('), searchPattern, searchPattern);'):
+        return "Finish the medicine/pharmacy query and fill its two `ILIKE ?` placeholders with the same wildcard search pattern: one for brand name and one for generic name (or pharmacy name and address)."
+    if line.startswith('), longitude, latitude, radiusMeters);'):
+        return "Finish the PostGIS nearby query and bind longitude first, latitude second, and the distance limit in meters third; that ordering matches the SQL placeholders."
+    if line.startswith('), customerId, request.addressLine().trim(), digitalAddress,'):
+        return "Bind the address owner, trimmed street directions, and optional GhanaPost GPS address to the first three INSERT placeholders."
+    if line.startswith('request.longitude(), request.latitude());'):
+        return "Bind longitude before latitude to the PostGIS point placeholders, then complete the address INSERT."
+    if line.startswith('""", customerId);'):
+        return "Finish the address-owner lookup by binding the customer id to its `?` placeholder."
+    if line.startswith('""", String.class, email);'):
+        return "Bind the submitted email to the SQL placeholder and tell JdbcTemplate to read the matching value as text."
+    if line.startswith('""", String.class, account.email()).stream()'):
+        return "Bind this account's email to the role query, read role names as strings, then stream the names so the following line can format them as authorities."
+    if line.startswith(".requestMatchers("):
+        return "List routes that visitors may use without signing in: health, catalogue search, CSRF-token setup, registration, and login."
+    if line.startswith(".anyRequest().authenticated()"):
+        return "Require a signed-in session for every route not listed as public above."
+    if line.startswith(".csrf(csrf ->"):
+        return "Turn on CSRF protection and tell Spring to use the session-backed token repository configured in this project."
+    if line.startswith(".logout(logout ->"):
+        return "Configure logout at `/api/auth/logout`; the chained lines below clear the session and return a successful no-content response."
+    if line.startswith(".invalidateHttpSession("):
+        return "Destroy the server-side session during logout so the old browser session cannot remain signed in."
+    if line.startswith(".clearAuthentication("):
+        return "Remove the authenticated user from Spring Security's current context during logout."
+    if line.startswith(".deleteCookies("):
+        return "Ask the browser to delete the `JSESSIONID` cookie that identifies the signed-in session."
+    if "response.setStatus(HttpStatus.NO_CONTENT.value())" in line:
+        return "Respond with HTTP 204 No Content to show that logout succeeded and intentionally has no response body."
+    exact_code_explanations = {
+        "return customerId;": "Return the database id for this customer's profile. The caller uses it as the foreign key when saving the Home address.",
+        "return isValid;": "Return true or false to tell the nearby-search method whether both coordinates are usable GPS values.",
+        "return queryForObject;": "Return the one value read from PostgreSQL to the method that requested it.",
+        "return response.json();": "Read the successful server response as JSON and give the resulting JavaScript object/list back to the page.",
+        "return results;": "Return the matching catalogue rows from this search method so Spring can send them in the HTTP response.",
+        "return provider::authenticate;": "Give Spring a reference to the provider's credential-checking method; the login flow uses it to verify email and password.",
+        "return Map.of(": "Begin a JSON status object. The next lines provide the status word and service name returned by this health endpoint.",
+        "return makeSearchTerm(query);": "Return the cleaned version of the visitor's search text so the controller can use it in its SQL search.",
+        "return databaseAccess.queryForObject(\"SELECT 1\", Integer.class);": "Run `SELECT 1` and read its result as an Integer. The health endpoint uses successful completion to prove PostgreSQL is reachable.",
+        "return servletResponse;": "Return the servlet response after the authentication/session action has updated it.",
+        "return account;": "Return the account data that was loaded for the currently authenticated user.",
+        "return searchResults;": "Return the list of search results built from the database rows.",
+        "return List.of();": "Return an empty list because the search text is blank. React receives no result cards, and the backend avoids querying the entire catalogue without search words.",
+        "if (coordinates) {": "Check whether the browser has supplied coordinates; the message/button should say a location is selected only when coordinates exist.",
+        "if (isFindingLocation) {": "Check whether the browser is still looking up GPS. While it is, the location button shows a waiting message.",
+        "if (isSubmitting) {": "Check whether the form request is in progress so the button can show that account creation/sign-in is underway.",
+        "if (account) {": "Check whether the account lookup found a signed-in customer before choosing the signed-in version of this action/message.",
+        "if (!account) {": "Check that no signed-in account was found before showing the guest links or redirecting to login.",
+        "if (nearbyStatus === 'loading') {": "Check whether the nearby request is running so the page can show a waiting label and prevent a duplicate request.",
+        "if (!accountLoaded) {": "Check whether the initial signed-in account lookup is still pending; until it finishes, the location action stays disabled.",
+        "if (message) {": "If an account-loading or form error/status message exists, show it instead of the normal dashboard content.",
+        "if (!message) {": "Show the placeholder dashboard controls only after there is no loading/error message to display.",
+        "if (error instanceof TypeError) {": "Treat a browser fetch/network TypeError as an unreachable API and show the specific backend-not-running message.",
+        "if (response.status === 204) {": "A 204 response means the server succeeded but intentionally sent no body (as logout does); return null instead of trying to parse empty text as JSON.",
+        "if (!response.ok) {": "Detect an HTTP error response so the code can show the server's explanation instead of treating it as successful data.",
+        "if (createdEmail) {": "Show the account-created confirmation only when the backend returned the new customer's email address.",
+        "throw new ResponseStatusException(HttpStatus.BAD_REQUEST,": "Stop processing and send HTTP 400 (Bad Request) because the customer input failed validation. The following string is the message shown to the caller.",
+        "throw new ResponseStatusException(HttpStatus.CONFLICT,": "Stop registration and send HTTP 409 (Conflict) because the email or phone is already in use.",
+        "throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,": "Stop login and send HTTP 401 (Unauthorized) because authentication failed or the account is not authorized.",
+        "catch (DataIntegrityViolationException error) {": "Catch a PostgreSQL constraint violation, such as a duplicate email/phone, and translate it into a clear HTTP conflict response.",
+        "catch (BadCredentialsException error) {": "Catch Spring Security's wrong-email/password failure and return the same safe login error instead of revealing which field was wrong.",
+    }
+    if line in exact_code_explanations:
+        return exact_code_explanations[line]
     if ".map(role -> \"ROLE_\" + role.toUpperCase())" in line:
         return "Convert each stored role such as `customer` into Spring Security's authority form such as `ROLE_CUSTOMER` so access rules can compare it."
-    if line.startswith("jdbcTemplate.update(\"INSERT INTO customer (user_id)"):
+    if line.startswith("databaseAccess.update(\"INSERT INTO customer (user_id)"):
         return "Create the customer-profile row linked to the new user account. The `?` is replaced with the new user's id, not pasted into the SQL text."
     if line.startswith("saveDefaultAddress(userId, request)"):
         return "Call the helper that saves the required Home address and GPS point for the new customer."
-    if line.startswith("passwordEncoder.encode(request.password())"):
+    if line.startswith("passwordHasher.encode(request.password())"):
         return "Hash the submitted password before it is stored. Only the protected hash is saved in the users table."
     if line.startswith("extensions.ST_Distance("):
         return "Ask PostGIS to calculate the distance in meters between the pharmacy's saved point and the customer's point; this value is shown as 'distance away'."
@@ -439,11 +673,44 @@ def explain_java_line(text, previous, path, blocks):
         "WHERE pharmacy.verification_status = 'verified'": "Only include pharmacies that have passed the platform verification process.",
         "WHERE LOWER(users.email) = LOWER(?)": "Find the user row whose email matches the signed-in email, without treating upper/lowercase differences as different addresses.",
         "WHERE LOWER(email) = LOWER(?) OR phone = ?": "Count users with either the same email ignoring capitalization or the same phone number; the controller rejects the registration if the count is above zero.",
+        "SELECT email, password_hash, is_active FROM users WHERE LOWER(email) = LOWER(?)": "Read the login email, saved password hash, and account-enabled flag for the user whose email matches the submitted email regardless of capitalization.",
+        "SELECT COUNT(*) FROM users WHERE LOWER(email) = LOWER(?) OR phone = ?": "Count how many existing users share this email (ignoring case) or this phone number. A positive count means registration must stop.",
+        "INSERT INTO users (email, phone, password_hash, full_name)": "Start creating the main sign-in account row using the cleaned email/phone/name and the encoded password hash.",
+        "VALUES (?, ?, ?, ?)": "Fill the user table's email, phone, password_hash, and full_name columns in that same order. Java supplies each value separately to keep SQL safe.",
+        "RETURNING id": "Ask PostgreSQL to return the id it just generated for the new user row, so the next inserts can link to it.",
+        "INSERT INTO customer (user_id) VALUES (?)": "Create a customer profile connected to the user account id passed in this placeholder.",
+        "INSERT INTO user_role (user_id, role_id)": "Begin assigning a role to the newly created user by inserting a user/role relationship row.",
+        "SELECT ?, id FROM roles WHERE role_name = 'customer'": "Use the new user's id and look up the database id for the `customer` role; together they form the user's role assignment.",
+        "SELECT id FROM customer WHERE user_id = ?": "Find the profile id for the newly created user so the Home address references the customer table's id.",
+        "INSERT INTO customer_address": "Begin inserting the customer's saved delivery address and its geographic point.",
+        "(customer_id, label, address_line, digital_address, location, is_default)": "Choose the address columns: owning customer, label, street/directions, optional GhanaPost GPS code, map point, and whether this is the default.",
+        "VALUES (?, 'Home', ?, ?,": "Set the address owner from the customer id, label this first address `Home`, then bind the typed street address and optional digital address.",
+        "TRUE)": "Mark this newly saved Home address as the customer's default address.",
+        "SELECT roles.role_name": "Read the role name so the result can be turned into a Spring Security permission.",
+        "FROM roles": "Use the roles table as the source of role names assigned to the user.",
+        "JOIN user_role ON user_role.role_id = roles.id": "Connect a role to users through the join table that records which users hold which roles.",
+        "JOIN users ON users.id = user_role.user_id": "Connect each role assignment back to the actual user account.",
+        "SELECT users.id, users.full_name, users.email,": "Load the account id, display name, and email that the frontend needs to show the signed-in customer.",
+        "extensions.ST_Y(customer_address.location::extensions.geometry) AS latitude,": "Convert the saved geographic point to geometry and read its Y coordinate (latitude) for the account response.",
+        "extensions.ST_X(customer_address.location::extensions.geometry) AS longitude": "Read the X coordinate (longitude) from the saved geographic point for the account response.",
+        "customer_address.location::extensions.geometry) AS latitude,": "Treat the stored geographic location as geometry so PostGIS can read its latitude coordinate.",
+        "customer_address.location::extensions.geometry) AS longitude": "Treat the stored geographic location as geometry so PostGIS can read its longitude coordinate.",
+        ")::extensions.geography,": "Convert the generated GPS point to PostGIS geography so distance calculations use real-world meters.",
+        "TRUE)": "Set the new address row's `is_default` value to true, making this Home address the default one for this customer.",
+        "LEFT JOIN customer_address": "Include the customer even if no default address row exists; if one does, its coordinates are returned.",
+        "AND customer_address.is_default = TRUE": "Match only the address the customer marked as their default Home location.",
+        "(row, rowNumber) -> new MedicineSearchResult(": "For each matching medicine database row, start building one MedicineSearchResult object to send to React.",
+        "(row, rowNumber) -> new PharmacySearchResult(": "For each matching pharmacy row, start building one PharmacySearchResult object for the browser response.",
+        "(row, rowNumber) -> new NearbyPharmacyResult(": "For each nearby pharmacy row, build the result object that includes its address, open status, and distance.",
+        "(row, rowNumber) -> new NearbyMedicineResult(": "For each nearby medicine row, build the result object that includes the stock, price, pharmacy, and distance.",
+        "(result, row) -> new AccountLogin(": "Convert the matched users-table row into an AccountLogin object containing the fields Spring Security needs to verify login.",
+        "(result, row) -> new RegisterController.AccountSummary(": "Convert the selected database columns into the account summary returned to React; this summary contains no password.",
     }
     if line in sql_line_meanings:
         return sql_line_meanings[line]
     if line.startswith("if ") or line.startswith("if("):
-        return "Check the condition in parentheses. The indented block runs only when that condition is true."
+        condition = line[line.find("(") + 1:].removesuffix("{").strip().rstrip(")")
+        return f"Evaluate `{condition}`. If it is true, execute the indented block immediately below; if false, skip that block."
     if line.startswith("else if"):
         return "If the earlier condition was false, check this next condition."
     if line == "else {":
@@ -453,7 +720,21 @@ def explain_java_line(text, previous, path, blocks):
     if line.startswith("catch ("):
         return "Begin handling the named type of error if it happened in the preceding try block."
     if line.startswith("return "):
-        return "Return the value or result from this method to the code that called it."
+        expression = line[len("return "):].rstrip(";").strip()
+        meanings = {
+            "true": "the validation passed",
+            "false": "the validation failed",
+            "phone": "the cleaned phone number",
+            "fullName": "the cleaned customer's name",
+            "email": "the normalized lowercase email address",
+            "account.email()": "the email belonging to the account Spring Security loaded",
+            "nearbyPharmacies": "the nearby pharmacy results assembled by the query above",
+            "nearbyMedicines": "the nearby medicine results assembled by the query above",
+            "searchTerm": "the trimmed, length-limited search text",
+            "response.json()": "the response body decoded from JSON",
+        }
+        meaning = meanings.get(expression, f"the expression `{expression}`, evaluated by this method")
+        return f"Return {meaning} to the code that called this method."
     if line == "return;":
         return "Finish this method now without returning a value."
     if line.startswith("throw new "):
@@ -511,15 +792,19 @@ def explain_java_line(text, previous, path, blocks):
         return "Open a code block. The statements inside belong to the class, method, or control structure declared here."
     if line.endswith(";"):
         if " = " in line:
-            return "Assign the result on the right to the variable on the left. The semicolon ends this Java statement."
-        return "Complete this Java instruction. The semicolon marks the end of the statement."
+            left, right = line[:-1].split(" = ", 1)
+            variable = left.rsplit(" ", 1)[-1]
+            return f"Set `{variable}` (declared as `{left.rsplit(' ', 1)[0]}`) to the value of `{right}`. The rest of this method uses `{variable}` for its named purpose."
+        call = line[:-1]
+        method = call.split("(", 1)[0]
+        return f"Call `{method}` with the arguments shown on this line. In this method, that call performs the named update/action; the semicolon ends the instruction."
     if line.endswith(","):
         return "Continue the argument or field list; the next line supplies another item."
     if line.startswith("}"):
         return "Close a Java block or grouped expression opened earlier."
     if line.startswith(". ") or line.startswith("."):
         return "Continue the method-call chain above by configuring or calling another method."
-    return "This line continues the Java declaration or expression above. Read it with the neighboring lines to understand the complete instruction."
+    return f"This line is the Java fragment `{line}`. It supplies an argument or continuation to the method call/declaration immediately above; the exact value shown here is part of that operation."
 
 
 def explain_xml_line(text):
