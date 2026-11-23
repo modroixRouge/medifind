@@ -21,11 +21,13 @@ public class RegisterController {
     private final JdbcTemplate databaseAccess;
     private final PasswordEncoder passwordHasher;
 
+    // Receives the database helper and password tool needed to create accounts.
     public RegisterController(JdbcTemplate databaseAccess, PasswordEncoder passwordHasher) {
         this.databaseAccess = databaseAccess;
         this.passwordHasher = passwordHasher;
     }
 
+    // Checks the registration form, saves a customer account, and returns its summary.
     @PostMapping("/register")
     @Transactional
     public AccountSummary register(@RequestBody RegisterRequest request) {
@@ -81,6 +83,7 @@ public class RegisterController {
         }
     }
 
+    // Saves the required address and map point as the customer's default Home location.
     private void saveDefaultAddress(Integer userId, RegisterRequest request) {
         Integer customerId = databaseAccess.queryForObject(
                 "SELECT id FROM customer WHERE user_id = ?", Integer.class, userId);
@@ -102,11 +105,14 @@ public class RegisterController {
                 request.longitude(), request.latitude());
     }
 
+    // Reports whether a value contains at least one non-space character.
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
 
+    // Describes the account information returned to the frontend after registration.
     public record AccountSummary(Integer id, String fullName, String email, Double latitude, Double longitude) { }
+    // Describes the fields the frontend sends when someone creates an account.
     public record RegisterRequest(String fullName, String email, String phone, String password,
             String addressLine, String digitalAddress, Double latitude, Double longitude) { }
 }

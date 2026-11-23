@@ -1,5 +1,6 @@
 import ThemeToggle from './ThemeToggle.jsx'
 
+// Provides the shared header, theme button, and content area for account pages.
 export default function AuthLayout({ theme, onToggleTheme, wide = false, children }) {
   let contentClassName = 'auth-content'
   if (wide) {

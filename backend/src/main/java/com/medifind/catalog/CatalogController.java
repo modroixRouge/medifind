@@ -17,6 +17,7 @@ public class CatalogController {
 
     private final JdbcTemplate databaseAccess;
 
+    // Receives the database helper used to find medicines and pharmacies.
     public CatalogController(JdbcTemplate databaseAccess) {
         this.databaseAccess = databaseAccess;
     }
@@ -99,7 +100,7 @@ public class CatalogController {
         ), searchPattern, searchPattern);
     }
 
-    // Start nearby searches at 5 km. If empty, look farther away up to 25 km.
+    // Finds nearby approved pharmacies and widens the search when none are close.
     @GetMapping("/nearby/pharmacies")
     public List<NearbyPharmacyResult> findNearbyPharmacies(
             @RequestParam double latitude,
@@ -119,6 +120,7 @@ public class CatalogController {
         return nearbyPharmacies;
     }
 
+    // Runs the pharmacy search for one chosen distance around the visitor.
     private List<NearbyPharmacyResult> queryNearbyPharmacies(
             double latitude,
             double longitude,
@@ -172,6 +174,7 @@ public class CatalogController {
         return nearbyMedicines;
     }
 
+    // Runs the medicine search for one chosen distance around the visitor.
     private List<NearbyMedicineResult> queryNearbyMedicines(
             double latitude,
             double longitude,
@@ -252,6 +255,7 @@ public class CatalogController {
         return searchTerm;
     }
 
+    // Describes the medicine and pharmacy details returned by a text search.
     public record MedicineSearchResult(
             Integer medicineId,
             String brandName,
@@ -265,6 +269,7 @@ public class CatalogController {
             Long availableQuantity
     ) { }
 
+    // Describes one pharmacy returned by a text search.
     public record PharmacySearchResult(
             Integer pharmacyId,
             String name,
@@ -272,6 +277,7 @@ public class CatalogController {
             Boolean open
     ) { }
 
+    // Describes one nearby pharmacy, including its distance from the visitor.
     public record NearbyPharmacyResult(
             Integer pharmacyId,
             String name,
@@ -280,6 +286,7 @@ public class CatalogController {
             Long distanceMeters
     ) { }
 
+    // Describes nearby medicine, stock, price, pharmacy, and distance information.
     public record NearbyMedicineResult(
             Integer medicineId,
             String brandName,

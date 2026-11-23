@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AuthLayout from '../components/AuthLayout.jsx'
 import { loginAccount } from '../api.js'
 
+// Shows the sign-in form and sends its email and password to the Java API.
 export default function LoginPage({ theme, onToggleTheme }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -13,6 +14,7 @@ export default function LoginPage({ theme, onToggleTheme }) {
     submitButtonLabel = 'Signing in...'
   }
 
+  // Submits the form, then opens the dashboard when Java accepts the login.
   async function handleSubmit(event) {
     event.preventDefault()
     setMessage('')

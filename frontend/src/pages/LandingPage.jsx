@@ -9,6 +9,7 @@ import {
   searchPharmacies,
 } from '../api.js'
 
+// Draws the small pharmacy symbol used in the page's feature cards.
 function PharmacyIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
@@ -17,6 +18,7 @@ function PharmacyIcon() {
   )
 }
 
+// Draws the symbol that represents prescription support.
 function PrescriptionIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
@@ -26,6 +28,7 @@ function PrescriptionIcon() {
   )
 }
 
+// Draws the symbol that represents medicine delivery.
 function DeliveryIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
@@ -37,6 +40,7 @@ function DeliveryIcon() {
   )
 }
 
+// Draws the shield symbol used for trust and safety information.
 function ShieldIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -46,6 +50,7 @@ function ShieldIcon() {
   )
 }
 
+// Marks the selected search button so its style shows the current choice.
 function getSearchTypeClass(currentType, buttonType) {
   if (currentType === buttonType) {
     return 'search-type active'
@@ -53,6 +58,7 @@ function getSearchTypeClass(currentType, buttonType) {
   return 'search-type'
 }
 
+// Chooses a style class that matches whether a pharmacy is open.
 function getOpenStatusClass(isOpen) {
   if (isOpen) {
     return 'open-status is-open'
@@ -60,6 +66,7 @@ function getOpenStatusClass(isOpen) {
   return 'open-status'
 }
 
+// Draws a decorative location image for the nearby search section.
 function LocationIllustration() {
   return (
     <div className="location-illustration" aria-hidden="true">
@@ -89,6 +96,7 @@ function LocationIllustration() {
   )
 }
 
+// Shows a map placeholder until live map navigation is implemented.
 function NearbyMapPreview() {
   return (
     <div className="nearby-map-preview">
@@ -145,6 +153,7 @@ function NearbyMapPreview() {
   )
 }
 
+// Shows public search, nearby results, and sign-in links on the home page.
 function LandingPage({ theme, onToggleTheme }) {
   const [searchType, setSearchType] = useState('medicines')
   const [searchQuery, setSearchQuery] = useState('')
@@ -195,6 +204,7 @@ function LandingPage({ theme, onToggleTheme }) {
     noticeDescription = 'Your account is ready, but placing and paying for orders is not available yet.'
   }
 
+  // Checks whether this browser already has a signed-in customer session.
   useEffect(() => {
     getCurrentAccount()
       .then(setAccount)
@@ -202,6 +212,7 @@ function LandingPage({ theme, onToggleTheme }) {
       .finally(() => setAccountLoaded(true))
   }, [])
 
+  // Sends the current medicine or pharmacy search to the API.
   async function handleSearch(event) {
     event.preventDefault()
     const searchTerm = searchQuery.trim()
@@ -237,12 +248,14 @@ function LandingPage({ theme, onToggleTheme }) {
     }
   }
 
+  // Switches the search form between medicines and pharmacies.
   function changeSearchType(nextType) {
     setSearchType(nextType)
     setSearchResults([])
     setSearchMessage('')
   }
 
+  // Loads nearby pharmacies and medicines for the supplied map coordinates.
   async function loadNearbyOptions(latitude, longitude) {
     try {
       const [pharmacies, medicines] = await Promise.all([
@@ -268,6 +281,7 @@ function LandingPage({ theme, onToggleTheme }) {
 
   // Signed-in customers search from their saved default location.
   // Guests can still choose their current location for a one-time search.
+  // Asks the browser for the visitor's location before searching nearby.
   function findOptionsNearMe() {
     if (account?.latitude != null && account?.longitude != null) {
       setNearbyStatus('loading')
@@ -299,6 +313,7 @@ function LandingPage({ theme, onToggleTheme }) {
     )
   }
 
+  // Ends an existing customer session from the home page.
   async function signOut() {
     try {
       await logoutAccount()
@@ -309,6 +324,7 @@ function LandingPage({ theme, onToggleTheme }) {
     }
   }
 
+  // Explains that ordering will be available after the visitor signs in.
   function showOrderNotice() {
     if (account) {
       setNoticeType('order-in-development')

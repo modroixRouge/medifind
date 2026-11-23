@@ -11,6 +11,7 @@ public class HealthController {
 
     private final JdbcTemplate databaseAccess;
 
+    // Receives database access from Spring so this controller can check PostgreSQL.
     public HealthController(JdbcTemplate databaseAccess) {
         this.databaseAccess = databaseAccess;
     }

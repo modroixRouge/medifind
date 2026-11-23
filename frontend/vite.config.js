@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
+    // Creates the installable PWA and keeps its cached files up to date.
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['medifind-mark.svg', 'pwa-192.png', 'pwa-512.png'],
@@ -42,6 +43,7 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
+    // Forwards browser API calls to Spring Boot while developing locally.
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

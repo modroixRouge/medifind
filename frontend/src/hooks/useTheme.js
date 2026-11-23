@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 const THEME_STORAGE_KEY = 'medifind-theme'
 
+// Reads the visitor's saved light or dark choice from browser storage.
 function getSavedTheme() {
   try {
     const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
@@ -16,6 +17,7 @@ function getSavedTheme() {
   return null
 }
 
+// Chooses the light or dark appearance currently set on the visitor's device.
 function getSystemTheme() {
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return 'dark'
@@ -24,6 +26,7 @@ function getSystemTheme() {
   return 'light'
 }
 
+// Keeps the page theme in sync with the saved choice or device preference.
 export function useTheme() {
   const [theme, setTheme] = useState(() => getSavedTheme() || getSystemTheme())
 
@@ -63,6 +66,7 @@ export function useTheme() {
     return () => systemTheme.removeEventListener('change', followSystemTheme)
   }, [])
 
+  // Changes the page theme and remembers the visitor's choice when possible.
   function toggleTheme() {
     let nextTheme = 'dark'
     if (theme === 'dark') {

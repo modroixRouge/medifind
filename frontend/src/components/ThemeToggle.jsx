@@ -1,3 +1,4 @@
+// Draws the moon symbol used on the dark-mode button.
 function MoonIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -6,6 +7,7 @@ function MoonIcon() {
   )
 }
 
+// Draws the sun symbol used on the light-mode button.
 function SunIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -15,6 +17,7 @@ function SunIcon() {
   )
 }
 
+// Shows a button that lets the visitor switch between light and dark themes.
 export default function ThemeToggle({ theme, onToggle }) {
   let modeLabel = 'Dark mode'
   let nextModeLabel = 'light'

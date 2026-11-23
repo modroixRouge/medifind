@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import AuthLayout from '../components/AuthLayout.jsx'
 import { getCurrentAccount, logoutAccount } from '../api.js'
 
+// Shows a placeholder dashboard and checks that the visitor is signed in.
 export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [account, setAccount] = useState(null)
   const [message, setMessage] = useState('Loading your account...')
@@ -19,6 +20,7 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     signOutButtonLabel = 'Signing out...'
   }
 
+  // Checks the session on page load and sends signed-out visitors to login.
   useEffect(() => {
     let isPageOpen = true
 
@@ -41,6 +43,7 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     }
   }, [])
 
+  // Ends the account session and returns the customer to the home page.
   async function signOut() {
     setIsSigningOut(true)
     setSignOutMessage('')

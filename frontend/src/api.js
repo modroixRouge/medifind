@@ -12,6 +12,7 @@ async function getCsrfToken() {
   return response.json()
 }
 
+// Sends account form data to the API and explains common request failures.
 async function sendAccountRequest(path, details) {
   let response
   try {
@@ -39,18 +40,22 @@ async function sendAccountRequest(path, details) {
   return response.json()
 }
 
+// Creates a customer account by sending the registration form to Java.
 export function registerAccount(details) {
   return sendAccountRequest('/api/auth/register', details)
 }
 
+// Sends the sign-in form to Java and starts the account session.
 export function loginAccount(details) {
   return sendAccountRequest('/api/auth/login', details)
 }
 
+// Asks Java to end the current signed-in session.
 export function logoutAccount() {
   return sendAccountRequest('/api/auth/logout', {})
 }
 
+// Asks Java whether this browser already has a signed-in customer session.
 export async function getCurrentAccount() {
   const response = await fetch(`${apiBaseUrl}/api/auth/me`, { credentials: 'include' })
   if (response.status === 401) return null
@@ -84,10 +89,12 @@ export async function findNearbyPharmacies(latitude, longitude) {
   return getNearbyCatalog('pharmacies', latitude, longitude)
 }
 
+// Requests nearby medicines using the visitor's latitude and longitude.
 export async function findNearbyMedicines(latitude, longitude) {
   return getNearbyCatalog('medicines', latitude, longitude)
 }
 
+// Builds a search request, sends it to Java, and returns the result list.
 async function searchCatalog(catalogType, query) {
   const searchUrl = new URL(`${apiBaseUrl}/api/catalog/${catalogType}`)
   searchUrl.searchParams.set('query', query)
@@ -100,6 +107,7 @@ async function searchCatalog(catalogType, query) {
   return response.json()
 }
 
+// Builds a location search request and returns the nearby result list.
 async function getNearbyCatalog(catalogType, latitude, longitude) {
   const nearbyUrl = new URL(`${apiBaseUrl}/api/catalog/nearby/${catalogType}`)
   nearbyUrl.searchParams.set('latitude', latitude)

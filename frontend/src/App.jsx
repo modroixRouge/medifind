@@ -4,6 +4,7 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import CustomerDashboardPage from './pages/CustomerDashboardPage.jsx'
 
+// Shows the page that matches the current URL and shares the selected theme.
 function App() {
   const { theme, toggleTheme } = useTheme()
 

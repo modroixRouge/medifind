@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AuthLayout from '../components/AuthLayout.jsx'
 import { registerAccount } from '../api.js'
 
+// Shows the customer registration form and requires a saved default location.
 export default function RegisterPage({ theme, onToggleTheme }) {
   const [details, setDetails] = useState({
     fullName: '', email: '', phone: '', password: '', confirmPassword: '',
@@ -32,10 +33,12 @@ export default function RegisterPage({ theme, onToggleTheme }) {
     submitButtonLabel = 'Creating account...'
   }
 
+  // Updates the matching form value whenever the customer types.
   function updateField(event) {
     setDetails({ ...details, [event.target.name]: event.target.value })
   }
 
+  // Asks the browser for the device's current location for the Home address.
   function chooseCurrentLocation() {
     if (!navigator.geolocation) {
       setLocationMessage('This browser cannot provide your location. Allow location access in a supported browser to create an account.')
@@ -61,6 +64,7 @@ export default function RegisterPage({ theme, onToggleTheme }) {
     )
   }
 
+  // Checks required form details and sends them to Java to create the account.
   async function handleSubmit(event) {
     event.preventDefault()
     setMessage('')

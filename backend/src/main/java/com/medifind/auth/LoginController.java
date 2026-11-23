@@ -28,6 +28,7 @@ public class LoginController {
     private final SecurityContextRepository contextRepository;
     private final JdbcTemplate databaseAccess;
 
+    // Receives the login checker, session storage, and database helper used below.
     public LoginController(AuthenticationManager loginVerifier, SecurityContextRepository contextRepository,
             JdbcTemplate databaseAccess) {
         this.loginVerifier = loginVerifier;
@@ -35,11 +36,13 @@ public class LoginController {
         this.databaseAccess = databaseAccess;
     }
 
+    // Gives the frontend a CSRF token required for secure account requests.
     @GetMapping("/csrf")
     public CsrfToken csrfToken(CsrfToken token) {
         return token;
     }
 
+    // Checks the submitted email and password, then starts a signed-in session.
     @PostMapping("/login")
     public RegisterController.AccountSummary login(@RequestBody LoginRequest request,
             HttpServletRequest servletRequest, HttpServletResponse response) {
@@ -62,11 +65,13 @@ public class LoginController {
         }
     }
 
+    // Returns the signed-in customer's account details to the frontend.
     @GetMapping("/me")
     public RegisterController.AccountSummary currentAccount(Authentication authentication) {
         return findAccount(authentication.getName());
     }
 
+    // Loads the customer's saved name, email, and default map coordinates.
     private RegisterController.AccountSummary findAccount(String email) {
         return databaseAccess.queryForObject("""
                 SELECT users.id, users.full_name, users.email,
@@ -83,5 +88,6 @@ public class LoginController {
                 (Double) result.getObject("latitude"), (Double) result.getObject("longitude")), email);
     }
 
+    // Holds the email and password sent by the sign-in form.
     public record LoginRequest(String email, String password) { }
 }

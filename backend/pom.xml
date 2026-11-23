@@ -17,10 +17,12 @@
     <name>medifind-api</name>
     <description>MediFind Java and Spring Boot API</description>
 
+    <!-- Selects the Java version used to compile the backend. -->
     <properties>
         <java.version>25</java.version>
     </properties>
 
+    <!-- Lists the Spring Boot and PostgreSQL libraries used by the backend. -->
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -49,6 +51,7 @@
         </dependency>
     </dependencies>
 
+    <!-- Adds the command Maven uses to run and package the Spring Boot app. -->
     <build>
         <plugins>
             <plugin>

@@ -25,11 +25,13 @@ import org.springframework.security.web.csrf.CsrfTokenRepository;
 @Configuration
 public class SecurityConfig {
 
+    // Creates the password tool Spring uses to safely store and check passwords.
     @Bean
     PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
+    // Gives Spring a way to verify login details using the database user lookup.
     @Bean
     AuthenticationManager authenticationManager(UserDetailsService users, PasswordEncoder encoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
@@ -70,8 +72,10 @@ public class SecurityConfig {
         };
     }
 
+    // Holds the sign-in fields read from the users table.
     private record AccountLogin(String email, String passwordHash, boolean isActive) { }
 
+    // Stores the CSRF token in the session and tells the frontend header name.
     @Bean
     SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
@@ -84,6 +88,7 @@ public class SecurityConfig {
         return repository;
     }
 
+    // Sets public API routes, protects the others, and configures sign-out behavior.
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
             SecurityContextRepository contextRepository, CsrfTokenRepository csrfRepository) throws Exception {
