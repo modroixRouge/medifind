@@ -38,8 +38,8 @@ public class LoginController {
 
     // Gives the frontend a CSRF token required for secure account requests.
     @GetMapping("/csrf")
-    public CsrfToken csrfToken(CsrfToken token) {
-        return token;
+    public CsrfToken getCsrfProtectionToken(CsrfToken csrfProtectionToken) {
+        return csrfProtectionToken;
     }
 
     // Checks the submitted email and password, then starts a signed-in session.
@@ -67,8 +67,8 @@ public class LoginController {
 
     // Returns the signed-in customer's account details to the frontend.
     @GetMapping("/me")
-    public RegisterController.AccountSummary currentAccount(Authentication authentication) {
-        return findAccount(authentication.getName());
+    public RegisterController.AccountSummary currentAccount(Authentication signedInAccount) {
+        return findAccount(signedInAccount.getName());
     }
 
     // Loads the customer's saved name, email, and default map coordinates.

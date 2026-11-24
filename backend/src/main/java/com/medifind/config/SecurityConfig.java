@@ -27,23 +27,26 @@ public class SecurityConfig {
 
     // Creates the password tool Spring uses to safely store and check passwords.
     @Bean
-    PasswordEncoder passwordEncoder() {
+    PasswordEncoder createPasswordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     // Gives Spring a way to verify login details using the database user lookup.
     @Bean
-    AuthenticationManager authenticationManager(UserDetailsService users, PasswordEncoder encoder) {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
-        provider.setPasswordEncoder(encoder);
-        return provider::authenticate;
+    AuthenticationManager createLoginVerifier(
+            UserDetailsService accountDetailsService,
+            PasswordEncoder passwordHandlingTool
+    ) {
+        DaoAuthenticationProvider loginProvider = new DaoAuthenticationProvider(accountDetailsService);
+        loginProvider.setPasswordEncoder(passwordHandlingTool);
+        return loginProvider::authenticate;
     }
 
     // Spring Security calls this to load the saved password and roles for an email address.
     @Bean
-    UserDetailsService userDetailsService(JdbcTemplate jdbcTemplate) {
+    UserDetailsService createAccountDetailsService(JdbcTemplate databaseAccess) {
         return email -> {
-            List<AccountLogin> accounts = jdbcTemplate.query(
+            List<AccountLogin> accounts = databaseAccess.query(
                     "SELECT email, password_hash, is_active FROM users WHERE LOWER(email) = LOWER(?)",
                     (result, row) -> new AccountLogin(result.getString("email"),
                             result.getString("password_hash"), result.getBoolean("is_active")),
@@ -54,7 +57,7 @@ public class SecurityConfig {
             }
 
             AccountLogin account = accounts.getFirst();
-            List<String> roles = jdbcTemplate.queryForList("""
+            List<String> roles = databaseAccess.queryForList("""
                     SELECT roles.role_name
                     FROM roles
                     JOIN user_role ON user_role.role_id = roles.id
@@ -75,14 +78,15 @@ public class SecurityConfig {
     // Holds the sign-in fields read from the users table.
     private record AccountLogin(String email, String passwordHash, boolean isActive) { }
 
-    // Stores the CSRF token in the session and tells the frontend header name.
+    // Saves the signed-in customer's security details in the browser session.
     @Bean
-    SecurityContextRepository securityContextRepository() {
+    SecurityContextRepository createSignedInSessionStorage() {
         return new HttpSessionSecurityContextRepository();
     }
 
+    // Stores the request token that helps protect account-changing requests.
     @Bean
-    CsrfTokenRepository csrfTokenRepository() {
+    CsrfTokenRepository createCsrfProtectionTokenStorage() {
         HttpSessionCsrfTokenRepository repository = new HttpSessionCsrfTokenRepository();
         repository.setHeaderName("X-CSRF-TOKEN");
         return repository;
@@ -90,7 +94,7 @@ public class SecurityConfig {
 
     // Sets public API routes, protects the others, and configures sign-out behavior.
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http,
+    SecurityFilterChain configureApiSecurityRules(HttpSecurity http,
             SecurityContextRepository contextRepository, CsrfTokenRepository csrfRepository) throws Exception {
         http
                 .cors(Customizer.withDefaults())
