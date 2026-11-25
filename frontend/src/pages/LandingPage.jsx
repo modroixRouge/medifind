@@ -97,7 +97,7 @@ function LocationIllustration() {
   )
 }
 
-// Shows a map placeholder until live map navigation is implemented.
+// Shows a static map illustration; pharmacy cards provide directions separately.
 function NearbyMapPreview() {
   return (
     <div className="nearby-map-preview">
@@ -534,69 +534,99 @@ function LandingPage({ theme, onToggleTheme }) {
         {(searchMessage || searchResults.length > 0) && (
           <section className="search-results-section" aria-labelledby="search-results-title" aria-live="polite">
             <div className="content-width">
-              <h2 id="search-results-title">{searchResultsTitle}</h2>
-              {searchMessage && <p className="search-feedback">{searchMessage}</p>}
+              <div className="search-results-heading">
+                <div>
+                  <h2 id="search-results-title">{searchResultsTitle}</h2>
+                  {searchQuery && <p>Matches for <strong>{searchQuery}</strong></p>}
+                </div>
+                {searchResults.length > 0 && (
+                  <span className="search-results-count">{searchResults.length} found</span>
+                )}
+              </div>
+              {searchMessage && <p className="search-feedback" role="status">{searchMessage}</p>}
 
               {searchType === 'medicines' && searchResults.length > 0 && (
-                <div className="search-result-list">
-                  {searchResults.map((item) => (
-                    <article className="search-result-card" key={`${item.medicineId}-${item.pharmacyId}`}>
-                      <div>
-                        <h3>{item.brandName}{item.strength && ` · ${item.strength}`}</h3>
-                        {item.genericName && <p className="result-detail">Generic name: {item.genericName}</p>}
-                        <p className="result-detail">At {item.pharmacyName} · {item.pharmacyAddress}</p>
-                        <p className="result-detail">{item.availableQuantity} available at this pharmacy</p>
-                        {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
-                      </div>
-                      <div className="result-cart-action">
-                        <PharmacyNavigationLink
-                          pharmacyName={item.pharmacyName}
-                          latitude={item.latitude}
-                          longitude={item.longitude}
-                        />
-                        <label className="quantity-control">
-                          <span>Quantity</span>
-                          <input
-                            type="number"
-                            min="1"
-                            max={item.availableQuantity}
-                            step="1"
-                            value={getSelectedQuantity(item)}
-                            aria-label={`Quantity of ${item.brandName} from ${item.pharmacyName}`}
-                            onChange={(event) => updateSelectedQuantity(item, event.target.value)}
+                <div className="search-results-panel">
+                  <header className="search-panel-heading">
+                    <h3>Medicine availability</h3>
+                    <p>Stock and pharmacy details for each match</p>
+                  </header>
+                  <div className="medicine-list">
+                    {searchResults.map((item) => (
+                      <article className="medicine-list-row" key={`${item.medicineId}-${item.pharmacyId}`}>
+                        <div className="medicine-list-information">
+                          <div className="medicine-list-title-row">
+                            <h4>{item.brandName}{item.strength && ` · ${item.strength}`}</h4>
+                            {item.prescriptionRequired && <span className="prescription-badge">Prescription</span>}
+                          </div>
+                          {item.genericName && <p className="medicine-generic-name">{item.genericName}</p>}
+                          <p className="medicine-pharmacy-name">{item.pharmacyName}</p>
+                          <p className="medicine-generic-name">{item.pharmacyAddress}</p>
+                          <div className="medicine-stock-line">
+                            <span className="medicine-stock-number">{item.availableQuantity}</span>
+                            <span>available</span>
+                          </div>
+                        </div>
+                        <div className="medicine-list-actions">
+                          <PharmacyNavigationLink
+                            pharmacyName={item.pharmacyName}
+                            latitude={item.latitude}
+                            longitude={item.longitude}
+                            compact
                           />
-                        </label>
-                        <button className="add-to-cart-button" type="button" onClick={showAddToCartNotice}>
-                          Add to cart
-                        </button>
-                      </div>
-                    </article>
-                  ))}
+                          <label className="quantity-control">
+                            <span>Quantity</span>
+                            <input
+                              type="number"
+                              min="1"
+                              max={item.availableQuantity}
+                              step="1"
+                              value={getSelectedQuantity(item)}
+                              aria-label={`Quantity of ${item.brandName} from ${item.pharmacyName}`}
+                              onChange={(event) => updateSelectedQuantity(item, event.target.value)}
+                            />
+                          </label>
+                          <button className="small-add-to-cart-button" type="button" onClick={showAddToCartNotice}>
+                            Add to cart
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               )}
 
               {searchType === 'pharmacies' && searchResults.length > 0 && (
-                <div className="search-result-list">
-                  {searchResults.map((pharmacy) => (
-                    <article className="search-result-card pharmacy-result" key={pharmacy.pharmacyId}>
-                      <div>
-                        <h3>{pharmacy.name}</h3>
-                        <p className="result-detail">{pharmacy.address}</p>
-                      </div>
-                      <div className="pharmacy-card-actions">
-                        <span className={getOpenStatusClass(pharmacy.open)}>
-                          {pharmacy.open && 'Open'}
-                          {!pharmacy.open && 'Currently closed'}
-                        </span>
-                        <PharmacyNavigationLink
-                          pharmacyName={pharmacy.name}
-                          latitude={pharmacy.latitude}
-                          longitude={pharmacy.longitude}
-                          compact
-                        />
-                      </div>
-                    </article>
-                  ))}
+                <div className="search-results-panel">
+                  <header className="search-panel-heading">
+                    <h3>Verified pharmacies</h3>
+                    <p>Open status and directions for each match</p>
+                  </header>
+                  <div className="pharmacy-list">
+                    {searchResults.map((pharmacy) => (
+                      <article className="pharmacy-list-row" key={pharmacy.pharmacyId}>
+                        <span className="pharmacy-list-marker" aria-hidden="true" />
+                        <div className="pharmacy-list-details">
+                          <h4>{pharmacy.name}</h4>
+                          <p>{pharmacy.address}</p>
+                          <div className="pharmacy-list-meta">
+                            <span className={getOpenStatusClass(pharmacy.open)}>
+                              {pharmacy.open && 'Open'}
+                              {!pharmacy.open && 'Currently closed'}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="pharmacy-list-action">
+                          <PharmacyNavigationLink
+                            pharmacyName={pharmacy.name}
+                            latitude={pharmacy.latitude}
+                            longitude={pharmacy.longitude}
+                            compact
+                          />
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -607,7 +637,6 @@ function LandingPage({ theme, onToggleTheme }) {
           <div className="content-width">
             <div className="nearby-heading">
               <div>
-                <p className="eyebrow">Around you</p>
                 <h2 id="nearby-title">Medicines and pharmacies nearby</h2>
                 <p>Find verified pharmacies and available medicines near your saved location. If nothing is found within 5 km, we search up to 25 km.</p>
               </div>
@@ -623,24 +652,35 @@ function LandingPage({ theme, onToggleTheme }) {
             {nearbyMessage && <p className="nearby-feedback" role="status">{nearbyMessage}</p>}
 
             {nearbyStatus === 'success' && (
-              <div className="nearby-grids">
-                <div>
-                  <h3>Pharmacies</h3>
+              <div className="nearby-results-layout">
+                <section className="nearby-directory" aria-labelledby="nearby-pharmacies-title">
+                  <header className="nearby-list-heading">
+                    <div>
+                      <h3 id="nearby-pharmacies-title">Pharmacies</h3>
+                      <p>Verified locations around you</p>
+                    </div>
+                    <span className="nearby-result-count">{nearbyPharmacies.length} found</span>
+                  </header>
                   {nearbyPharmacies.length === 0 && (
-                    <p className="nearby-empty">No verified pharmacies were found within 25 km.</p>
+                    <p className="nearby-empty">No verified pharmacies were found within 25 km. Try again from another location.</p>
                   )}
                   {nearbyPharmacies.length > 0 && (
-                    <div className="nearby-card-grid">
+                    <div className="pharmacy-list">
                       {nearbyPharmacies.map((pharmacy) => (
-                        <article className="nearby-card" key={pharmacy.pharmacyId}>
-                          <h4>{pharmacy.name}</h4>
-                          <p>{pharmacy.address}</p>
-                          <div className="nearby-card-footer">
-                            <span>{(pharmacy.distanceMeters / 1000).toFixed(1)} km away</span>
-                            <span className={getOpenStatusClass(pharmacy.open)}>
-                              {pharmacy.open && 'Open'}
-                              {!pharmacy.open && 'Closed'}
-                            </span>
+                        <article className="pharmacy-list-row" key={pharmacy.pharmacyId}>
+                          <span className="pharmacy-list-marker" aria-hidden="true" />
+                          <div className="pharmacy-list-details">
+                            <h4>{pharmacy.name}</h4>
+                            <p>{pharmacy.address}</p>
+                            <div className="pharmacy-list-meta">
+                              <span className={getOpenStatusClass(pharmacy.open)}>
+                                {pharmacy.open && 'Open'}
+                                {!pharmacy.open && 'Closed'}
+                              </span>
+                              <span>{(pharmacy.distanceMeters / 1000).toFixed(1)} km away</span>
+                            </div>
+                          </div>
+                          <div className="pharmacy-list-action">
                             <PharmacyNavigationLink
                               pharmacyName={pharmacy.name}
                               latitude={pharmacy.latitude}
@@ -652,22 +692,38 @@ function LandingPage({ theme, onToggleTheme }) {
                       ))}
                     </div>
                   )}
-                </div>
+                </section>
 
-                <div>
-                  <h3>Available medicines</h3>
+                <section className="nearby-medicine-panel" aria-labelledby="nearby-medicines-title">
+                  <header className="nearby-list-heading">
+                    <div>
+                      <h3 id="nearby-medicines-title">Medicines in stock</h3>
+                      <p>Available at verified pharmacies nearby</p>
+                    </div>
+                    <span className="nearby-result-count">{nearbyMedicines.length} found</span>
+                  </header>
                   {nearbyMedicines.length === 0 && (
-                    <p className="nearby-empty">No available medicines were found within 25 km.</p>
+                    <p className="nearby-empty">No available medicines were found within 25 km. Try again from another location.</p>
                   )}
                   {nearbyMedicines.length > 0 && (
-                    <div className="nearby-card-grid">
+                    <div className="medicine-list">
                       {nearbyMedicines.map((item) => (
-                        <article className="nearby-card" key={`${item.medicineId}-${item.pharmacyId}`}>
-                          <h4>{item.brandName}{item.strength && ` · ${item.strength}`}</h4>
-                          {item.genericName && <p>Generic name: {item.genericName}</p>}
-                          <p>{item.pharmacyName} · {(item.distanceMeters / 1000).toFixed(1)} km away</p>
-                          <p>{item.availableQuantity} available at this pharmacy</p>
-                          <div className="nearby-card-footer">
+                        <article className="medicine-list-row" key={`${item.medicineId}-${item.pharmacyId}`}>
+                          <div className="medicine-list-information">
+                            <div className="medicine-list-title-row">
+                              <h4>{item.brandName}{item.strength && ` · ${item.strength}`}</h4>
+                              {item.prescriptionRequired && <span className="prescription-badge">Prescription</span>}
+                            </div>
+                            {item.genericName && <p className="medicine-generic-name">{item.genericName}</p>}
+                            <p className="medicine-pharmacy-name">{item.pharmacyName}</p>
+                            <div className="medicine-stock-line">
+                              <span className="medicine-stock-number">{item.availableQuantity}</span>
+                              <span>available</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{(item.distanceMeters / 1000).toFixed(1)} km away</span>
+                            </div>
+                          </div>
+                          <div className="medicine-list-actions">
                             <PharmacyNavigationLink
                               pharmacyName={item.pharmacyName}
                               latitude={item.latitude}
@@ -690,12 +746,11 @@ function LandingPage({ theme, onToggleTheme }) {
                               Add to cart
                             </button>
                           </div>
-                          {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
                         </article>
                       ))}
                     </div>
                   )}
-                </div>
+                </section>
               </div>
             )}
 
