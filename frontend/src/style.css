@@ -729,7 +729,8 @@ h1 {
 }
 
 .search-submit,
-.order-button {
+.action-button,
+.add-to-cart-button {
   min-height: 46px;
   padding: 0 19px;
   border: 1px solid var(--color-green);
@@ -743,7 +744,8 @@ h1 {
 }
 
 .search-submit:hover,
-.order-button:hover {
+.action-button:hover,
+.add-to-cart-button:hover {
   border-color: var(--color-green-hover);
   background: var(--color-green-hover);
 }
@@ -820,7 +822,7 @@ h1 {
 }
 
 .nearby-button,
-.small-order-button {
+.small-add-to-cart-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -838,9 +840,32 @@ h1 {
 }
 
 .nearby-button:hover,
-.small-order-button:hover {
+.small-add-to-cart-button:hover {
   border-color: var(--color-green-hover);
   background: var(--color-green-hover);
+}
+
+.navigate-link,
+.small-navigate-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-green);
+  border-radius: 3px;
+  background: var(--color-background);
+  color: var(--color-green);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navigate-link:hover,
+.small-navigate-link:hover {
+  background: var(--color-green-soft);
 }
 
 .nearby-button:disabled {
@@ -1133,8 +1158,9 @@ h1 {
 
 .nearby-card-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 13px;
   color: var(--color-muted);
@@ -1147,10 +1173,40 @@ h1 {
   font-size: 0.9rem;
 }
 
-.small-order-button {
-  min-height: 37px;
+.small-add-to-cart-button {
+  min-height: 44px;
   padding: 0 12px;
   font-size: 0.76rem;
+}
+
+.small-navigate-link {
+  min-height: 44px;
+  font-size: 0.76rem;
+}
+
+.quantity-control {
+  display: grid;
+  gap: 5px;
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.quantity-control input {
+  width: 88px;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid var(--color-line);
+  border-radius: 3px;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.quantity-control input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .search-result-list {
@@ -1192,13 +1248,22 @@ h1 {
   font-weight: 600;
 }
 
-.result-order {
-  display: grid;
-  justify-items: end;
+.result-cart-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
   flex: 0 0 auto;
   color: var(--color-ink);
   font-family: var(--font-heading);
+}
+
+.pharmacy-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .open-status {
@@ -1900,11 +1965,9 @@ h1 {
     padding: 16px;
   }
 
-  .result-order {
+  .result-cart-action {
     width: 100%;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    justify-items: start;
+    align-items: flex-start;
   }
 
   .pharmacy-result {

@@ -5,6 +5,15 @@ if (!import.meta.env.DEV && import.meta.env.VITE_API_BASE_URL) {
   apiBaseUrl = import.meta.env.VITE_API_BASE_URL
 }
 
+// Build a Google Maps directions link to a pharmacy's latitude and longitude.
+export function getGoogleMapsDirectionsUrl(latitude, longitude) {
+  const directionsUrl = new URL('https://www.google.com/maps/dir/')
+  directionsUrl.searchParams.set('api', '1')
+  directionsUrl.searchParams.set('destination', `${latitude},${longitude}`)
+
+  return directionsUrl.toString()
+}
+
 // Read the CSRF token that Spring Security requires for account changes.
 async function getCsrfToken() {
   const response = await fetch(`${apiBaseUrl}/api/auth/csrf`, { credentials: 'include' })

@@ -3,6 +3,7 @@ import ThemeToggle from '../components/ThemeToggle.jsx'
 import {
   findNearbyMedicines,
   findNearbyPharmacies,
+  getGoogleMapsDirectionsUrl,
   getCurrentAccount,
   logoutAccount,
   searchMedicines,
@@ -147,9 +148,31 @@ function NearbyMapPreview() {
       </div>
 
       <p className="map-preview-disclaimer">
-        This is a static mockup. It does not show real pharmacies, your current location, or navigation directions.
+        This is a static mockup. It does not show real pharmacies or your current location. Use a pharmacy card's Navigate button for directions.
       </p>
     </div>
+  )
+}
+
+// Builds a Google Maps directions link using the pharmacy's saved map coordinates.
+function PharmacyNavigationLink({ pharmacyName, latitude, longitude, compact = false }) {
+  const directionsUrl = getGoogleMapsDirectionsUrl(latitude, longitude)
+
+  let linkClass = 'navigate-link'
+  if (compact) {
+    linkClass = 'small-navigate-link'
+  }
+
+  return (
+    <a
+      className={linkClass}
+      href={directionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Get directions to ${pharmacyName}`}
+    >
+      Navigate
+    </a>
   )
 }
 
@@ -167,6 +190,7 @@ function LandingPage({ theme, onToggleTheme }) {
   const [accountLoaded, setAccountLoaded] = useState(false)
   const [nearbyPharmacies, setNearbyPharmacies] = useState([])
   const [nearbyMedicines, setNearbyMedicines] = useState([])
+  const [selectedQuantities, setSelectedQuantities] = useState({})
   const [nearbyStatus, setNearbyStatus] = useState('idle')
   const [nearbyMessage, setNearbyMessage] = useState('')
 
@@ -197,12 +221,12 @@ function LandingPage({ theme, onToggleTheme }) {
 
   let noticeTitle = 'We could not sign you out.'
   let noticeDescription = signOutMessage || 'Please try signing out again.'
-  if (noticeType === 'order') {
-    noticeTitle = 'Sign in or register to order.'
-    noticeDescription = 'You can search as a guest. Create an account or sign in to prepare for ordering.'
-  } else if (noticeType === 'order-in-development') {
-    noticeTitle = 'Ordering is still being built.'
-    noticeDescription = 'Your account is ready, but placing and paying for orders is not available yet.'
+  if (noticeType === 'cart') {
+    noticeTitle = 'Sign in or register to add items to your cart.'
+    noticeDescription = 'You can search as a guest. Create an account or sign in before adding medicines to your cart.'
+  } else if (noticeType === 'cart-in-development') {
+    noticeTitle = 'The cart is still being built.'
+    noticeDescription = 'Your account is ready, but adding medicines to a cart and proceeding to payment are not available yet.'
   }
 
   // Checks whether this browser already has a signed-in customer session.
@@ -341,13 +365,34 @@ function LandingPage({ theme, onToggleTheme }) {
     }
   }
 
-  // Explains that ordering will be available after the visitor signs in.
-  function showOrderNotice() {
+  // Explains that adding medicines to a cart requires an account and is still being built.
+  function showAddToCartNotice() {
     if (account) {
-      setNoticeType('order-in-development')
+      setNoticeType('cart-in-development')
     } else {
-      setNoticeType('order')
+      setNoticeType('cart')
     }
+  }
+
+  // Keep a selected quantity for each medicine at each pharmacy.
+  function updateSelectedQuantity(item, requestedQuantity) {
+    const itemKey = `${item.medicineId}-${item.pharmacyId}`
+    const availableQuantity = Number(item.availableQuantity)
+    const quantity = Number(requestedQuantity)
+    const wholeNumberQuantity = Math.trunc(quantity || 1)
+    const safeQuantity = Math.max(1, Math.min(availableQuantity, wholeNumberQuantity))
+
+    setSelectedQuantities((currentQuantities) => ({
+      ...currentQuantities,
+      [itemKey]: safeQuantity,
+    }))
+  }
+
+  // Use one as the starting quantity until the customer changes it.
+  function getSelectedQuantity(item) {
+    const itemKey = `${item.medicineId}-${item.pharmacyId}`
+    const selectedQuantity = selectedQuantities[itemKey] || 1
+    return Math.min(Number(item.availableQuantity), selectedQuantity)
   }
 
   return (
@@ -466,7 +511,7 @@ function LandingPage({ theme, onToggleTheme }) {
                     {!isSearching && 'Search'}
                   </button>
                 </form>
-                <p className="guest-search-note">An account is required to place an order.</p>
+                <p className="guest-search-note">An account is required to add medicines to your cart.</p>
               </div>
             </div>
 
@@ -500,13 +545,29 @@ function LandingPage({ theme, onToggleTheme }) {
                         <h3>{item.brandName}{item.strength && ` · ${item.strength}`}</h3>
                         {item.genericName && <p className="result-detail">Generic name: {item.genericName}</p>}
                         <p className="result-detail">At {item.pharmacyName} · {item.pharmacyAddress}</p>
-                        <p className="result-detail">{item.availableQuantity} in stock at this pharmacy</p>
+                        <p className="result-detail">{item.availableQuantity} available at this pharmacy</p>
                         {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
                       </div>
-                      <div className="result-order">
-                        <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
-                        <button className="order-button" type="button" onClick={showOrderNotice}>
-                          Order
+                      <div className="result-cart-action">
+                        <PharmacyNavigationLink
+                          pharmacyName={item.pharmacyName}
+                          latitude={item.latitude}
+                          longitude={item.longitude}
+                        />
+                        <label className="quantity-control">
+                          <span>Quantity</span>
+                          <input
+                            type="number"
+                            min="1"
+                            max={item.availableQuantity}
+                            step="1"
+                            value={getSelectedQuantity(item)}
+                            aria-label={`Quantity of ${item.brandName} from ${item.pharmacyName}`}
+                            onChange={(event) => updateSelectedQuantity(item, event.target.value)}
+                          />
+                        </label>
+                        <button className="add-to-cart-button" type="button" onClick={showAddToCartNotice}>
+                          Add to cart
                         </button>
                       </div>
                     </article>
@@ -522,10 +583,18 @@ function LandingPage({ theme, onToggleTheme }) {
                         <h3>{pharmacy.name}</h3>
                         <p className="result-detail">{pharmacy.address}</p>
                       </div>
-                      <span className={getOpenStatusClass(pharmacy.open)}>
-                        {pharmacy.open && 'Open'}
-                        {!pharmacy.open && 'Currently closed'}
-                      </span>
+                      <div className="pharmacy-card-actions">
+                        <span className={getOpenStatusClass(pharmacy.open)}>
+                          {pharmacy.open && 'Open'}
+                          {!pharmacy.open && 'Currently closed'}
+                        </span>
+                        <PharmacyNavigationLink
+                          pharmacyName={pharmacy.name}
+                          latitude={pharmacy.latitude}
+                          longitude={pharmacy.longitude}
+                          compact
+                        />
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -572,6 +641,12 @@ function LandingPage({ theme, onToggleTheme }) {
                               {pharmacy.open && 'Open'}
                               {!pharmacy.open && 'Closed'}
                             </span>
+                            <PharmacyNavigationLink
+                              pharmacyName={pharmacy.name}
+                              latitude={pharmacy.latitude}
+                              longitude={pharmacy.longitude}
+                              compact
+                            />
                           </div>
                         </article>
                       ))}
@@ -591,10 +666,28 @@ function LandingPage({ theme, onToggleTheme }) {
                           <h4>{item.brandName}{item.strength && ` · ${item.strength}`}</h4>
                           {item.genericName && <p>Generic name: {item.genericName}</p>}
                           <p>{item.pharmacyName} · {(item.distanceMeters / 1000).toFixed(1)} km away</p>
+                          <p>{item.availableQuantity} available at this pharmacy</p>
                           <div className="nearby-card-footer">
-                            <strong>GH₵ {Number(item.price).toFixed(2)}</strong>
-                            <button className="small-order-button" type="button" onClick={showOrderNotice}>
-                              Order
+                            <PharmacyNavigationLink
+                              pharmacyName={item.pharmacyName}
+                              latitude={item.latitude}
+                              longitude={item.longitude}
+                              compact
+                            />
+                            <label className="quantity-control">
+                              <span>Quantity</span>
+                              <input
+                                type="number"
+                                min="1"
+                                max={item.availableQuantity}
+                                step="1"
+                                value={getSelectedQuantity(item)}
+                                aria-label={`Quantity of ${item.brandName} from ${item.pharmacyName}`}
+                                onChange={(event) => updateSelectedQuantity(item, event.target.value)}
+                              />
+                            </label>
+                            <button className="small-add-to-cart-button" type="button" onClick={showAddToCartNotice}>
+                              Add to cart
                             </button>
                           </div>
                           {item.prescriptionRequired && <span className="prescription-badge">Prescription required</span>}
@@ -708,14 +801,14 @@ function LandingPage({ theme, onToggleTheme }) {
             aria-labelledby="account-notice-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <p className="eyebrow">{noticeType === 'order' && 'Account needed'}</p>
-            {noticeType !== 'order' && <p className="eyebrow">MediFind update</p>}
+            <p className="eyebrow">{noticeType === 'cart' && 'Account needed'}</p>
+            {noticeType !== 'cart' && <p className="eyebrow">MediFind update</p>}
             <h2 id="account-notice-title">
               {noticeTitle}
             </h2>
             <p>{noticeDescription}</p>
-            {noticeType === 'order' && <div className="notice-links"><a href="/login">Sign in</a><a href="/register">Register</a></div>}
-            <button className="order-button" type="button" onClick={() => setNoticeType('')}>Got it</button>
+            {noticeType === 'cart' && <div className="notice-links"><a href="/login">Sign in</a><a href="/register">Register</a></div>}
+            <button className="action-button" type="button" onClick={() => setNoticeType('')}>Got it</button>
           </section>
         </div>
       )}

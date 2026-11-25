@@ -12,7 +12,7 @@ Start with the application settings and startup files, then read the database an
 4. [V1__create_initial_schema.sql.pdf](V1__create_initial_schema.sql.pdf) - the first database migration and tables.
 5. [V2__prepare_customer_accounts.sql.pdf](V2__prepare_customer_accounts.sql.pdf) - the next database migration.
 6. [V3__add_staff_and_platform_roles.sql.pdf](V3__add_staff_and_platform_roles.sql.pdf) - adds roles and links pharmacy staff to one or more roles.
-7. [V4__add_test_medicines_and_pharmacies.sql.pdf](V4__add_test_medicines_and_pharmacies.sql.pdf) - adds test catalogue items, pharmacies, prices, and stock.
+7. [V4__add_test_medicines_and_pharmacies.sql.pdf](V4__add_test_medicines_and_pharmacies.sql.pdf) - adds test catalogue items, pharmacies, stored test prices, and stock. Prices are not shown in public search.
 8. [SecurityConfig.java.pdf](SecurityConfig.java.pdf) and [WebConfig.java.pdf](WebConfig.java.pdf) - access, login sessions, CSRF, and browser access rules.
 9. [HealthController.java.pdf](HealthController.java.pdf) - checking the API and database connection.
 10. [CatalogController.java.pdf](CatalogController.java.pdf) - medicine, pharmacy, and nearby searches.

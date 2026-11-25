@@ -1,6 +1,5 @@
 package com.medifind.catalog;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,7 +21,7 @@ public class CatalogController {
         this.databaseAccess = databaseAccess;
     }
 
-    // Public search lets visitors browse the catalogue before creating an account.
+    // Public search shows medicine and pharmacy details without exposing prices.
     @GetMapping("/medicines")
     public List<MedicineSearchResult> searchMedicines(@RequestParam String query) {
         String searchTerm = makeSearchTerm(query);
@@ -39,7 +38,10 @@ public class CatalogController {
                        pharmacy.id AS pharmacy_id,
                        pharmacy.name AS pharmacy_name,
                        pharmacy.address AS pharmacy_address,
-                       pharmacy_inventory.price,
+                       -- Read the pharmacy's saved map point for its directions link.
+                       -- ST_Y is latitude (north/south); ST_X is longitude (east/west).
+                       extensions.ST_Y(pharmacy.location::extensions.geometry) AS latitude,
+                       extensions.ST_X(pharmacy.location::extensions.geometry) AS longitude,
                        SUM(inventory_batch.quantity) AS available_quantity
                 FROM medicine
                 JOIN pharmacy_inventory
@@ -54,7 +56,7 @@ public class CatalogController {
                   AND inventory_batch.expiry_date >= CURRENT_DATE
                   AND inventory_batch.quantity > 0
                   AND (medicine.brand_name ILIKE ? OR medicine.generic_name ILIKE ?)
-                GROUP BY medicine.id, pharmacy.id, pharmacy_inventory.price
+                GROUP BY medicine.id, pharmacy.id
                 ORDER BY medicine.brand_name, pharmacy.name
                 LIMIT 50
                 """;
@@ -69,7 +71,8 @@ public class CatalogController {
                 row.getInt("pharmacy_id"),
                 row.getString("pharmacy_name"),
                 row.getString("pharmacy_address"),
-                row.getBigDecimal("price"),
+                row.getDouble("latitude"),
+                row.getDouble("longitude"),
                 row.getLong("available_quantity")
         ), searchPattern, searchPattern);
     }
@@ -83,7 +86,13 @@ public class CatalogController {
         }
 
         String sql = """
-                SELECT id, name, address, is_open
+                SELECT id,
+                       name,
+                       address,
+                       is_open,
+                       -- Return coordinates so a customer can navigate to the pharmacy.
+                       extensions.ST_Y(location::extensions.geometry) AS latitude,
+                       extensions.ST_X(location::extensions.geometry) AS longitude
                 FROM pharmacy
                 WHERE verification_status = 'verified'
                   AND (name ILIKE ? OR address ILIKE ?)
@@ -96,7 +105,9 @@ public class CatalogController {
                 row.getInt("id"),
                 row.getString("name"),
                 row.getString("address"),
-                row.getBoolean("is_open")
+                row.getBoolean("is_open"),
+                row.getDouble("latitude"),
+                row.getDouble("longitude")
         ), searchPattern, searchPattern);
     }
 
@@ -136,6 +147,9 @@ public class CatalogController {
                        pharmacy.name,
                        pharmacy.address,
                        pharmacy.is_open,
+                       -- Include the pharmacy's exact map point for its Navigate link.
+                       extensions.ST_Y(pharmacy.location::extensions.geometry) AS latitude,
+                       extensions.ST_X(pharmacy.location::extensions.geometry) AS longitude,
                        extensions.ST_Distance(pharmacy.location, visitor_location.point) AS distance_meters
                 FROM pharmacy
                 CROSS JOIN visitor_location
@@ -150,6 +164,8 @@ public class CatalogController {
                 row.getString("name"),
                 row.getString("address"),
                 row.getBoolean("is_open"),
+                row.getDouble("latitude"),
+                row.getDouble("longitude"),
                 Math.round(row.getDouble("distance_meters"))
         ), longitude, latitude, radiusMeters);
     }
@@ -199,7 +215,9 @@ public class CatalogController {
                        pharmacy.id AS pharmacy_id,
                        pharmacy.name AS pharmacy_name,
                        pharmacy.address AS pharmacy_address,
-                       pharmacy_inventory.price,
+                       -- Include the pharmacy's exact map point for its Navigate link.
+                       extensions.ST_Y(pharmacy.location::extensions.geometry) AS latitude,
+                       extensions.ST_X(pharmacy.location::extensions.geometry) AS longitude,
                        available_stock.available_quantity,
                        extensions.ST_Distance(pharmacy.location, visitor_location.point) AS distance_meters
                 FROM medicine
@@ -227,7 +245,8 @@ public class CatalogController {
                 row.getInt("pharmacy_id"),
                 row.getString("pharmacy_name"),
                 row.getString("pharmacy_address"),
-                row.getBigDecimal("price"),
+                row.getDouble("latitude"),
+                row.getDouble("longitude"),
                 row.getLong("available_quantity"),
                 Math.round(row.getDouble("distance_meters"))
         ), longitude, latitude, radiusMeters);
@@ -255,7 +274,7 @@ public class CatalogController {
         return searchTerm;
     }
 
-    // Describes the medicine and pharmacy details returned by a text search.
+    // Describes the medicine, available stock, and pharmacy directions data returned by search.
     public record MedicineSearchResult(
             Integer medicineId,
             String brandName,
@@ -265,28 +284,33 @@ public class CatalogController {
             Integer pharmacyId,
             String pharmacyName,
             String pharmacyAddress,
-            BigDecimal price,
+            Double latitude,
+            Double longitude,
             Long availableQuantity
     ) { }
 
-    // Describes one pharmacy returned by a text search.
+    // Describes one pharmacy and its map coordinates returned by a text search.
     public record PharmacySearchResult(
             Integer pharmacyId,
             String name,
             String address,
-            Boolean open
+            Boolean open,
+            Double latitude,
+            Double longitude
     ) { }
 
-    // Describes one nearby pharmacy, including its distance from the visitor.
+    // Describes a nearby pharmacy, its map coordinates, and distance from the visitor.
     public record NearbyPharmacyResult(
             Integer pharmacyId,
             String name,
             String address,
             Boolean open,
+            Double latitude,
+            Double longitude,
             Long distanceMeters
     ) { }
 
-    // Describes nearby medicine, stock, price, pharmacy, and distance information.
+    // Describes nearby medicine, stock, pharmacy coordinates, and distance without its price.
     public record NearbyMedicineResult(
             Integer medicineId,
             String brandName,
@@ -296,7 +320,8 @@ public class CatalogController {
             Integer pharmacyId,
             String pharmacyName,
             String pharmacyAddress,
-            BigDecimal price,
+            Double latitude,
+            Double longitude,
             Long availableQuantity,
             Long distanceMeters
     ) { }
