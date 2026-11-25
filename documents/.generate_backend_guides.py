@@ -28,6 +28,7 @@ SUMMARIES = {
     "backend/src/main/resources/application.properties": "Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
     "backend/src/main/resources/db/migration/V1__create_initial_schema.sql": "First Flyway migration: creates the database's initial tables, relationships, location support, and indexes.",
     "backend/src/main/resources/db/migration/V2__prepare_customer_accounts.sql": "Second Flyway migration: adds the customer role and prevents email duplicates that differ only by letter case.",
+    "backend/src/main/resources/db/migration/V4__add_test_medicines_and_pharmacies.sql": "Adds fictional test categories and medicines, two test pharmacies in Takoradi, test prices, and pretend stock batches so the team can try catalogue searches.",
 }
 
 

@@ -12,11 +12,12 @@ Start with the application settings and startup files, then read the database an
 4. [V1__create_initial_schema.sql.pdf](V1__create_initial_schema.sql.pdf) - the first database migration and tables.
 5. [V2__prepare_customer_accounts.sql.pdf](V2__prepare_customer_accounts.sql.pdf) - the next database migration.
 6. [V3__add_staff_and_platform_roles.sql.pdf](V3__add_staff_and_platform_roles.sql.pdf) - adds roles and links pharmacy staff to one or more roles.
-7. [SecurityConfig.java.pdf](SecurityConfig.java.pdf) and [WebConfig.java.pdf](WebConfig.java.pdf) - access, login sessions, CSRF, and browser access rules.
-8. [HealthController.java.pdf](HealthController.java.pdf) - checking the API and database connection.
-9. [CatalogController.java.pdf](CatalogController.java.pdf) - medicine, pharmacy, and nearby searches.
-10. [RegisterController.java.pdf](RegisterController.java.pdf) and [LoginController.java.pdf](LoginController.java.pdf) - customer account creation and sign-in.
-11. Review the environment and npm metadata PDFs as needed.
+7. [V4__add_test_medicines_and_pharmacies.sql.pdf](V4__add_test_medicines_and_pharmacies.sql.pdf) - adds test catalogue items, pharmacies, prices, and stock.
+8. [SecurityConfig.java.pdf](SecurityConfig.java.pdf) and [WebConfig.java.pdf](WebConfig.java.pdf) - access, login sessions, CSRF, and browser access rules.
+9. [HealthController.java.pdf](HealthController.java.pdf) - checking the API and database connection.
+10. [CatalogController.java.pdf](CatalogController.java.pdf) - medicine, pharmacy, and nearby searches.
+11. [RegisterController.java.pdf](RegisterController.java.pdf) and [LoginController.java.pdf](LoginController.java.pdf) - customer account creation and sign-in.
+12. Review the environment and npm metadata PDFs as needed.
 
 ## All files covered
 
@@ -35,5 +36,6 @@ Start with the application settings and startup files, then read the database an
 - [`V1__create_initial_schema.sql.pdf`](V1__create_initial_schema.sql.pdf)
 - [`V2__prepare_customer_accounts.sql.pdf`](V2__prepare_customer_accounts.sql.pdf)
 - [`V3__add_staff_and_platform_roles.sql.pdf`](V3__add_staff_and_platform_roles.sql.pdf)
+- [`V4__add_test_medicines_and_pharmacies.sql.pdf`](V4__add_test_medicines_and_pharmacies.sql.pdf)
 
 Never share or commit a real `.env` file. Use `.env.example` to understand the names and format of settings without sharing passwords.
