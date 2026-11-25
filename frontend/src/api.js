@@ -1,5 +1,5 @@
-// In development, Vite forwards /api requests to Spring Boot on the same browser origin.
-// Set VITE_API_BASE_URL only when the deployed API uses a different domain.
+// In development, the browser uses Vite's address and Vite forwards /api to Spring Boot.
+// In production, VITE_API_BASE_URL can point directly to a separately hosted API.
 let apiBaseUrl = window.location.origin
 if (!import.meta.env.DEV && import.meta.env.VITE_API_BASE_URL) {
   apiBaseUrl = import.meta.env.VITE_API_BASE_URL

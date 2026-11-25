@@ -160,6 +160,7 @@ function LandingPage({ theme, onToggleTheme }) {
   const [searchResults, setSearchResults] = useState([])
   const [searchMessage, setSearchMessage] = useState('')
   const [isSearching, setIsSearching] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [noticeType, setNoticeType] = useState('')
   const [signOutMessage, setSignOutMessage] = useState('')
   const [account, setAccount] = useState(null)
@@ -211,6 +212,22 @@ function LandingPage({ theme, onToggleTheme }) {
       .catch(() => setAccount(null))
       .finally(() => setAccountLoaded(true))
   }, [])
+
+  // Lets keyboard users close the mobile navigation with the Escape key.
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return undefined
+    }
+
+    function closeMenuOnEscape(event) {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', closeMenuOnEscape)
+    return () => window.removeEventListener('keydown', closeMenuOnEscape)
+  }, [isMobileMenuOpen])
 
   // Sends the current medicine or pharmacy search to the API.
   async function handleSearch(event) {
@@ -344,26 +361,61 @@ function LandingPage({ theme, onToggleTheme }) {
             <span>MediFind</span>
           </a>
 
-          <nav className="main-nav" aria-label="Main navigation">
-            <a href="#what-we-do">What we do</a>
-            <a href="#how-it-works">How it works</a>
+          <nav
+            className={isMobileMenuOpen ? 'main-nav is-open' : 'main-nav'}
+            id="main-navigation"
+            aria-label="Main navigation"
+          >
+            <a href="#what-we-do" onClick={() => setIsMobileMenuOpen(false)}>What we do</a>
+            <a href="#how-it-works" onClick={() => setIsMobileMenuOpen(false)}>How it works</a>
+            <div className="mobile-menu-account-actions">
+              {account && (
+                <>
+                  <span className="header-greeting">Hi, {account.fullName.split(' ')[0]}</span>
+                  <button className="header-signin" type="button" onClick={signOut}>Sign out</button>
+                </>
+              )}
+              {!account && (
+                <>
+                  <a className="header-signin" href="/login">Sign in</a>
+                  <a className="header-register" href="/register">Register</a>
+                </>
+              )}
+            </div>
           </nav>
 
           <div className="header-actions">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            {account && (
-              <>
-                <span className="header-greeting">Hi, {account.fullName.split(' ')[0]}</span>
-                <button className="header-signin" type="button" onClick={signOut}>Sign out</button>
-              </>
-            )}
-            {!account && (
-              <>
-                <a className="header-signin" href="/login">Sign in</a>
-                <a className="header-register" href="/register">Register</a>
-              </>
-            )}
+            <div className="desktop-account-actions">
+              {account && (
+                <>
+                  <span className="header-greeting">Hi, {account.fullName.split(' ')[0]}</span>
+                  <button className="header-signin" type="button" onClick={signOut}>Sign out</button>
+                </>
+              )}
+              {!account && (
+                <>
+                  <a className="header-signin" href="/login">Sign in</a>
+                  <a className="header-register" href="/register">Register</a>
+                </>
+              )}
+            </div>
+            <button
+              className="mobile-menu-toggle"
+              type="button"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="main-navigation"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <span className="hamburger-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
           </div>
+
         </div>
       </header>
 
