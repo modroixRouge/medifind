@@ -1,18 +1,328 @@
-
 import { useEffect, useState } from 'react'
-import AuthLayout from '../components/AuthLayout.jsx'
-import { getCurrentAccount, logoutAccount } from '../api.js'
+import ThemeToggle from '../components/ThemeToggle.jsx'
+import {
+  addCustomerCartItem,
+  addCustomerReminder,
+  findNearbyMedicines,
+  findNearbyPharmacies,
+  getCurrentAccount,
+  getCustomerCart,
+  getCustomerOrders,
+  getCustomerPrescriptions,
+  getCustomerReminders,
+  logoutAccount,
+  openGoogleMapsDirections,
+  removeCustomerCartItem,
+  removeCustomerReminder,
+  searchMedicines,
+  searchPharmacies,
+  updateCustomerCartItem,
+} from '../api.js'
 
-// Shows a placeholder dashboard and checks that the visitor is signed in.
+const dashboardSections = [
+  { id: 'overview', label: 'Overview', mobileLabel: 'Home', icon: 'home' },
+  { id: 'discover', label: 'Find medicine', mobileLabel: 'Search', icon: 'search' },
+  { id: 'cart', label: 'Cart', mobileLabel: 'Cart', icon: 'cart' },
+  { id: 'prescriptions', label: 'Prescriptions', mobileLabel: 'Rx', icon: 'prescription' },
+  { id: 'orders', label: 'Orders', mobileLabel: 'Orders', icon: 'orders' },
+  { id: 'reminders', label: 'Reminders', mobileLabel: 'Reminders', icon: 'reminders' },
+]
+
+// Draws a small navigation symbol for the selected dashboard section.
+function CustomerSectionIcon({ name }) {
+  let iconShape = <path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6" />
+
+  if (name === 'search') {
+    iconShape = <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></>
+  }
+  if (name === 'cart') {
+    iconShape = <><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></>
+  }
+  if (name === 'prescription') {
+    iconShape = <><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 14h8M12 10v8" /></>
+  }
+  if (name === 'orders') {
+    iconShape = <><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5" /><path d="M9 2h6" /></>
+  }
+  if (name === 'reminders') {
+    iconShape = <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></>
+  }
+
+  return (
+    <svg
+      className="customer-nav-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {iconShape}
+    </svg>
+  )
+}
+
+// Adds a stable key that React uses to tell cart rows apart.
+function addCartKeys(cartItems) {
+  return cartItems.map((item) => ({
+    ...item,
+    key: `${item.medicineId}-${item.pharmacyId}`,
+  }))
+}
+
+// Returns today's date in the YYYY-MM-DD format used by date inputs.
+function getTodaysDateForInput() {
+  const today = new Date()
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, '0')
+  const day = String(today.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+// Displays a database date in the customer's local date format without shifting a day.
+function formatCustomerDate(dateValue) {
+  const date = new Date(`${dateValue}T00:00:00`)
+  return date.toLocaleDateString()
+}
+
+// Shows pharmacy search results with their current opening status and map link.
+function PharmacyResults({ pharmacies }) {
+  return (
+    <div className="customer-pharmacy-list">
+      {pharmacies.map((pharmacy) => {
+        let openingStatus = 'Currently closed'
+        if (pharmacy.open) {
+          openingStatus = 'Open'
+        }
+
+        let proximityMessage = ''
+        if (pharmacy.distanceMeters != null) {
+          const distanceKilometers = (pharmacy.distanceMeters / 1000).toFixed(1)
+          proximityMessage = `${distanceKilometers} km away`
+        }
+
+        return (
+          <article className="customer-pharmacy-row" key={pharmacy.pharmacyId}>
+            <div>
+              <h3>{pharmacy.name}</h3>
+              <p>{pharmacy.address}</p>
+              <span className="customer-open-status">{openingStatus}</span>
+              {proximityMessage && <p>{proximityMessage}</p>}
+            </div>
+            <button
+              className="customer-outline-button"
+              type="button"
+              onClick={() => openGoogleMapsDirections(pharmacy.latitude, pharmacy.longitude)}
+              aria-label={`Get directions to ${pharmacy.name}`}
+            >
+              Navigate
+            </button>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
+// Shows the correct reusable result panel for the chosen search type.
+function DashboardSearchResults({
+  searchType,
+  results,
+  quantities,
+  onQuantityChange,
+  onAddToCart,
+}) {
+  if (searchType === 'medicines') {
+    return (
+      <section className="customer-dashboard-panel" aria-label="Medicine search results">
+        <div className="customer-panel-heading">
+          <div>
+            <h2>Medicine availability</h2>
+            <p>Prices appear when you proceed to payment.</p>
+          </div>
+          <span>{results.length} found</span>
+        </div>
+        <MedicineResults
+          items={results}
+          quantities={quantities}
+          onQuantityChange={onQuantityChange}
+          onAddToCart={onAddToCart}
+        />
+      </section>
+    )
+  }
+
+  if (searchType === 'pharmacies') {
+    return (
+      <section className="customer-dashboard-panel" aria-label="Pharmacy search results">
+        <div className="customer-panel-heading">
+          <div>
+            <h2>Verified pharmacies</h2>
+            <p>Pharmacies approved for customer discovery.</p>
+          </div>
+          <span>{results.length} found</span>
+        </div>
+        <PharmacyResults pharmacies={results} />
+      </section>
+    )
+  }
+
+  return null
+}
+
+// Provides the search fields shared by the overview and discovery section.
+function DashboardSearchForm({
+  searchType,
+  searchText,
+  isSearching,
+  onSearchTypeChange,
+  onSearchTextChange,
+  onSubmit,
+  inputId,
+}) {
+  let searchButtonLabel = 'Search'
+  if (isSearching) {
+    searchButtonLabel = 'Searching...'
+  }
+
+  return (
+    <form className="customer-search-box" onSubmit={onSubmit}>
+      <label htmlFor={inputId}>What medicine or pharmacy are you looking for?</label>
+      <div className="customer-search-controls">
+        <select
+          value={searchType}
+          onChange={(event) => onSearchTypeChange(event.target.value)}
+          aria-label="Search medicines or pharmacies"
+        >
+          <option value="medicines">Medicines</option>
+          <option value="pharmacies">Pharmacies</option>
+        </select>
+        <input
+          id={inputId}
+          type="search"
+          value={searchText}
+          onChange={(event) => onSearchTextChange(event.target.value)}
+          placeholder="Type a name or active ingredient"
+        />
+        <button className="customer-primary-button" type="submit" disabled={isSearching}>
+          {searchButtonLabel}
+        </button>
+      </div>
+    </form>
+  )
+}
+
+// Shows the medicines found by search or nearby discovery.
+function MedicineResults({ items, quantities, onQuantityChange, onAddToCart }) {
+  if (items.length === 0) {
+    return <p className="customer-empty-state">No matching medicines to show yet.</p>
+  }
+
+  return (
+    <div className="customer-medicine-list">
+      {items.map((medicine) => {
+        const medicineKey = `${medicine.medicineId}-${medicine.pharmacyId}`
+        let selectedQuantity = quantities[medicineKey]
+        if (!selectedQuantity) {
+          selectedQuantity = 1
+        }
+
+        return (
+          <article className="customer-medicine-row" key={medicineKey}>
+            <div className="customer-medicine-information">
+              <div className="customer-medicine-title">
+                <h3>{medicine.brandName}{medicine.strength && ` · ${medicine.strength}`}</h3>
+                {medicine.prescriptionRequired && <span className="customer-prescription-tag">Prescription</span>}
+              </div>
+              {medicine.genericName && <p>{medicine.genericName}</p>}
+              <p className="customer-medicine-pharmacy">{medicine.pharmacyName}</p>
+              <div className="customer-stock-line">
+                <strong>{medicine.availableQuantity}</strong>
+                <span>available</span>
+                {medicine.distanceMeters != null && <span>{(medicine.distanceMeters / 1000).toFixed(1)} km away</span>}
+              </div>
+            </div>
+
+            <div className="customer-medicine-actions">
+              <button
+                className="customer-outline-button"
+                type="button"
+                onClick={() => openGoogleMapsDirections(medicine.latitude, medicine.longitude)}
+                aria-label={`Get directions to ${medicine.pharmacyName}`}
+              >
+                Navigate
+              </button>
+              <label className="customer-quantity-control">
+                <span>Quantity</span>
+                <input
+                  type="number"
+                  min="1"
+                  max={medicine.availableQuantity}
+                  step="1"
+                  value={selectedQuantity}
+                  aria-label={`Quantity of ${medicine.brandName} from ${medicine.pharmacyName}`}
+                  onChange={(event) => onQuantityChange(medicine, event.target.value)}
+                />
+              </label>
+              <button className="customer-primary-button" type="button" onClick={() => onAddToCart(medicine)}>
+                Add to cart
+              </button>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
+// Shows the customer workspace and connects discovery to the existing catalogue API.
 export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [account, setAccount] = useState(null)
-  const [message, setMessage] = useState('Loading your account...')
+  const [accountMessage, setAccountMessage] = useState('Loading your account...')
+  const [activeSection, setActiveSection] = useState('overview')
+  const [searchType, setSearchType] = useState('medicines')
+  const [searchText, setSearchText] = useState('')
+  const [searchResults, setSearchResults] = useState([])
+  const [searchMessage, setSearchMessage] = useState('')
+  const [isSearching, setIsSearching] = useState(false)
+  const [nearbyMedicines, setNearbyMedicines] = useState([])
+  const [nearbyPharmacies, setNearbyPharmacies] = useState([])
+  const [nearbyMessage, setNearbyMessage] = useState('')
+  const [isLoadingNearby, setIsLoadingNearby] = useState(false)
+  const [nearbySearchComplete, setNearbySearchComplete] = useState(false)
+  const [selectedQuantities, setSelectedQuantities] = useState({})
+  const [cartItems, setCartItems] = useState([])
+  const [cartMessage, setCartMessage] = useState('')
+  const [orders, setOrders] = useState([])
+  const [prescriptions, setPrescriptions] = useState([])
+  const [prescriptionFileName, setPrescriptionFileName] = useState('')
+  const [reminders, setReminders] = useState([])
+  const [reminderName, setReminderName] = useState('')
+  const [reminderType, setReminderType] = useState('Dose')
+  const [reminderTime, setReminderTime] = useState('')
+  const [reminderStartDate, setReminderStartDate] = useState(getTodaysDateForInput)
+  const [reminderEndDate, setReminderEndDate] = useState('')
   const [isSigningOut, setIsSigningOut] = useState(false)
-  const [signOutMessage, setSignOutMessage] = useState('')
+  const [pageMessage, setPageMessage] = useState('')
 
-  let accountName = 'Your dashboard'
-  if (account) {
-    accountName = `Welcome, ${account.fullName.split(' ')[0]}`
+  let firstName = 'there'
+  if (account && account.fullName) {
+    firstName = account.fullName.split(' ')[0]
+  }
+
+  let activeSectionLabel = 'Overview'
+  for (const section of dashboardSections) {
+    if (section.id === activeSection) {
+      activeSectionLabel = section.label
+    }
+  }
+
+  let cartItemCount = 0
+  for (const item of cartItems) {
+    cartItemCount += item.quantity
   }
 
   let signOutButtonLabel = 'Sign out'
@@ -20,22 +330,53 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     signOutButtonLabel = 'Signing out...'
   }
 
-  // Checks the session on page load and sends signed-out visitors to login.
+  let nearbyButtonLabel = 'Find nearby'
+  if (isLoadingNearby) {
+    nearbyButtonLabel = 'Searching...'
+  }
+
+  let accountDisplayName = 'Your account'
+  if (account) {
+    accountDisplayName = account.fullName
+  }
+
+  // Check the server session before showing private customer information.
   useEffect(() => {
     let isPageOpen = true
 
     getCurrentAccount()
-      .then((currentAccount) => {
+      .then(async (currentAccount) => {
         if (!isPageOpen) return
         if (!currentAccount) {
           window.location.replace('/login')
           return
         }
         setAccount(currentAccount)
-        setMessage('')
+        setAccountMessage('')
+
+        // Load private dashboard data only after the API confirms the customer's session.
+        try {
+          const dashboardData = await Promise.all([
+            getCustomerCart(),
+            getCustomerReminders(),
+            getCustomerOrders(),
+            getCustomerPrescriptions(),
+          ])
+          if (!isPageOpen) return
+          setCartItems(addCartKeys(dashboardData[0]))
+          setReminders(dashboardData[1])
+          setOrders(dashboardData[2])
+          setPrescriptions(dashboardData[3])
+        } catch (error) {
+          if (isPageOpen) {
+            setPageMessage(error.message)
+          }
+        }
       })
       .catch(() => {
-        if (isPageOpen) setMessage('We could not load your account. Please return home and try again.')
+        if (isPageOpen) {
+          setAccountMessage('We could not check your sign-in session. Check that the backend and database are running, then refresh.')
+        }
       })
 
     return () => {
@@ -43,36 +384,589 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     }
   }, [])
 
-  // Ends the account session and returns the customer to the home page.
+  // Search medicines or pharmacies using the public catalogue routes.
+  async function handleSearch(event) {
+    event.preventDefault()
+    const searchTerm = searchText.trim()
+    if (!searchTerm) {
+      setSearchMessage('Enter a medicine or pharmacy name to search.')
+      setSearchResults([])
+      return
+    }
+
+    setIsSearching(true)
+    setSearchMessage('')
+    setSearchResults([])
+    try {
+      let results = []
+      if (searchType === 'medicines') {
+        results = await searchMedicines(searchTerm)
+      }
+      if (searchType === 'pharmacies') {
+        results = await searchPharmacies(searchTerm)
+      }
+      setSearchResults(results)
+      if (results.length === 0) {
+        setSearchMessage('No matches found. Try another name or spelling.')
+      }
+    } catch (error) {
+      setSearchMessage(error.message)
+    } finally {
+      setIsSearching(false)
+    }
+  }
+
+  // Look for medicines near the customer's saved Home coordinates.
+  async function loadNearbyMedicines() {
+    if (!account || account.latitude == null || account.longitude == null) {
+      setNearbyMessage('Your account has no saved Home location. Update your address before searching nearby.')
+      return
+    }
+
+    setIsLoadingNearby(true)
+    setNearbySearchComplete(false)
+    setNearbyMessage('')
+    try {
+      const nearbyResults = await Promise.all([
+        findNearbyMedicines(account.latitude, account.longitude),
+        findNearbyPharmacies(account.latitude, account.longitude),
+      ])
+      const medicineResults = nearbyResults[0]
+      const pharmacyResults = nearbyResults[1]
+      setNearbyMedicines(medicineResults)
+      setNearbyPharmacies(pharmacyResults)
+      setNearbySearchComplete(true)
+      if (medicineResults.length === 0 && pharmacyResults.length === 0) {
+        setNearbyMessage('No verified pharmacies or available medicines were found within 25 km.')
+      }
+    } catch (error) {
+      setNearbySearchComplete(true)
+      setNearbyMessage(error.message)
+    } finally {
+      setIsLoadingNearby(false)
+    }
+  }
+
+  // Keep a whole-number quantity between one and the current stock count.
+  function updateSelectedQuantity(medicine, requestedQuantity) {
+    const medicineKey = `${medicine.medicineId}-${medicine.pharmacyId}`
+    const availableQuantity = Number(medicine.availableQuantity)
+    const enteredQuantity = Number(requestedQuantity)
+    const wholeQuantity = Math.trunc(enteredQuantity || 1)
+    const safeQuantity = Math.max(1, Math.min(availableQuantity, wholeQuantity))
+
+    setSelectedQuantities((currentQuantities) => ({
+      ...currentQuantities,
+      [medicineKey]: safeQuantity,
+    }))
+  }
+
+  // Save a selected medicine in the signed-in customer's database cart.
+  async function addMedicineToCart(medicine) {
+    const medicineKey = `${medicine.medicineId}-${medicine.pharmacyId}`
+    let quantityToAdd = selectedQuantities[medicineKey]
+    if (!quantityToAdd) {
+      quantityToAdd = 1
+    }
+
+    setCartMessage('Saving your cart item...')
+    try {
+      const savedItem = await addCustomerCartItem({
+        medicineId: medicine.medicineId,
+        pharmacyId: medicine.pharmacyId,
+        quantity: quantityToAdd,
+      })
+      const itemForPage = addCartKeys([savedItem])[0]
+      setCartItems((currentItems) => {
+        let itemAlreadyInCart = false
+        const updatedItems = currentItems.map((cartItem) => {
+          if (cartItem.key === medicineKey) {
+            itemAlreadyInCart = true
+            return itemForPage
+          }
+          return cartItem
+        })
+        if (itemAlreadyInCart) {
+          return updatedItems
+        }
+        return [...updatedItems, itemForPage]
+      })
+      setCartMessage('Saved to your cart. Prices appear when checkout is connected.')
+      setActiveSection('cart')
+    } catch (error) {
+      setCartMessage(error.message)
+    }
+  }
+
+  // Show the requested cart quantity while keeping it inside the displayed stock amount.
+  function updateCartQuantity(medicineKey, requestedQuantity) {
+    const enteredQuantity = Number(requestedQuantity)
+    const wholeQuantity = Math.trunc(enteredQuantity || 1)
+    const nextCartItems = cartItems.map((cartItem) => {
+      if (cartItem.key === medicineKey) {
+        const safeQuantity = Math.max(1, Math.min(Number(cartItem.availableQuantity), wholeQuantity))
+        return { ...cartItem, quantity: safeQuantity }
+      }
+      return cartItem
+    })
+    setCartItems(nextCartItems)
+  }
+
+  // Save an edited quantity after the customer leaves the quantity field.
+  async function saveCartQuantity(cartItem) {
+    try {
+      const savedItem = await updateCustomerCartItem(cartItem.inventoryId, cartItem.quantity)
+      const itemForPage = addCartKeys([savedItem])[0]
+      setCartItems((currentItems) => currentItems.map((item) => {
+        if (item.key === cartItem.key) {
+          return itemForPage
+        }
+        return item
+      }))
+      setCartMessage('Cart quantity saved.')
+    } catch (error) {
+      setCartMessage(error.message)
+      const latestCart = await getCustomerCart().catch(() => [])
+      setCartItems(addCartKeys(latestCart))
+    }
+  }
+
+  // Remove a cart item from the database before removing it from the page.
+  async function removeCartItem(cartItem) {
+    try {
+      await removeCustomerCartItem(cartItem.inventoryId)
+      setCartItems((currentItems) => currentItems.filter((item) => item.key !== cartItem.key))
+      setCartMessage('Removed from your cart.')
+    } catch (error) {
+      setCartMessage(error.message)
+    }
+  }
+
+  // Keep the chosen file name visible, but do not pretend it was uploaded.
+  function handlePrescriptionFile(event) {
+    const selectedFile = event.target.files[0]
+    if (selectedFile) {
+      setPrescriptionFileName(selectedFile.name)
+    }
+  }
+
+  // Save the reminder details to PostgreSQL. Sending an alert is a separate feature.
+  async function addReminder(event) {
+    event.preventDefault()
+    const name = reminderName.trim()
+    if (!name || !reminderTime || !reminderStartDate) {
+      return
+    }
+
+    let endDateToSave = reminderEndDate
+    if (!endDateToSave) {
+      endDateToSave = null
+    }
+
+    try {
+      const savedReminder = await addCustomerReminder({
+        medicineName: name,
+        reminderType,
+        reminderTime,
+        reminderStartDate,
+        reminderEndDate: endDateToSave,
+      })
+      setReminders((currentReminders) => [savedReminder, ...currentReminders])
+      setReminderName('')
+      setReminderType('Dose')
+      setReminderTime('')
+      setReminderStartDate(getTodaysDateForInput())
+      setReminderEndDate('')
+    } catch (error) {
+      setPageMessage(error.message)
+    }
+  }
+
+  // Deletes a reminder from the database and then removes it from the screen.
+  async function deleteReminder(reminderId) {
+    try {
+      await removeCustomerReminder(reminderId)
+      setReminders((currentReminders) => currentReminders.filter((reminder) => reminder.id !== reminderId))
+    } catch (error) {
+      setPageMessage(error.message)
+    }
+  }
+
+  // End the server session before leaving the customer area.
   async function signOut() {
     setIsSigningOut(true)
-    setSignOutMessage('')
+    setPageMessage('')
     try {
       await logoutAccount()
       window.location.replace('/')
     } catch (error) {
-      setSignOutMessage(error.message)
+      setPageMessage(error.message)
       setIsSigningOut(false)
     }
   }
 
+  function showSection(sectionId) {
+    setActiveSection(sectionId)
+    setPageMessage('')
+  }
+
+  // Forget results from the previous search type before showing a new type.
+  function changeSearchType(nextSearchType) {
+    setSearchType(nextSearchType)
+    setSearchResults([])
+    setSearchMessage('')
+  }
+
   return (
-    <AuthLayout theme={theme} onToggleTheme={onToggleTheme}>
-      <section className="auth-card dashboard-placeholder" aria-labelledby="dashboard-title">
-        <p className="eyebrow">Customer account</p>
-        <h1 id="dashboard-title">{accountName}</h1>
-        {message && <p className="auth-intro" role="status">{message}</p>}
-        {!message && (
-          <>
-            <p className="auth-intro">Your customer dashboard is planned, but its features are not available yet.</p>
-            <a className="header-register auth-submit auth-link-button" href="/">Search medicines and pharmacies</a>
-            <button className="dashboard-signout" type="button" onClick={signOut} disabled={isSigningOut}>
-              {signOutButtonLabel}
-            </button>
-            {signOutMessage && <p className="auth-message" role="alert">{signOutMessage}</p>}
-          </>
-        )}
-      </section>
-    </AuthLayout>
+    <div className="customer-dashboard">
+      <aside className="customer-sidebar" aria-label="Customer dashboard">
+        <a className="customer-brand" href="/" aria-label="MediFind home">
+          <img src="/medifind-mark.svg" alt="" width="38" height="38" />
+          <span>MediFind</span>
+        </a>
+
+        <p className="customer-sidebar-label">Your care</p>
+        <nav className="customer-navigation" aria-label="Customer sections">
+          {dashboardSections.map((section) => {
+            let buttonClass = 'customer-nav-button'
+            if (activeSection === section.id) {
+              buttonClass = 'customer-nav-button active'
+            }
+
+            let sectionLabel = section.label
+            let accessibleSectionLabel = section.label
+            if (section.id === 'cart' && cartItemCount > 0) {
+              sectionLabel = `${section.label} (${cartItemCount})`
+              accessibleSectionLabel = `Cart, ${cartItemCount} items`
+            }
+
+            return (
+              <button
+                className={buttonClass}
+                type="button"
+                key={section.id}
+                aria-pressed={activeSection === section.id}
+                aria-label={accessibleSectionLabel}
+                onClick={() => showSection(section.id)}
+              >
+                <CustomerSectionIcon name={section.icon} />
+                <span className="customer-nav-desktop-label">{sectionLabel}</span>
+                <span className="customer-nav-mobile-label">{section.mobileLabel}</span>
+                {section.id === 'cart' && cartItemCount > 0 && (
+                  <span className="customer-nav-count" aria-hidden="true">{cartItemCount}</span>
+                )}
+                {activeSection === section.id && <span className="customer-nav-current-mark" aria-hidden="true" />}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="customer-sidebar-footer">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button className="customer-signout-button" type="button" onClick={signOut} disabled={isSigningOut}>
+            {signOutButtonLabel}
+          </button>
+        </div>
+      </aside>
+
+      <main className="customer-main">
+        <header className="customer-topbar">
+          <p>{activeSectionLabel}</p>
+          <div className="customer-account-chip">
+            <span className="customer-account-avatar" aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
+            <span>{accountDisplayName}</span>
+          </div>
+          <div className="customer-mobile-actions">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+            <button className="customer-signout-button" type="button" onClick={signOut} disabled={isSigningOut}>{signOutButtonLabel}</button>
+          </div>
+        </header>
+
+        <div className="customer-workspace">
+          {accountMessage && <p className="customer-page-message" role="status">{accountMessage}</p>}
+          {pageMessage && <p className="customer-page-message" role="alert">{pageMessage}</p>}
+
+          {!accountMessage && account && (
+            <>
+              {activeSection === 'overview' && (
+                <section className="customer-overview" aria-labelledby="customer-welcome-title">
+                  <p className="customer-greeting">Your care space</p>
+                  <h1 id="customer-welcome-title">Good to see you, {firstName}.</h1>
+                  <p className="customer-page-intro">Find a medicine, check local availability, and keep your care details together.</p>
+
+                  <DashboardSearchForm
+                    inputId="dashboard-search"
+                    searchType={searchType}
+                    searchText={searchText}
+                    isSearching={isSearching}
+                    onSearchTypeChange={changeSearchType}
+                    onSearchTextChange={setSearchText}
+                    onSubmit={handleSearch}
+                  />
+
+                  {searchMessage && <p className="customer-inline-message" role="status">{searchMessage}</p>}
+                  {searchResults.length > 0 && <DashboardSearchResults
+                    searchType={searchType}
+                    results={searchResults}
+                    quantities={selectedQuantities}
+                    onQuantityChange={updateSelectedQuantity}
+                    onAddToCart={addMedicineToCart}
+                  />}
+
+                  <div className="customer-overview-grid">
+                    <section className="customer-dashboard-panel customer-nearby-panel">
+                      <div className="customer-panel-heading">
+                        <div><h2>Near your Home location</h2><p>See verified pharmacies and available medicines nearby.</p></div>
+                        <button className="customer-text-button" type="button" onClick={loadNearbyMedicines} disabled={isLoadingNearby}>
+                          {nearbyButtonLabel}
+                        </button>
+                      </div>
+                      {nearbyMessage && <p className="customer-inline-message" role="status">{nearbyMessage}</p>}
+                      {nearbyPharmacies.length > 0 && <PharmacyResults pharmacies={nearbyPharmacies.slice(0, 3)} />}
+                      {nearbyMedicines.length > 0 && (
+                        <MedicineResults
+                          items={nearbyMedicines.slice(0, 3)}
+                          quantities={selectedQuantities}
+                          onQuantityChange={updateSelectedQuantity}
+                          onAddToCart={addMedicineToCart}
+                        />
+                      )}
+                      {nearbyMedicines.length === 0 && !nearbySearchComplete && <p className="customer-empty-state">Choose Find nearby to check stock around your saved Home location.</p>}
+                      {nearbyMedicines.length === 0 && nearbySearchComplete && !nearbyMessage && <p className="customer-empty-state">No medicines with available stock were found. The pharmacy list may still have nearby locations.</p>}
+                    </section>
+
+                    <aside className="customer-next-step">
+                      <p className="customer-greeting">Next step</p>
+                      <h2>Keep your prescriptions ready.</h2>
+                      <p>Upload a prescription for review when that service is connected.</p>
+                      <button className="customer-outline-button" type="button" onClick={() => showSection('prescriptions')}>
+                        View prescriptions
+                      </button>
+                    </aside>
+                  </div>
+                </section>
+              )}
+
+              {activeSection === 'discover' && (
+                <section aria-labelledby="discover-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Medicine and pharmacy search</p>
+                    <h1 id="discover-title">Find what you need.</h1>
+                    <p>Search by medicine name or active ingredient, or find a verified pharmacy.</p>
+                  </div>
+                  <DashboardSearchForm
+                    inputId="discover-search"
+                    searchType={searchType}
+                    searchText={searchText}
+                    isSearching={isSearching}
+                    onSearchTypeChange={changeSearchType}
+                    onSearchTextChange={setSearchText}
+                    onSubmit={handleSearch}
+                  />
+                  {searchMessage && <p className="customer-inline-message" role="status">{searchMessage}</p>}
+                  {searchResults.length > 0 && <DashboardSearchResults
+                    searchType={searchType}
+                    results={searchResults}
+                    quantities={selectedQuantities}
+                    onQuantityChange={updateSelectedQuantity}
+                    onAddToCart={addMedicineToCart}
+                  />}
+                </section>
+              )}
+
+              {activeSection === 'cart' && (
+                <section aria-labelledby="cart-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Your selections</p>
+                    <h1 id="cart-title">Cart</h1>
+                  <p>Your saved cart stays with your account. Prices remain hidden until the payment step.</p>
+                  </div>
+                  {cartMessage && <p className="customer-inline-message" role="status">{cartMessage}</p>}
+                  {cartItems.length === 0 && (
+                    <div className="customer-dashboard-panel customer-empty-panel">
+                      <h2>Your cart is empty.</h2>
+                      <p>Search medicines and add the items you need.</p>
+                      <button className="customer-primary-button" type="button" onClick={() => showSection('discover')}>
+                        Find medicines
+                      </button>
+                    </div>
+                  )}
+                  {cartItems.length > 0 && (
+                    <div className="customer-dashboard-panel">
+                      <div className="customer-panel-heading">
+                        <div><h2>Items from pharmacies</h2><p>Each pharmacy fulfils its own items.</p></div>
+                        <span>{cartItemCount} items</span>
+                      </div>
+                      <div className="customer-pharmacy-list">
+                        {cartItems.map((item) => (
+                          <article className="customer-cart-row" key={item.key}>
+                            <div>
+                              <h3>{item.brandName}{item.strength && ` · ${item.strength}`}</h3>
+                              <p>{item.pharmacyName}</p>
+                              <p className="customer-price-note">Price will appear when you proceed to payment.</p>
+                            </div>
+                            <label className="customer-quantity-control">
+                              <span>Quantity</span>
+                              <input
+                                type="number"
+                                min="1"
+                                max={item.availableQuantity}
+                                value={item.quantity}
+                                onChange={(event) => updateCartQuantity(item.key, event.target.value)}
+                                onBlur={() => saveCartQuantity(item)}
+                              />
+                            </label>
+                            <button className="customer-remove-button" type="button" onClick={() => removeCartItem(item)}>
+                              Remove
+                            </button>
+                          </article>
+                        ))}
+                      </div>
+                      <div className="customer-checkout-note">
+                        <div>
+                          <strong>Payment is not connected yet.</strong>
+                          <p>Your cart is saved. Paystack, delivery fees, and payment options are not connected yet.</p>
+                        </div>
+                        <button className="customer-primary-button" type="button" disabled>Continue to payment</button>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {activeSection === 'prescriptions' && (
+                <section aria-labelledby="prescription-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Prescription care</p>
+                    <h1 id="prescription-title">Your prescriptions</h1>
+                    <p>Prescriptions are reviewed by a pharmacist before prescription medicines can be fulfilled.</p>
+                  </div>
+                  <section className="customer-dashboard-panel customer-upload-panel">
+                    <h2>Upload a prescription</h2>
+                    <p>Choose a clear photo or PDF. This preview only selects the file in your browser; it does not upload or validate it.</p>
+                    <label className="customer-file-picker" htmlFor="prescription-file">Choose prescription file</label>
+                    <input className="customer-file-input" id="prescription-file" type="file" accept="image/*,.pdf,application/pdf" onChange={handlePrescriptionFile} />
+                    {prescriptionFileName && <p className="customer-inline-message" role="status">Selected: {prescriptionFileName}. It has not been sent to MediFind.</p>}
+                    <div className="customer-feature-status">
+                      <span>File upload not connected</span>
+                      <p>Prescription status is loaded from your account. Secure file storage and pharmacist review are not connected yet.</p>
+                    </div>
+                    {prescriptions.length > 0 && (
+                      <div className="customer-pharmacy-list">
+                        {prescriptions.map((prescription) => (
+                          <article className="customer-reminder-row" key={prescription.prescriptionId}>
+                            <div>
+                              <h3>Prescription {prescription.prescriptionId}</h3>
+                              <p>Review status: {prescription.status}</p>
+                              {prescription.doctorName && <p>Doctor: {prescription.doctorName}</p>}
+                            </div>
+                            <time>{new Date(prescription.uploadedAt).toLocaleDateString()}</time>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                </section>
+              )}
+
+              {activeSection === 'orders' && (
+                <section aria-labelledby="orders-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Order history</p>
+                    <h1 id="orders-title">Your orders</h1>
+                    <p>Check status for orders placed with MediFind.</p>
+                  </div>
+                  {orders.length === 0 && (
+                    <div className="customer-dashboard-panel customer-empty-panel">
+                      <h2>No orders to show.</h2>
+                      <p>Order placement and payment are not connected yet. Orders will appear here after checkout becomes available.</p>
+                      <button className="customer-outline-button" type="button" onClick={() => showSection('discover')}>
+                        Search medicines
+                      </button>
+                    </div>
+                  )}
+                  {orders.length > 0 && (
+                    <div className="customer-dashboard-panel customer-pharmacy-list">
+                      {orders.map((order) => {
+                        let deliveryStatus = 'Delivery not assigned yet'
+                        if (order.deliveryStatus) {
+                          deliveryStatus = `Delivery: ${order.deliveryStatus}`
+                        }
+                        return (
+                          <article className="customer-reminder-row" key={order.orderId}>
+                            <div>
+                              <h3>Order {order.orderId} · {order.pharmacyName}</h3>
+                              <p>Order status: {order.orderStatus}</p>
+                              <p>{deliveryStatus}</p>
+                            </div>
+                            <time>{new Date(order.createdAt).toLocaleDateString()}</time>
+                          </article>
+                        )
+                      })}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {activeSection === 'reminders' && (
+                <section aria-labelledby="reminders-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Medication schedule</p>
+                    <h1 id="reminders-title">Reminders</h1>
+                    <p>Keep track of planned doses or refills. Notification delivery is not connected yet.</p>
+                  </div>
+                  <section className="customer-dashboard-panel customer-reminder-panel">
+                    <form className="customer-reminder-form" onSubmit={addReminder}>
+                      <div className="customer-reminder-field">
+                        <label htmlFor="reminder-type">Reminder</label>
+                        <select id="reminder-type" value={reminderType} onChange={(event) => setReminderType(event.target.value)}>
+                          <option value="Dose">Dose</option>
+                          <option value="Refill">Refill</option>
+                        </select>
+                      </div>
+                      <div className="customer-reminder-field">
+                        <label htmlFor="reminder-medicine">Medicine name</label>
+                        <input id="reminder-medicine" value={reminderName} onChange={(event) => setReminderName(event.target.value)} placeholder="For example, your medicine name" required />
+                      </div>
+                      <div className="customer-reminder-field">
+                        <label htmlFor="reminder-time">Reminder time</label>
+                        <input id="reminder-time" type="time" value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} required />
+                      </div>
+                      <div className="customer-reminder-field">
+                        <label htmlFor="reminder-start-date">Start date</label>
+                        <input id="reminder-start-date" type="date" value={reminderStartDate} onChange={(event) => setReminderStartDate(event.target.value)} required />
+                      </div>
+                      <div className="customer-reminder-field">
+                        <label htmlFor="reminder-end-date">End date (optional)</label>
+                        <input id="reminder-end-date" type="date" min={reminderStartDate} value={reminderEndDate} onChange={(event) => setReminderEndDate(event.target.value)} />
+                      </div>
+                      <button className="customer-primary-button" type="submit">Add reminder</button>
+                    </form>
+                    <div className="customer-feature-status">
+                      <span>Saved to your account</span>
+                      <p>Your reminder details are stored in the database. Email, push, and SMS alerts are not scheduled yet.</p>
+                    </div>
+                    {reminders.length === 0 && <p className="customer-empty-state">No saved reminders yet.</p>}
+                    {reminders.map((reminder) => (
+                      <article className="customer-reminder-row" key={reminder.id}>
+                        <div>
+                          <h3>{reminder.medicineName}</h3>
+                          <p>{reminder.dosageSchedule}</p>
+                          <p>Starts: {formatCustomerDate(reminder.reminderStartDate)}</p>
+                          {reminder.reminderEndDate && <p>Ends: {formatCustomerDate(reminder.reminderEndDate)}</p>}
+                        </div>
+                        <button className="customer-remove-button" type="button" onClick={() => deleteReminder(reminder.id)}>
+                          Remove
+                        </button>
+                      </article>
+                    ))}
+                  </section>
+                </section>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+    </div>
   )
 }

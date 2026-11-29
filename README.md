@@ -16,10 +16,11 @@ Read the numbered guides in order. They start with installing and running the pr
 1. [System setup guide](documents/01_MediFind_System_Setup_Beginners_Guide.pdf) - install the tools, configure Supabase, and run the apps.
 2. [Database schema guide](documents/02_MediFind_Database_Schema_Guide.pdf) - understand the database tables and their relationships.
 3. [Java and PostgreSQL connection guide](documents/03_MediFind_Java_PostgreSQL_Connection_Beginners_Guide.pdf) - follow the connection from Spring Boot settings to PostgreSQL queries and results.
-4. [Homepage guide](documents/04_MediFind_Homepage_Beginners_Guide.pdf) - understand the React page and how it requests data from the backend.
+4. [Homepage guide](documents/04_MediFind_Homepage_Beginners_Guide.pdf) - understand public medicine/pharmacy discovery and its backend requests.
 5. [Sign-in and registration guide](documents/05_MediFind_SignIn_Registration_Beginners_Guide.pdf) - understand account creation, login, and their backend flow.
 6. [Project file guide](documents/06_MediFind_Project_File_Guide.pdf) - understand what the repository's source, settings, database, and documentation files do.
-7. [Backend workflow guide](documents/07_MediFind_Backend_Workflow_Beginners_Guide.pdf) - follow the current Spring Boot backend from startup through security, account requests, searches, and PostgreSQL.
+7. [Backend workflow guide](documents/07_MediFind_Backend_Workflow_Beginners_Guide.pdf) - follow the current Spring Boot backend from startup through security, customer dashboard routes, and PostgreSQL.
+8. [Customer dashboard guide](documents/08_MediFind_Customer_Dashboard_Beginners_Guide.pdf) - understand the signed-in customer workspace and which features are connected or still previews.
 
 For an explanation of every backend source/configuration line, see the [backend file-by-file PDF guides](documents/backend/README.md).
 
@@ -29,9 +30,12 @@ The unnumbered [Platform Architecture Summary](documents/MediFind%20Platform%20A
 
 - The PWA includes a responsive public landing page in `frontend/src/pages/` and can cache its built app shell for offline opening.
 - Visitors can switch between light and dark themes. MediFind remembers their choice and otherwise follows their device setting.
+- The signed-in customer dashboard uses a fixed bottom navigation bar on mobile screens and a side navigation rail on larger screens.
 - Guests can search active medicines with available stock and verified pharmacies. They can also choose to share their location to see nearby results within 5 km. If either nearby list is empty, that search expands to 25 km. Nearby lookups use PostGIS. Results come from the Spring Boot API and PostgreSQL database; no sample results are shown.
-- Guests can search without an account. Registration and sign-in are connected to the backend, and a customer dashboard page exists as a placeholder. Ordering and order processing are still being built.
-- Prescription uploads are not connected yet.
+- Guests can search without an account. Registration and sign-in are connected to the backend. The customer dashboard provides signed-in medicine/pharmacy search and nearby discovery using the catalogue API.
+- The signed-in dashboard saves each customer's cart and reminder entries in PostgreSQL. Reminders include a required start date and an optional end date. Cart routes check current unexpired stock and do not return medicine prices. Order and prescription status routes read only records belonging to the signed-in customer.
+- Prescription selection still does not upload a file. Checkout price display, Paystack payment, order creation, live rider tracking, delivery OTP, and email/push/SMS reminder delivery are not connected yet.
+- Pharmacy ratings, opening-hours details, and prescription validation are not included in the current catalogue API responses yet.
 - The Spring Boot API has `/api/health` to check that the API is running and `/api/health/database` to check its PostgreSQL connection.
 - The PWA has a button that checks whether the local backend is reachable.
 

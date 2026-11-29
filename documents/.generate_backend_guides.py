@@ -22,6 +22,10 @@ SUMMARIES = {
     "backend/src/main/java/com/medifind/auth/LoginController.java": "API routes for obtaining a CSRF token, signing in, and asking for the current customer account.",
     "backend/src/main/java/com/medifind/auth/RegisterController.java": "Registration API route, input checks, customer creation, and saving the required default address.",
     "backend/src/main/java/com/medifind/catalog/CatalogController.java": "Public medicine, pharmacy, and nearby-search routes. It runs SQL through JdbcTemplate and PostGIS.",
+    "backend/src/main/java/com/medifind/customer/CustomerAccountLookup.java": "Shared helper that finds a customer's database id from the signed-in session email.",
+    "backend/src/main/java/com/medifind/customer/CustomerCartController.java": "Signed-in cart routes that list, add, update, and remove items while checking available stock and hiding prices.",
+    "backend/src/main/java/com/medifind/customer/CustomerHistoryController.java": "Signed-in routes that read a customer's order and prescription status without exposing private data.",
+    "backend/src/main/java/com/medifind/customer/CustomerReminderController.java": "Signed-in routes that save, list, and remove dose/refill reminder details with a required start date and optional end date. Notifications are not scheduled yet.",
     "backend/src/main/java/com/medifind/config/SecurityConfig.java": "Spring Security rules for password checking, roles, sessions, CSRF, public routes, and sign-out.",
     "backend/src/main/java/com/medifind/config/WebConfig.java": "Browser cross-origin rules that allow the local React development server to call the Java API.",
     "backend/src/main/java/com/medifind/health/HealthController.java": "API status route and database connection check route.",
@@ -29,6 +33,7 @@ SUMMARIES = {
     "backend/src/main/resources/db/migration/V1__create_initial_schema.sql": "First Flyway migration: creates the database's initial tables, relationships, location support, and indexes.",
     "backend/src/main/resources/db/migration/V2__prepare_customer_accounts.sql": "Second Flyway migration: adds the customer role and prevents email duplicates that differ only by letter case.",
     "backend/src/main/resources/db/migration/V4__add_test_medicines_and_pharmacies.sql": "Adds fictional test categories and medicines, two test pharmacies in Takoradi, test prices, and pretend stock batches so the team can try catalogue searches.",
+    "backend/src/main/resources/db/migration/V5__prepare_customer_dashboard.sql": "Adds a database rule for one active cart per customer and pharmacy while keeping closed carts as history.",
 }
 
 
@@ -235,6 +240,15 @@ def explain_java_line(text, previous, path, blocks):
             "UsernameNotFoundException": "This class throws it if the submitted email has no matching user row.",
             "GetMapping": "This controller uses it to connect a Java method to a GET route.",
             "PostMapping": "This controller uses it to connect a Java method to a POST route.",
+            "PutMapping": "This controller uses it to connect a Java method to a route that updates a saved value.",
+            "DeleteMapping": "This controller uses it to connect a Java method to a route that removes a saved value.",
+            "PathVariable": "This controller uses it to read an id included in a URL path, such as a cart item's inventory id.",
+            "ResponseStatus": "This controller uses it to choose the HTTP result code, such as a success response with no body after deleting a row.",
+            "Component": "This annotation asks Spring to create and share the helper object with controller classes that need it.",
+            "LocalDate": "This class represents a calendar date without a time of day.",
+            "LocalDateTime": "This class represents a saved calendar date and clock time.",
+            "LocalTime": "This class represents a clock time selected for a reminder.",
+            "DateTimeParseException": "This error is raised when reminder time text does not match a valid clock-time format.",
             "RequestBody": "This controller uses it to convert submitted JSON into a Java request record.",
             "RequestParam": "This controller uses it to read values from the URL query string.",
         }.get(short, "This class uses it as part of its specific configuration or request handling.")
@@ -252,6 +266,18 @@ def explain_java_line(text, previous, path, blocks):
             "pharmacy_name": "the pharmacy name shown on the result card",
             "pharmacy_address": "where the customer can find that pharmacy",
             "available_quantity": "how many non-expired units are available",
+            "inventory_id": "the pharmacy inventory row for the selected medicine",
+            "quantity": "how many units the customer wants to keep in the cart",
+            "reminder_start_date": "the date the saved reminder row starts",
+            "reminder_end_date": "the optional end date for the saved reminder row",
+            "dosage_schedule": "the reminder type and clock time saved by the customer",
+            "medicine_name": "the medicine name attached to this reminder or prescription",
+            "doctor_name": "the optional doctor name recorded on a prescription",
+            "prescription_status": "the prescription's current review status",
+            "uploaded_at": "the date and time the prescription row was saved",
+            "order_status": "the order's current progress status",
+            "delivery_status": "the delivery's current progress status, if one exists",
+            "created_at": "the date and time the order was created",
             "distance_meters": "how far the pharmacy is from the chosen map point",
             "price": "the pharmacy's price for this medicine",
             "is_open": "whether the pharmacy is marked open",
@@ -263,7 +289,7 @@ def explain_java_line(text, previous, path, blocks):
             "password_hash": "the stored encoded password",
             "is_active": "whether this account is enabled",
         }
-        java_types = {"Int": "integer", "Long": "long whole number", "String": "text", "Boolean": "true/false value", "BigDecimal": "precise decimal", "Double": "decimal number", "Object": "object"}
+        java_types = {"Int": "integer", "Long": "long whole number", "String": "text", "Boolean": "true/false value", "BigDecimal": "precise decimal", "Double": "decimal number", "Object": "object", "LocalDate": "calendar date", "LocalDateTime": "date and time", "LocalTime": "clock time"}
         meaning = meanings.get(column, f"the `{column}` column returned by this SQL query")
         return f"Read `{column}` from the current PostgreSQL row as a Java {java_types[getter]}. This argument supplies {meaning} to the response record being built."
     if line.startswith('"status", "ok"'):
@@ -348,6 +374,18 @@ def explain_java_line(text, previous, path, blocks):
         route = re.search(r'\("([^\"]+)"\)', line)
         suffix = route.group(1) if route else ""
         return f"Connect the method below to the POST route ending in `{suffix}`. This is the URL React uses to submit these details to the backend."
+    if line.startswith("@PutMapping"):
+        route = re.search(r'\("([^\"]+)"\)', line)
+        suffix = route.group(1) if route else ""
+        return f"Connect the method below to the PUT route ending in `{suffix}`. React uses this URL to save an updated value."
+    if line.startswith("@DeleteMapping"):
+        route = re.search(r'\("([^\"]+)"\)', line)
+        suffix = route.group(1) if route else ""
+        return f"Connect the method below to the DELETE route ending in `{suffix}`. React uses this URL to remove a saved row."
+    if line.startswith("@PathVariable"):
+        return "Read the id written in this part of the URL and pass it into the Java method. For example, `/items/12` supplies the number 12."
+    if line.startswith("@ResponseStatus"):
+        return "Choose the HTTP status returned by this method. `NO_CONTENT` means the action succeeded and has no JSON response body."
     if line.startswith("@RequestBody"):
         return "Tell Spring to read the request's JSON body and convert it into the Java value that follows."
     if line.startswith("@RequestParam"):
@@ -356,6 +394,8 @@ def explain_java_line(text, previous, path, blocks):
         return f"Read this value from the URL query string and pass it into the Java method.{default}"
     if line.startswith("@Transactional"):
         return "Run this method's database changes as one transaction: if a step fails, the group of changes can be rolled back together."
+    if line.startswith("@Component"):
+        return "Ask Spring to create and share this helper so controllers can receive it through their constructors."
     if line.startswith("@Configuration"):
         return "Mark this class as a source of Spring application configuration."
     if line.startswith("@Bean"):
@@ -380,7 +420,7 @@ def explain_java_line(text, previous, path, blocks):
         method_name = method.group(1) if method else "method"
         if method_name == "main":
             return "Declare the Java startup method that the runtime calls first."
-        if method_name in {"MediFindApplication", "HealthController", "LoginController", "RegisterController", "CatalogController"}:
+        if method_name in {"MediFindApplication", "HealthController", "LoginController", "RegisterController", "CatalogController", "CustomerAccountLookup", "CustomerCartController", "CustomerHistoryController", "CustomerReminderController"}:
             return f"Declare the `{method_name}` constructor. Spring supplies the required helper objects in its parameters, and this constructor stores them so the controller can use them later."
         method_purposes = {
             "getHealth": "reports that the API is running without checking PostgreSQL",
@@ -403,6 +443,24 @@ def explain_java_line(text, previous, path, blocks):
             "securityContextRepository": "provides session storage for the verified login identity",
             "csrfTokenRepository": "provides session storage for CSRF protection tokens",
             "securityFilterChain": "defines public routes, protected routes, CSRF checks, sessions, and logout behavior",
+            "getCart": "returns the signed-in customer's saved cart without medicine prices",
+            "addCartItem": "checks stock, then saves a medicine in this customer's cart for the selected pharmacy",
+            "updateCartItem": "checks that the cart item belongs to this customer and that the requested quantity is available",
+            "removeCartItem": "removes the selected cart item only from this customer's active cart",
+            "getReminders": "returns reminder rows owned by the signed-in customer",
+            "addReminder": "checks and saves the customer's selected dose or refill reminder details",
+            "removeReminder": "deletes only the selected reminder belonging to this customer",
+            "getOrders": "returns this customer's latest order and delivery statuses",
+            "getPrescriptions": "returns review status without exposing private prescription file keys",
+            "findCustomerId": "uses the verified session email to find the matching customer database row",
+            "findAvailableInventoryId": "checks whether the medicine is listed as available at the selected verified pharmacy",
+            "findOrCreateActiveCart": "reuses the customer's active cart for a pharmacy or creates one if needed",
+            "findCartItems": "reads the customer's saved items and current stock without selecting prices",
+            "findCartItem": "returns one saved cart item after an add or update",
+            "findCartIdForItem": "checks which active cart owns an item before changing its quantity",
+            "findCartQuantity": "reads the existing quantity so adding a medicine can update the saved total",
+            "checkRequestedStock": "rejects a requested quantity larger than the pharmacy's unexpired stock",
+            "updateCartTime": "records when the customer last changed this cart",
         }.get(method_name, "performs the specific operation named by the method")
         return f"Declare `{method_name}`. Here it {method_purposes}. Its return type tells what it sends back to the caller."
     if line.startswith("private ") and "(" in line and ("{" in line or line.endswith("{")):
@@ -416,6 +474,15 @@ def explain_java_line(text, previous, path, blocks):
             "saveDefaultAddress": "writes the customer's address and geographic point during registration",
             "hasText": "checks that a required text value contains non-space characters",
             "findAccount": "retrieves one customer's account and saved location from the database",
+            "findCustomerId": "looks up the customer row associated with the email in the verified login session",
+            "findAvailableInventoryId": "checks that the selected medicine and verified pharmacy have an active inventory row",
+            "findOrCreateActiveCart": "reuses or creates the customer's one active cart for a pharmacy",
+            "findCartItems": "returns active cart items and current stock without exposing price columns",
+            "findCartItem": "retrieves one customer's cart row after adding or changing it",
+            "findCartIdForItem": "makes sure the requested cart item belongs to this customer before editing it",
+            "findCartQuantity": "gets the existing quantity so adding the same item can update the saved total",
+            "checkRequestedStock": "compares the requested quantity to unexpired pharmacy stock",
+            "updateCartTime": "saves the time when the cart was last changed",
         }.get(method_name, "supports this class's account or catalogue operation")
         return f"Declare the private helper `{method_name}`. It {helper_purposes}. `private` means only this class can call it directly."
     if "AuthenticationManager loginVerifier" in line:
@@ -444,7 +511,7 @@ def explain_java_line(text, previous, path, blocks):
     }
     if line in field_explanations:
         return field_explanations[line]
-    record_field = re.match(r"(Integer|String|Double|Boolean|Long|BigDecimal)\s+(\w+),?", line)
+    record_field = re.match(r"(Integer|String|Double|Boolean|Long|BigDecimal|LocalDate|LocalDateTime|LocalTime)\s+(\w+),?", line)
     if record_field:
         field_type, field_name = record_field.groups()
         meanings = {
@@ -466,6 +533,21 @@ def explain_java_line(text, previous, path, blocks):
             "pharmacyName": "the pharmacy offering this medicine",
             "pharmacyAddress": "the address of the pharmacy offering it",
             "availableQuantity": "the number of currently available units",
+            "inventoryId": "the id of the pharmacy stock row used to update this cart item",
+            "quantity": "the number of units the customer saved in the cart",
+            "reminderStartDate": "the date this reminder row begins",
+            "reminderEndDate": "the optional date this reminder row ends",
+            "active": "whether this reminder is marked active in the database",
+            "dosageSchedule": "the saved reminder type and selected clock time",
+            "doctorName": "the optional doctor name recorded for this prescription",
+            "status": "the current prescription review status",
+            "uploadedAt": "when the prescription row was created",
+            "orderId": "the database id identifying this order",
+            "orderStatus": "the current order progress label",
+            "deliveryStatus": "the current delivery progress label, if a delivery exists",
+            "createdAt": "when this order was created",
+            "reminderType": "whether the customer chose a dose or refill reminder",
+            "reminderTime": "the clock time selected for the reminder",
             "distanceMeters": "the pharmacy's distance from the selected location, in meters",
             "price": "the pharmacy's price for this item",
             "open": "whether the pharmacy is marked open",

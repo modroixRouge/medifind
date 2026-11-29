@@ -57,6 +57,7 @@ public class SecurityConfig {
             }
 
             AccountLogin account = accounts.getFirst();
+            
             List<String> roles = databaseAccess.queryForList("""
                     SELECT roles.role_name
                     FROM roles

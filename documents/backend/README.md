@@ -17,7 +17,12 @@ Start with the application settings and startup files, then read the database an
 9. [HealthController.java.pdf](HealthController.java.pdf) - checking the API and database connection.
 10. [CatalogController.java.pdf](CatalogController.java.pdf) - medicine, pharmacy, and nearby searches.
 11. [RegisterController.java.pdf](RegisterController.java.pdf) and [LoginController.java.pdf](LoginController.java.pdf) - customer account creation and sign-in.
-12. Review the environment and npm metadata PDFs as needed.
+12. [V5__prepare_customer_dashboard.sql.pdf](V5__prepare_customer_dashboard.sql.pdf) - makes sure each customer has only one active cart per pharmacy.
+13. [CustomerAccountLookup.java.pdf](CustomerAccountLookup.java.pdf) - finds the signed-in customer's database id.
+14. [CustomerCartController.java.pdf](CustomerCartController.java.pdf) - reads and updates the customer's saved cart and checks stock.
+15. [CustomerReminderController.java.pdf](CustomerReminderController.java.pdf) - reads, saves, and removes dose/refill reminders with start and optional end dates.
+16. [CustomerHistoryController.java.pdf](CustomerHistoryController.java.pdf) - reads the signed-in customer's order and prescription statuses.
+17. Review the environment and npm metadata PDFs as needed.
 
 ## All files covered
 
@@ -29,6 +34,10 @@ Start with the application settings and startup files, then read the database an
 - [`LoginController.java.pdf`](LoginController.java.pdf)
 - [`RegisterController.java.pdf`](RegisterController.java.pdf)
 - [`CatalogController.java.pdf`](CatalogController.java.pdf)
+- [`CustomerAccountLookup.java.pdf`](CustomerAccountLookup.java.pdf)
+- [`CustomerCartController.java.pdf`](CustomerCartController.java.pdf)
+- [`CustomerHistoryController.java.pdf`](CustomerHistoryController.java.pdf)
+- [`CustomerReminderController.java.pdf`](CustomerReminderController.java.pdf)
 - [`SecurityConfig.java.pdf`](SecurityConfig.java.pdf)
 - [`WebConfig.java.pdf`](WebConfig.java.pdf)
 - [`HealthController.java.pdf`](HealthController.java.pdf)
@@ -37,5 +46,6 @@ Start with the application settings and startup files, then read the database an
 - [`V2__prepare_customer_accounts.sql.pdf`](V2__prepare_customer_accounts.sql.pdf)
 - [`V3__add_staff_and_platform_roles.sql.pdf`](V3__add_staff_and_platform_roles.sql.pdf)
 - [`V4__add_test_medicines_and_pharmacies.sql.pdf`](V4__add_test_medicines_and_pharmacies.sql.pdf)
+- [`V5__prepare_customer_dashboard.sql.pdf`](V5__prepare_customer_dashboard.sql.pdf)
 
 Never share or commit a real `.env` file. Use `.env.example` to understand the names and format of settings without sharing passwords.
