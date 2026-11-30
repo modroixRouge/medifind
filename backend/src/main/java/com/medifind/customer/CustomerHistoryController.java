@@ -14,19 +14,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class CustomerHistoryController {
 
     private final JdbcTemplate databaseAccess;
-    private final CustomerAccountLookup customerAccountLookup;
+    private final CustomerAccountLookup customerIdFinder;
 
     // Receives database access and the helper that identifies the signed-in customer.
     public CustomerHistoryController(JdbcTemplate databaseAccess,
-            CustomerAccountLookup customerAccountLookup) {
+            CustomerAccountLookup customerIdFinder) {
         this.databaseAccess = databaseAccess;
-        this.customerAccountLookup = customerAccountLookup;
+        this.customerIdFinder = customerIdFinder;
     }
 
     // Returns recent order and delivery statuses owned by the signed-in customer.
     @GetMapping("/orders")
     public List<OrderSummary> getOrders(Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         return databaseAccess.query("""
                 SELECT orders.id, pharmacy.name AS pharmacy_name, orders.order_status,
                        deliveries.delivery_status, orders.created_at
@@ -47,7 +47,7 @@ public class CustomerHistoryController {
     // Returns prescription review status without exposing private file-storage keys.
     @GetMapping("/prescriptions")
     public List<PrescriptionSummary> getPrescriptions(Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         return databaseAccess.query("""
                 SELECT id, doctor_name, prescription_status, uploaded_at
                 FROM prescription

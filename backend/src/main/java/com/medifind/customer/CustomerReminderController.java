@@ -23,19 +23,19 @@ import org.springframework.web.server.ResponseStatusException;
 public class CustomerReminderController {
 
     private final JdbcTemplate databaseAccess;
-    private final CustomerAccountLookup customerAccountLookup;
+    private final CustomerAccountLookup customerIdFinder;
 
     // Receives database access and the helper that identifies the signed-in customer.
     public CustomerReminderController(JdbcTemplate databaseAccess,
-            CustomerAccountLookup customerAccountLookup) {
+            CustomerAccountLookup customerIdFinder) {
         this.databaseAccess = databaseAccess;
-        this.customerAccountLookup = customerAccountLookup;
+        this.customerIdFinder = customerIdFinder;
     }
 
     // Returns only reminders that belong to the signed-in customer.
     @GetMapping
     public List<ReminderSummary> getReminders(Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         return databaseAccess.query("""
                 SELECT id, medicine_name, dosage_schedule,
                        reminder_start_date, reminder_end_date, is_active
@@ -82,7 +82,7 @@ public class CustomerReminderController {
                     "Enter a valid reminder time.");
         }
 
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         String savedSchedule = request.reminderType() + " at " + reminderTime;
         return databaseAccess.queryForObject("""
                 INSERT INTO medication_reminder
@@ -105,7 +105,7 @@ public class CustomerReminderController {
     @DeleteMapping("/{reminderId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeReminder(@PathVariable Integer reminderId, Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         databaseAccess.update("""
                 DELETE FROM medication_reminder
                 WHERE id = ? AND customer_id = ?

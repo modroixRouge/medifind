@@ -22,19 +22,19 @@ import org.springframework.web.server.ResponseStatusException;
 public class CustomerCartController {
 
     private final JdbcTemplate databaseAccess;
-    private final CustomerAccountLookup customerAccountLookup;
+    private final CustomerAccountLookup customerIdFinder;
 
     // Receives database access and the helper that identifies the signed-in customer.
     public CustomerCartController(JdbcTemplate databaseAccess,
-            CustomerAccountLookup customerAccountLookup) {
+            CustomerAccountLookup customerIdFinder) {
         this.databaseAccess = databaseAccess;
-        this.customerAccountLookup = customerAccountLookup;
+        this.customerIdFinder = customerIdFinder;
     }
 
     // Returns the customer's saved cart without returning medicine prices.
     @GetMapping
     public List<CartItemSummary> getCart(Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         return findCartItems(customerId);
     }
 
@@ -49,7 +49,7 @@ public class CustomerCartController {
                     "Choose a medicine, pharmacy, and quantity of at least one.");
         }
 
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         Integer inventoryId = findAvailableInventoryId(request.medicineId(), request.pharmacyId());
         checkRequestedStock(inventoryId, request.quantity());
 
@@ -81,7 +81,7 @@ public class CustomerCartController {
                     "Choose a quantity of at least one.");
         }
 
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         Integer cartId = findCartIdForItem(customerId, inventoryId);
         checkRequestedStock(inventoryId, request.quantity());
 
@@ -99,7 +99,7 @@ public class CustomerCartController {
     @DeleteMapping("/items/{inventoryId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeCartItem(@PathVariable Integer inventoryId, Authentication signedInUser) {
-        Integer customerId = customerAccountLookup.findCustomerId(signedInUser);
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
         databaseAccess.update("""
                 DELETE FROM cart_item
                 WHERE inventory_id = ?
