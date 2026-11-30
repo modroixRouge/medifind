@@ -21,6 +21,8 @@ Read the numbered guides in order. They start with installing and running the pr
 6. [Project file guide](documents/06_MediFind_Project_File_Guide.pdf) - understand what the repository's source, settings, database, and documentation files do.
 7. [Backend workflow guide](documents/07_MediFind_Backend_Workflow_Beginners_Guide.pdf) - follow the current Spring Boot backend from startup through security, customer dashboard routes, and PostgreSQL.
 8. [Customer dashboard guide](documents/08_MediFind_Customer_Dashboard_Beginners_Guide.pdf) - understand the signed-in customer workspace and which features are connected or still previews.
+9. [Multiple daily reminders guide](documents/09_MediFind_Multiple_Daily_Reminders_Beginners_Guide.pdf) - follow how one reminder stores several times and how the React page, Java API, and PostgreSQL tables work together.
+10. [In-app reminder notifications guide](documents/10_MediFind_InApp_Reminder_Notifications_Beginners_Guide.pdf) - understand how Spring Boot creates due alerts and how customers read them in the dashboard.
 
 For an explanation of every backend source/configuration line, see the [backend file-by-file PDF guides](documents/backend/README.md).
 
@@ -33,8 +35,9 @@ The unnumbered [Platform Architecture Summary](documents/MediFind%20Platform%20A
 - The signed-in customer dashboard uses a fixed bottom navigation bar on mobile screens and a side navigation rail on larger screens.
 - Guests can search active medicines with available stock and verified pharmacies. They can also choose to share their location to see nearby results within 5 km. If either nearby list is empty, that search expands to 25 km. Nearby lookups use PostGIS. Results come from the Spring Boot API and PostgreSQL database; no sample results are shown.
 - Guests can search without an account. Registration and sign-in are connected to the backend. The customer dashboard provides signed-in medicine/pharmacy search and nearby discovery using the catalogue API.
-- The signed-in dashboard saves each customer's cart and reminder entries in PostgreSQL. Reminders include a required start date and an optional end date. Cart routes check current unexpired stock and do not return medicine prices. Order and prescription status routes read only records belonging to the signed-in customer.
-- Prescription selection still does not upload a file. Checkout price display, Paystack payment, order creation, live rider tracking, delivery OTP, and email/push/SMS reminder delivery are not connected yet.
+- The signed-in dashboard saves each customer's cart and reminder entries in PostgreSQL. A reminder can contain several daily times, a required start date, and an optional end date. Flyway migration V6 moves existing reminder times into the new linked time table. Cart routes check current unexpired stock and do not return medicine prices. Order and prescription status routes read only records belonging to the signed-in customer.
+- A Spring scheduler checks due reminders once per minute in Ghana time and saves each daily alert once in PostgreSQL. The dashboard has a Notifications section, unread count, read actions, and refreshes the inbox while open. Email, SMS, and browser push are not connected.
+- Prescription selection still does not upload a file. Checkout price display, Paystack payment, order creation, live rider tracking, delivery OTP, and email/SMS/browser-push reminder delivery are not connected yet.
 - Pharmacy ratings, opening-hours details, and prescription validation are not included in the current catalogue API responses yet.
 - The Spring Boot API has `/api/health` to check that the API is running and `/api/health/database` to check its PostgreSQL connection.
 - The PWA has a button that checks whether the local backend is reachable.

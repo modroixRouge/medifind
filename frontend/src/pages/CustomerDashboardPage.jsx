@@ -7,10 +7,13 @@ import {
   findNearbyPharmacies,
   getCurrentAccount,
   getCustomerCart,
+  getCustomerNotifications,
   getCustomerOrders,
   getCustomerPrescriptions,
   getCustomerReminders,
   logoutAccount,
+  markAllCustomerNotificationsAsRead,
+  markCustomerNotificationAsRead,
   openGoogleMapsDirections,
   removeCustomerCartItem,
   removeCustomerReminder,
@@ -25,7 +28,8 @@ const dashboardSections = [
   { id: 'cart', label: 'Cart', mobileLabel: 'Cart', icon: 'cart' },
   { id: 'prescriptions', label: 'Prescriptions', mobileLabel: 'Rx', icon: 'prescription' },
   { id: 'orders', label: 'Orders', mobileLabel: 'Orders', icon: 'orders' },
-  { id: 'reminders', label: 'Reminders', mobileLabel: 'Reminders', icon: 'reminders' },
+  { id: 'reminders', label: 'Reminders', mobileLabel: 'Doses', icon: 'reminders' },
+  { id: 'notifications', label: 'Notifications', mobileLabel: 'Alerts', icon: 'notifications' },
 ]
 
 // Draws a small navigation symbol for the selected dashboard section.
@@ -46,6 +50,9 @@ function CustomerSectionIcon({ name }) {
   }
   if (name === 'reminders') {
     iconShape = <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></>
+  }
+  if (name === 'notifications') {
+    iconShape = <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /><circle cx="19" cy="5" r="3" fill="currentColor" stroke="none" /></>
   }
 
   return (
@@ -86,6 +93,18 @@ function getTodaysDateForInput() {
 function formatCustomerDate(dateValue) {
   const date = new Date(`${dateValue}T00:00:00`)
   return date.toLocaleDateString()
+}
+
+// Displays when the backend scheduled the in-app notification to appear.
+function formatNotificationDateTime(dateTimeValue) {
+  const dateTime = new Date(dateTimeValue)
+  return dateTime.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
+}
+
+// Displays all saved daily reminder times in one easy-to-read line.
+function describeReminderTimes(reminder) {
+  const readableTimes = reminder.reminderTimes.map((time) => time.slice(0, 5))
+  return `${reminder.reminderType} at ${readableTimes.join(', ')}`
 }
 
 // Shows pharmacy search results with their current opening status and map link.
@@ -300,9 +319,11 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [prescriptions, setPrescriptions] = useState([])
   const [prescriptionFileName, setPrescriptionFileName] = useState('')
   const [reminders, setReminders] = useState([])
+  const [notifications, setNotifications] = useState([])
+  const [unreadNotificationCount, setUnreadNotificationCount] = useState(0)
   const [reminderName, setReminderName] = useState('')
   const [reminderType, setReminderType] = useState('Dose')
-  const [reminderTime, setReminderTime] = useState('')
+  const [reminderTimes, setReminderTimes] = useState([''])
   const [reminderStartDate, setReminderStartDate] = useState(getTodaysDateForInput)
   const [reminderEndDate, setReminderEndDate] = useState('')
   const [isSigningOut, setIsSigningOut] = useState(false)
@@ -361,12 +382,15 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
             getCustomerReminders(),
             getCustomerOrders(),
             getCustomerPrescriptions(),
+            getCustomerNotifications(),
           ])
           if (!isPageOpen) return
           setCartItems(addCartKeys(dashboardData[0]))
           setReminders(dashboardData[1])
           setOrders(dashboardData[2])
           setPrescriptions(dashboardData[3])
+          setNotifications(dashboardData[4].notifications)
+          setUnreadNotificationCount(dashboardData[4].unreadCount)
         } catch (error) {
           if (isPageOpen) {
             setPageMessage(error.message)
@@ -383,6 +407,32 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
       isPageOpen = false
     }
   }, [])
+
+  // Check for new in-app reminders every minute while the signed-in dashboard is open.
+  useEffect(() => {
+    if (!account) {
+      return undefined
+    }
+
+    let dashboardIsOpen = true
+    const refreshNotifications = async () => {
+      try {
+        const inbox = await getCustomerNotifications()
+        if (dashboardIsOpen) {
+          setNotifications(inbox.notifications)
+          setUnreadNotificationCount(inbox.unreadCount)
+        }
+      } catch (error) {
+        // Keep the dashboard usable if a temporary refresh request fails.
+      }
+    }
+
+    const refreshTimer = window.setInterval(refreshNotifications, 60000)
+    return () => {
+      dashboardIsOpen = false
+      window.clearInterval(refreshTimer)
+    }
+  }, [account])
 
   // Search medicines or pharmacies using the public catalogue routes.
   async function handleSearch(event) {
@@ -554,7 +604,13 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   async function addReminder(event) {
     event.preventDefault()
     const name = reminderName.trim()
-    if (!name || !reminderTime || !reminderStartDate) {
+    let hasEmptyTime = false
+    for (const reminderTime of reminderTimes) {
+      if (!reminderTime) {
+        hasEmptyTime = true
+      }
+    }
+    if (!name || hasEmptyTime || !reminderStartDate) {
       return
     }
 
@@ -567,14 +623,14 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
       const savedReminder = await addCustomerReminder({
         medicineName: name,
         reminderType,
-        reminderTime,
+        reminderTimes,
         reminderStartDate,
         reminderEndDate: endDateToSave,
       })
       setReminders((currentReminders) => [savedReminder, ...currentReminders])
       setReminderName('')
       setReminderType('Dose')
-      setReminderTime('')
+      setReminderTimes([''])
       setReminderStartDate(getTodaysDateForInput())
       setReminderEndDate('')
     } catch (error) {
@@ -582,11 +638,69 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     }
   }
 
+  // Adds another time field for a medicine taken more than once a day.
+  function addReminderTimeField() {
+    setReminderTimes((currentTimes) => [...currentTimes, ''])
+  }
+
+  // Changes one of the selected times without changing the other times.
+  function changeReminderTime(indexToChange, newTime) {
+    setReminderTimes((currentTimes) => currentTimes.map((time, index) => {
+      if (index === indexToChange) {
+        return newTime
+      }
+      return time
+    }))
+  }
+
+  // Removes a time field while keeping at least one time for the reminder.
+  function removeReminderTime(indexToRemove) {
+    setReminderTimes((currentTimes) => currentTimes.filter((time, index) => index !== indexToRemove))
+  }
+
   // Deletes a reminder from the database and then removes it from the screen.
   async function deleteReminder(reminderId) {
     try {
       await removeCustomerReminder(reminderId)
       setReminders((currentReminders) => currentReminders.filter((reminder) => reminder.id !== reminderId))
+    } catch (error) {
+      setPageMessage(error.message)
+    }
+  }
+
+  // Save the read status before updating the notification shown on this page.
+  async function markNotificationRead(notification) {
+    if (notification.readAt) {
+      return
+    }
+
+    try {
+      await markCustomerNotificationAsRead(notification.id)
+      const readTime = new Date().toISOString()
+      setNotifications((currentNotifications) => currentNotifications.map((savedNotification) => {
+        if (savedNotification.id === notification.id) {
+          return { ...savedNotification, readAt: readTime }
+        }
+        return savedNotification
+      }))
+      setUnreadNotificationCount((currentCount) => Math.max(0, currentCount - 1))
+    } catch (error) {
+      setPageMessage(error.message)
+    }
+  }
+
+  // Save the read status for every unread notification belonging to this customer.
+  async function markAllNotificationsRead() {
+    try {
+      await markAllCustomerNotificationsAsRead()
+      const readTime = new Date().toISOString()
+      setNotifications((currentNotifications) => currentNotifications.map((notification) => {
+        if (notification.readAt) {
+          return notification
+        }
+        return { ...notification, readAt: readTime }
+      }))
+      setUnreadNotificationCount(0)
     } catch (error) {
       setPageMessage(error.message)
     }
@@ -639,6 +753,10 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
               sectionLabel = `${section.label} (${cartItemCount})`
               accessibleSectionLabel = `Cart, ${cartItemCount} items`
             }
+            if (section.id === 'notifications' && unreadNotificationCount > 0) {
+              sectionLabel = `${section.label} (${unreadNotificationCount} unread)`
+              accessibleSectionLabel = `Notifications, ${unreadNotificationCount} unread`
+            }
 
             return (
               <button
@@ -654,6 +772,9 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                 <span className="customer-nav-mobile-label">{section.mobileLabel}</span>
                 {section.id === 'cart' && cartItemCount > 0 && (
                   <span className="customer-nav-count" aria-hidden="true">{cartItemCount}</span>
+                )}
+                {section.id === 'notifications' && unreadNotificationCount > 0 && (
+                  <span className="customer-nav-count" aria-hidden="true">{unreadNotificationCount}</span>
                 )}
                 {activeSection === section.id && <span className="customer-nav-current-mark" aria-hidden="true" />}
               </button>
@@ -913,7 +1034,7 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                   <div className="customer-section-heading">
                     <p className="customer-greeting">Medication schedule</p>
                     <h1 id="reminders-title">Reminders</h1>
-                    <p>Keep track of planned doses or refills. Notification delivery is not connected yet.</p>
+                    <p>Set one or more times for each day. In-app alerts appear in Notifications when they are due.</p>
                   </div>
                   <section className="customer-dashboard-panel customer-reminder-panel">
                     <form className="customer-reminder-form" onSubmit={addReminder}>
@@ -928,10 +1049,34 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                         <label htmlFor="reminder-medicine">Medicine name</label>
                         <input id="reminder-medicine" value={reminderName} onChange={(event) => setReminderName(event.target.value)} placeholder="For example, your medicine name" required />
                       </div>
-                      <div className="customer-reminder-field">
-                        <label htmlFor="reminder-time">Reminder time</label>
-                        <input id="reminder-time" type="time" value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} required />
-                      </div>
+                      <fieldset className="customer-reminder-times">
+                        <legend>Times each day</legend>
+                        {reminderTimes.map((reminderTime, index) => (
+                          <div className="customer-reminder-time-input" key={index}>
+                            <label htmlFor={`reminder-time-${index}`}>Time {index + 1}</label>
+                            <input
+                              id={`reminder-time-${index}`}
+                              type="time"
+                              value={reminderTime}
+                              onChange={(event) => changeReminderTime(index, event.target.value)}
+                              required
+                            />
+                            {reminderTimes.length > 1 && (
+                              <button
+                                className="customer-outline-button"
+                                type="button"
+                                onClick={() => removeReminderTime(index)}
+                                aria-label={`Remove time ${index + 1}`}
+                              >
+                                Remove time
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                        <button className="customer-outline-button customer-add-reminder-time" type="button" onClick={addReminderTimeField}>
+                          Add another time
+                        </button>
+                      </fieldset>
                       <div className="customer-reminder-field">
                         <label htmlFor="reminder-start-date">Start date</label>
                         <input id="reminder-start-date" type="date" value={reminderStartDate} onChange={(event) => setReminderStartDate(event.target.value)} required />
@@ -944,14 +1089,14 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                     </form>
                     <div className="customer-feature-status">
                       <span>Saved to your account</span>
-                      <p>Your reminder details are stored in the database. Email, push, and SMS alerts are not scheduled yet.</p>
+                      <p>Your reminder details are stored in the database. Email, browser push, and SMS alerts are not connected.</p>
                     </div>
                     {reminders.length === 0 && <p className="customer-empty-state">No saved reminders yet.</p>}
                     {reminders.map((reminder) => (
                       <article className="customer-reminder-row" key={reminder.id}>
                         <div>
                           <h3>{reminder.medicineName}</h3>
-                          <p>{reminder.dosageSchedule}</p>
+                          <p>{describeReminderTimes(reminder)}</p>
                           <p>Starts: {formatCustomerDate(reminder.reminderStartDate)}</p>
                           {reminder.reminderEndDate && <p>Ends: {formatCustomerDate(reminder.reminderEndDate)}</p>}
                         </div>
@@ -960,6 +1105,60 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                         </button>
                       </article>
                     ))}
+                  </section>
+                </section>
+              )}
+
+              {activeSection === 'notifications' && (
+                <section aria-labelledby="notifications-title">
+                  <div className="customer-section-heading">
+                    <p className="customer-greeting">Your reminder alerts</p>
+                    <h1 id="notifications-title">Notifications</h1>
+                    <p>In-app reminders appear here when their scheduled times are due.</p>
+                  </div>
+                  <section className="customer-dashboard-panel customer-notifications-panel">
+                    <div className="customer-panel-heading">
+                      <div>
+                        <h2>Recent notifications</h2>
+                        <p>{unreadNotificationCount} unread</p>
+                      </div>
+                      {unreadNotificationCount > 0 && (
+                        <button className="customer-outline-button" type="button" onClick={markAllNotificationsRead}>
+                          Mark all as read
+                        </button>
+                      )}
+                    </div>
+                    {notifications.length === 0 && (
+                      <p className="customer-empty-state">No notifications yet. A reminder will appear here when its scheduled time is due.</p>
+                    )}
+                    {notifications.map((notification) => (
+                      <article
+                        className="customer-notification-row"
+                        key={notification.id}
+                        aria-label={notification.readAt ? 'Read notification' : 'Unread notification'}
+                      >
+                        <div>
+                          <h3>{notification.title}</h3>
+                          <p>{notification.message}</p>
+                          <time dateTime={notification.scheduledFor}>
+                            {formatNotificationDateTime(notification.scheduledFor)}
+                          </time>
+                        </div>
+                        {!notification.readAt && (
+                          <button
+                            className="customer-outline-button"
+                            type="button"
+                            onClick={() => markNotificationRead(notification)}
+                          >
+                            Mark as read
+                          </button>
+                        )}
+                      </article>
+                    ))}
+                    <div className="customer-feature-status">
+                      <span>Delivery status</span>
+                      <p>Notifications are saved in MediFind and refresh while this dashboard is open. Email, SMS, and browser push are not connected.</p>
+                    </div>
                   </section>
                 </section>
               )}

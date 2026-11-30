@@ -200,12 +200,12 @@ export function removeCustomerCartItem(inventoryId) {
   return sendCustomerRequest(`/api/customer/cart/items/${inventoryId}`, 'DELETE')
 }
 
-// Loads the customer's saved dose and refill reminder entries.
+// Loads the customer's saved reminders, including all times chosen for each reminder.
 export function getCustomerReminders() {
   return sendCustomerRequest('/api/customer/reminders')
 }
 
-// Saves a dose or refill reminder entry for this customer.
+// Saves a dose or refill reminder and its list of daily times for this customer.
 export function addCustomerReminder(details) {
   return sendCustomerRequest('/api/customer/reminders', 'POST', details)
 }
@@ -213,6 +213,21 @@ export function addCustomerReminder(details) {
 // Deletes one of the customer's saved reminder entries.
 export function removeCustomerReminder(reminderId) {
   return sendCustomerRequest(`/api/customer/reminders/${reminderId}`, 'DELETE')
+}
+
+// Loads recent in-app notifications and the customer's unread notification count.
+export function getCustomerNotifications() {
+  return sendCustomerRequest('/api/customer/notifications')
+}
+
+// Marks one of the customer's in-app notifications as read.
+export function markCustomerNotificationAsRead(notificationId) {
+  return sendCustomerRequest(`/api/customer/notifications/${notificationId}/read`, 'PATCH')
+}
+
+// Marks all of the customer's in-app notifications as read.
+export function markAllCustomerNotificationsAsRead() {
+  return sendCustomerRequest('/api/customer/notifications/read-all', 'PATCH')
 }
 
 // Loads order progress entries owned by the signed-in customer.

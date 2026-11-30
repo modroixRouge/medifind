@@ -3,11 +3,15 @@ package com.medifind.customer;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,12 +36,12 @@ public class CustomerReminderController {
         this.customerIdFinder = customerIdFinder;
     }
 
-    // Returns only reminders that belong to the signed-in customer.
+    // Returns each reminder together with all of its daily times.
     @GetMapping
     public List<ReminderSummary> getReminders(Authentication signedInUser) {
         Integer customerId = customerIdFinder.findCustomerId(signedInUser);
-        return databaseAccess.query("""
-                SELECT id, medicine_name, dosage_schedule,
+        List<ReminderSummary> savedReminders = databaseAccess.query("""
+                SELECT id, medicine_name, reminder_type,
                        reminder_start_date, reminder_end_date, is_active
                 FROM medication_reminder
                 WHERE customer_id = ?
@@ -45,14 +49,30 @@ public class CustomerReminderController {
                 """, (row, rowNumber) -> new ReminderSummary(
                 row.getInt("id"),
                 row.getString("medicine_name"),
-                row.getString("dosage_schedule"),
+                row.getString("reminder_type"),
+                List.of(),
                 row.getObject("reminder_start_date", LocalDate.class),
                 row.getObject("reminder_end_date", LocalDate.class),
                 row.getBoolean("is_active")), customerId);
+
+        List<ReminderSummary> remindersWithTimes = new ArrayList<>();
+        for (ReminderSummary reminder : savedReminders) {
+            List<LocalTime> savedTimes = findReminderTimes(reminder.id());
+            remindersWithTimes.add(new ReminderSummary(
+                    reminder.id(),
+                    reminder.medicineName(),
+                    reminder.reminderType(),
+                    savedTimes,
+                    reminder.reminderStartDate(),
+                    reminder.reminderEndDate(),
+                    reminder.active()));
+        }
+        return remindersWithTimes;
     }
 
-    // Saves the medicine, reminder type, time, and chosen date range.
+    // Saves one medicine reminder and all of the times selected for it.
     @PostMapping
+    @Transactional
     public ReminderSummary addReminder(@RequestBody AddReminderRequest request,
             Authentication signedInUser) {
         if (request.medicineName() == null || request.medicineName().isBlank()
@@ -74,31 +94,70 @@ public class CustomerReminderController {
                     "The end date must be the same as or later than the start date.");
         }
 
-        LocalTime reminderTime;
-        try {
-            reminderTime = LocalTime.parse(request.reminderTime());
-        } catch (DateTimeParseException | NullPointerException error) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Enter a valid reminder time.");
+        List<LocalTime> chosenTimes = parseReminderTimes(request.reminderTimes());
+        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
+        Integer reminderId = databaseAccess.queryForObject("""
+                INSERT INTO medication_reminder
+                    (customer_id, medicine_name, reminder_type,
+                     reminder_start_date, reminder_end_date)
+                VALUES (?, ?, ?, ?, ?)
+                RETURNING id
+                """, Integer.class, customerId, request.medicineName().trim(), request.reminderType(),
+                request.reminderStartDate(), request.reminderEndDate());
+
+        for (LocalTime reminderTime : chosenTimes) {
+            databaseAccess.update("""
+                    INSERT INTO medication_reminder_time
+                        (medication_reminder_id, reminder_time)
+                    VALUES (?, ?)
+                    """, reminderId, reminderTime);
         }
 
-        Integer customerId = customerIdFinder.findCustomerId(signedInUser);
-        String savedSchedule = request.reminderType() + " at " + reminderTime;
-        return databaseAccess.queryForObject("""
-                INSERT INTO medication_reminder
-                    (customer_id, medicine_name, dosage_schedule,
-                     reminder_start_date, reminder_end_date)
-                VALUES (?, ?, ?, ?::date, ?::date)
-                RETURNING id, medicine_name, dosage_schedule,
-                          reminder_start_date, reminder_end_date, is_active
-                """, (row, rowNumber) -> new ReminderSummary(
-                row.getInt("id"),
-                row.getString("medicine_name"),
-                row.getString("dosage_schedule"),
-                row.getObject("reminder_start_date", LocalDate.class),
-                row.getObject("reminder_end_date", LocalDate.class),
-                row.getBoolean("is_active")), customerId, request.medicineName().trim(), savedSchedule,
-                request.reminderStartDate(), request.reminderEndDate());
+        return new ReminderSummary(
+                reminderId,
+                request.medicineName().trim(),
+                request.reminderType(),
+                chosenTimes,
+                request.reminderStartDate(),
+                request.reminderEndDate(),
+                true);
+    }
+
+    // Rejects a reminder with no times, invalid times, or duplicate times.
+    private List<LocalTime> parseReminderTimes(List<String> requestedTimes) {
+        if (requestedTimes == null || requestedTimes.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Add at least one reminder time.");
+        }
+
+        List<LocalTime> parsedTimes = new ArrayList<>();
+        Set<LocalTime> uniqueTimes = new HashSet<>();
+        for (String requestedTime : requestedTimes) {
+            LocalTime parsedTime;
+            try {
+                parsedTime = LocalTime.parse(requestedTime);
+            } catch (DateTimeParseException | NullPointerException error) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Enter a valid time for every reminder.");
+            }
+
+            if (!uniqueTimes.add(parsedTime)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Each reminder time must be different.");
+            }
+            parsedTimes.add(parsedTime);
+        }
+        return parsedTimes;
+    }
+
+    // Reads the times attached to one reminder in time order.
+    private List<LocalTime> findReminderTimes(Integer reminderId) {
+        return databaseAccess.query("""
+                SELECT reminder_time
+                FROM medication_reminder_time
+                WHERE medication_reminder_id = ?
+                ORDER BY reminder_time
+                """, (row, rowNumber) -> row.getObject("reminder_time", LocalTime.class), reminderId);
     }
 
     // Deletes a reminder only if it belongs to the signed-in customer.
@@ -112,11 +171,12 @@ public class CustomerReminderController {
                 """, reminderId, customerId);
     }
 
-    // Describes a saved reminder. Saving it does not schedule an email or phone alert yet.
-    public record ReminderSummary(Integer id, String medicineName, String dosageSchedule,
-            LocalDate reminderStartDate, LocalDate reminderEndDate, Boolean active) { }
+    // Describes a saved reminder and the times selected for it.
+    public record ReminderSummary(Integer id, String medicineName, String reminderType,
+            List<LocalTime> reminderTimes, LocalDate reminderStartDate,
+            LocalDate reminderEndDate, Boolean active) { }
 
     // Describes the reminder details sent by the customer dashboard form.
-    public record AddReminderRequest(String medicineName, String reminderType, String reminderTime,
+    public record AddReminderRequest(String medicineName, String reminderType, List<String> reminderTimes,
             LocalDate reminderStartDate, LocalDate reminderEndDate) { }
 }

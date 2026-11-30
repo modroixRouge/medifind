@@ -2945,7 +2945,7 @@ h1 {
   grid-row: 2;
 }
 
-.customer-reminder-form button {
+.customer-reminder-form > button {
   grid-column: 4;
   grid-row: 2;
 }
@@ -2959,6 +2959,49 @@ h1 {
   color: var(--color-green);
   font-family: var(--font-heading);
   font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.customer-notification-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.customer-notification-row:last-of-type {
+  border-bottom: 0;
+}
+
+.customer-notification-row[aria-label="Unread notification"] {
+  background: var(--color-green-soft);
+}
+
+.customer-notification-row > div {
+  min-width: 0;
+}
+
+.customer-notification-row h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.customer-notification-row p {
+  margin: 5px 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.customer-notification-row time {
+  color: var(--color-green);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
   font-weight: 600;
 }
 
@@ -3019,7 +3062,7 @@ h1 {
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 2px;
     padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-line);
@@ -3137,7 +3180,8 @@ h1 {
 
   .customer-medicine-row,
   .customer-pharmacy-row,
-  .customer-cart-row {
+  .customer-cart-row,
+  .customer-notification-row {
     align-items: flex-start;
     flex-wrap: wrap;
     padding: 15px;
@@ -3178,7 +3222,7 @@ h1 {
     grid-row: auto;
   }
 
-  .customer-reminder-form button {
+  .customer-reminder-form > button {
     grid-column: 1 / -1;
     grid-row: auto;
   }
@@ -3240,7 +3284,52 @@ h1 {
   min-width: 0;
 }
 
-.customer-reminder-form button {
+.customer-reminder-times {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+
+.customer-reminder-times legend,
+.customer-reminder-time-input label {
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.customer-reminder-time-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.customer-reminder-time-input label {
+  grid-column: 1 / -1;
+}
+
+.customer-reminder-time-input input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.customer-add-reminder-time {
+  justify-self: start;
+}
+
+.customer-reminder-form > button {
   grid-column: 1 / -1;
   grid-row: auto;
 }
