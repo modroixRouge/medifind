@@ -1,0 +1,833 @@
+/*
+  MediFind visual polish layer.
+
+  This file is loaded AFTER style.css (see main.jsx), so it only restyles what
+  style.css already built: softer corners, depth, smoother hover effects, and
+  gentle animations. No class names or page structure were changed.
+  To go back to the old look, remove the `import './polish.css'` line in main.jsx.
+*/
+
+/* ---------- 1. Shared design values ---------- */
+:root {
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 1px 2px rgb(24 32 25 / 6%), 0 10px 28px rgb(24 32 25 / 8%);
+  --shadow-lift: 0 2px 4px rgb(24 32 25 / 6%), 0 20px 44px rgb(24 32 25 / 15%);
+  --gradient-brand: linear-gradient(135deg, #2f7047 0%, #3d8f5b 100%);
+  --header-glass: color-mix(in srgb, var(--color-background) 78%, transparent);
+}
+
+:root[data-theme='dark'] {
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px rgb(0 0 0 / 30%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 20px 44px rgb(0 0 0 / 45%);
+  --gradient-brand: linear-gradient(135deg, #81bd8e 0%, #a2d6ac 100%);
+}
+
+/* Wide screens get a little more room instead of a narrow centered column. */
+@media (min-width: 1500px) {
+  :root {
+    --content-width: 1280px;
+  }
+}
+
+/* ---------- 2. Page basics: smoother feel and small-screen safety ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Long medicine or pharmacy names wrap instead of pushing the page sideways. */
+.medicine-list-row,
+.pharmacy-list-row,
+.customer-medicine-row,
+.customer-cart-row,
+.customer-notification-row {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--color-green-soft);
+  color: var(--color-ink);
+}
+
+/* ---------- 3. Header: frosted glass that stays readable while scrolling ---------- */
+.site-header {
+  background: var(--header-glass);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  transition: box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out);
+}
+
+/* The useScrollEffects hook adds this class after the visitor scrolls a little. */
+.site-header.is-scrolled {
+  border-bottom-color: transparent;
+  box-shadow: 0 8px 28px rgb(24 32 25 / 10%);
+}
+
+.brand img {
+  transition: transform 350ms var(--ease-out);
+}
+
+.brand:hover img {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Nav links get an underline that grows from the left on hover. */
+.main-nav a {
+  position: relative;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 4. Buttons: rounder, with lift and press feedback ---------- */
+.header-signin,
+.header-register,
+.search-submit,
+.action-button,
+.customer-primary-button,
+.customer-outline-button,
+.customer-text-button,
+.customer-file-picker,
+.small-add-to-cart-button,
+.nearby-button,
+.location-choice-button,
+.privacy-action {
+  border-radius: var(--radius-sm);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.header-register,
+.search-submit,
+.action-button,
+.customer-primary-button {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: var(--color-on-green);
+  box-shadow: 0 6px 16px rgb(47 112 71 / 28%);
+}
+
+.header-register:hover,
+.search-submit:hover,
+.action-button:hover,
+.customer-primary-button:hover {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  filter: brightness(1.06);
+  transition: transform 180ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 200ms ease;
+}
+
+.header-register:hover,
+.search-submit:hover,
+.action-button:hover,
+.customer-primary-button:hover:not(:disabled),
+.small-add-to-cart-button:hover,
+.nearby-button:hover,
+.customer-outline-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgb(47 112 71 / 30%);
+}
+
+.header-signin:hover,
+.customer-text-button:hover {
+  transform: none;
+}
+
+button:active:not(:disabled),
+.header-register:active,
+.customer-file-picker:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.theme-toggle {
+  transition: transform 180ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  background: var(--color-green-soft);
+}
+
+/* The sun/moon icon spins in whenever the theme changes. */
+.theme-toggle svg {
+  animation: icon-spin-in 450ms var(--ease-out);
+}
+
+/* ---------- 5. Hero: entrance animation, soft glow, floating card ---------- */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* Two slow-drifting color glows behind the hero. */
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-section::before {
+  top: -140px;
+  left: -120px;
+  width: 460px;
+  height: 460px;
+  background: var(--color-green-soft);
+  animation: glow-drift 16s ease-in-out infinite alternate;
+}
+
+.hero-section::after {
+  right: -100px;
+  bottom: -160px;
+  width: 520px;
+  height: 520px;
+  background: rgb(106 155 204 / 28%);
+  animation: glow-drift 20s ease-in-out infinite alternate-reverse;
+}
+
+/* Each piece of hero text fades up one after another. */
+.hero-copy > * {
+  animation: fade-up 700ms var(--ease-out) backwards;
+}
+
+.hero-copy > :nth-child(1) { animation-delay: 60ms; }
+.hero-copy > :nth-child(2) { animation-delay: 150ms; }
+.hero-copy > :nth-child(3) { animation-delay: 240ms; }
+.hero-copy > :nth-child(4) { animation-delay: 330ms; }
+
+h1 {
+  background: linear-gradient(120deg, var(--color-ink) 45%, var(--color-green) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.eyebrow-dot {
+  position: relative;
+}
+
+/* A soft ring pulses out of the green dot. */
+.eyebrow-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-green);
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.guest-search {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.guest-search:focus-within {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.search-form input,
+.customer-search-box input,
+.customer-reminder-form input,
+.customer-reminder-form select,
+.customer-reminder-time-input input,
+.auth-form input {
+  border-radius: var(--radius-sm);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.search-form input:focus,
+.customer-search-box input:focus,
+.customer-reminder-form input:focus,
+.customer-reminder-form select:focus,
+.customer-reminder-time-input input:focus,
+.auth-form input:focus {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 4px var(--color-green-soft);
+  outline: none;
+}
+
+.search-type {
+  transition: transform 180ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.search-type:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-green);
+}
+
+.hero-visual {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  animation: fade-up 800ms 250ms var(--ease-out) backwards, float-card 7s 1.2s ease-in-out infinite;
+}
+
+.location-illustration {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+/* Map drawing comes alive: the dotted route flows and the pin bobs. */
+.map-route {
+  animation: route-flow 1.4s linear infinite;
+}
+
+.map-pin path,
+.map-pin circle {
+  animation: pin-bob 2.4s ease-in-out infinite;
+}
+
+.illustration-note {
+  border-radius: var(--radius-sm);
+  animation: float-note 5s ease-in-out infinite;
+}
+
+.note-two {
+  animation-delay: -2.5s;
+}
+
+.illustration-center-mark {
+  animation: pulse-glow 2.4s ease-out infinite;
+}
+
+.preview-status span {
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+/* ---------- 6. Content sections: cards that lift, steps that highlight ---------- */
+.feature-item {
+  padding: 26px 24px 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-green);
+  box-shadow: var(--shadow-lift);
+}
+
+.feature-icon {
+  transition: transform 400ms var(--ease-out), background-color 250ms ease, color 250ms ease;
+}
+
+.feature-item:hover .feature-icon {
+  transform: rotate(-8deg) scale(1.1);
+  background: var(--color-green);
+  color: var(--color-on-green);
+}
+
+.steps-list {
+  border: 0;
+}
+
+.step-item {
+  padding: 22px 20px;
+  border-radius: var(--radius-md);
+  transition: background-color 250ms ease, transform 300ms var(--ease-out);
+}
+
+.step-item + .step-item {
+  border-top: 0;
+}
+
+.step-item:hover {
+  background: var(--color-surface);
+  transform: translateX(6px);
+}
+
+.step-number {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-green-soft);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.step-item:hover .step-number {
+  background: var(--color-green);
+  color: var(--color-on-green);
+}
+
+.privacy-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.privacy-icon {
+  animation: float-note 6s ease-in-out infinite;
+}
+
+.site-footer {
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+/* ---------- 7. Search results and lists ---------- */
+.search-results-panel,
+.nearby-medicine-panel,
+.nearby-directory,
+.nearby-map-preview {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.search-results-panel,
+.nearby-directory,
+.nearby-medicine-panel {
+  overflow: hidden;
+}
+
+/* New result rows slide in, one after another, each time a search finishes. */
+.medicine-list-row,
+.pharmacy-list-row {
+  position: relative;
+  animation: fade-up 500ms var(--ease-out) backwards;
+  transition: background-color 200ms ease, transform 250ms var(--ease-out);
+}
+
+.medicine-list-row:nth-child(2),
+.pharmacy-list-row:nth-child(2) { animation-delay: 60ms; }
+.medicine-list-row:nth-child(3),
+.pharmacy-list-row:nth-child(3) { animation-delay: 120ms; }
+.medicine-list-row:nth-child(4),
+.pharmacy-list-row:nth-child(4) { animation-delay: 180ms; }
+.medicine-list-row:nth-child(n + 5),
+.pharmacy-list-row:nth-child(n + 5) { animation-delay: 240ms; }
+
+.medicine-list-row:hover,
+.pharmacy-list-row:hover {
+  background: var(--color-surface-muted);
+}
+
+.search-results-count,
+.nearby-result-count,
+.prescription-badge,
+.map-preview-badge {
+  border-radius: 999px;
+}
+
+.search-feedback,
+.nearby-feedback,
+.nearby-empty {
+  animation: fade-up 400ms var(--ease-out) backwards;
+}
+
+/* ---------- 8. Sign-in and registration pages ---------- */
+.auth-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  animation: fade-up 650ms var(--ease-out) backwards;
+}
+
+.auth-header {
+  animation: fade-down 500ms var(--ease-out) backwards;
+}
+
+/* ---------- 9. Customer dashboard ---------- */
+.customer-sidebar {
+  box-shadow: 4px 0 24px rgb(24 32 25 / 4%);
+}
+
+.customer-nav-button {
+  position: relative;
+  border-radius: var(--radius-sm);
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-out);
+}
+
+.customer-nav-button:hover {
+  transform: translateX(3px);
+}
+
+.customer-nav-button.active {
+  box-shadow: inset 3px 0 0 var(--color-green);
+}
+
+.customer-nav-icon {
+  transition: transform 250ms var(--ease-out);
+}
+
+.customer-nav-button:hover .customer-nav-icon,
+.customer-nav-button.active .customer-nav-icon {
+  transform: scale(1.12);
+}
+
+/* Unread notification count gently pulses to catch the eye. */
+.customer-nav-count {
+  animation: pulse-glow 2.4s ease-out infinite;
+}
+
+.customer-account-avatar {
+  transition: transform 300ms var(--ease-out);
+}
+
+.customer-account-chip:hover .customer-account-avatar {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.customer-dashboard-panel,
+.customer-next-step {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  animation: fade-up 500ms var(--ease-out) backwards;
+  transition: box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out), border-color 300ms ease;
+}
+
+.customer-dashboard-panel:hover,
+.customer-next-step:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+/* When two panels share a row, the second one arrives a moment later. */
+.customer-dashboard-panel:nth-child(2) { animation-delay: 70ms; }
+.customer-dashboard-panel:nth-child(3) { animation-delay: 140ms; }
+.customer-dashboard-panel:nth-child(n + 4) { animation-delay: 200ms; }
+
+.customer-greeting,
+.customer-section-heading,
+.customer-page-intro {
+  animation: fade-up 500ms var(--ease-out) backwards;
+}
+
+.customer-medicine-row,
+.customer-cart-row,
+.customer-reminder-row,
+.customer-notification-row,
+.customer-pharmacy-row {
+  transition: background-color 200ms ease;
+  animation: fade-up 450ms var(--ease-out) backwards;
+}
+
+.customer-medicine-row:hover,
+.customer-cart-row:hover,
+.customer-reminder-row:hover,
+.customer-notification-row:hover,
+.customer-pharmacy-row:hover {
+  background: var(--color-surface-muted);
+}
+
+.customer-inline-message,
+.customer-page-message {
+  border-radius: var(--radius-sm);
+  animation: fade-up 350ms var(--ease-out) backwards;
+}
+
+.customer-empty-state {
+  animation: fade-up 600ms var(--ease-out) backwards;
+}
+
+.customer-quantity-control {
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 10. Mobile menu and small screens ---------- */
+.mobile-menu-toggle {
+  border-radius: var(--radius-sm);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 180ms var(--ease-out);
+}
+
+/* The three hamburger lines turn into an X while the menu is open. */
+.hamburger-icon span {
+  transition: transform 300ms var(--ease-out), opacity 200ms ease;
+}
+
+.mobile-menu-toggle[aria-expanded='true'] .hamburger-icon span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded='true'] .hamburger-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded='true'] .hamburger-icon span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.main-nav.is-open {
+  animation: menu-drop 280ms var(--ease-out) backwards;
+}
+
+@media (max-width: 720px) {
+  .hero-section {
+    padding: 48px 0 64px;
+  }
+
+  /* Smaller glows and no floating card on phones: lighter on battery and space. */
+  .hero-section::before,
+  .hero-section::after {
+    width: 280px;
+    height: 280px;
+    filter: blur(50px);
+  }
+
+  .hero-visual {
+    animation: fade-up 800ms 250ms var(--ease-out) backwards;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .feature-item {
+    padding: 22px 20px 24px;
+  }
+
+  .step-item:hover {
+    transform: none;
+  }
+
+  .guest-search {
+    padding: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .site-footer {
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+}
+
+/* Dashboard bottom bar on phones: rounded, floating, with a glass look. */
+@media (max-width: 700px) {
+  .customer-sidebar {
+    box-shadow: none;
+  }
+
+  .customer-navigation {
+    background: var(--header-glass);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+
+  .customer-nav-button:hover {
+    transform: none;
+  }
+
+  .customer-nav-button.active {
+    box-shadow: none;
+  }
+
+  .customer-dashboard-panel,
+  .customer-next-step {
+    box-shadow: none;
+  }
+}
+
+/* Touch screens: no hover-only lift, and every control is easy to tap. */
+@media (hover: none) {
+  .feature-item:hover,
+  .step-item:hover,
+  .header-register:hover,
+  .search-submit:hover,
+  .action-button:hover,
+  .customer-primary-button:hover,
+  .customer-nav-button:hover {
+    transform: none;
+  }
+
+  .search-type,
+  .small-add-to-cart-button,
+  .nearby-button {
+    min-height: 44px;
+  }
+}
+
+/* ---------- 11. Scroll reveal (classes are added by useScrollEffects) ---------- */
+.reveal {
+  opacity: 0;
+}
+
+/* Uses an animation (not a transition) so hover effects on the same item stay instant. */
+.reveal.is-visible {
+  opacity: 1;
+  animation: fade-up 700ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+/* ---------- 12. Animation recipes ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-card {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-note {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, 30px) scale(1.12);
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgb(47 112 71 / 45%);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgb(47 112 71 / 0%);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes pin-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes icon-spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  h1 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+}
+
+/* ---------- 13. Respect visitors who ask for less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
