@@ -38,8 +38,8 @@ PROCESS
    first and trace how it connects to other files and to a real request/run.
 2. Split the file into logical sections (imports, setup, each function/route/class, helpers, data
    types). Each section gets a short title and a 2-3 sentence intro saying what the section does.
-3. Explain EVERY line in order. Never combine lines. For a blank line, briefly explain its formatting
-   role when relevant and state that it has no runtime effect.
+3. Explain EVERY non-blank line in order. Never combine lines. Keep original source line numbers,
+   but omit blank/whitespace-only lines from the explanation table.
 4. Finish with 'notes': real behaviors, risks or bugs you actually verified in the code, plus what
    the code does well. Never invent problems. Give each logical section a short recap, 3-5 questions,
    and a practical exercise based on the actual code.
@@ -80,7 +80,7 @@ OVERVIEW
 OUTPUT: a JSON file with keys
   title, subtitle, overview, summary_table{headers,rows}, flow[], glossary[[term,def]],
   sections[{start,end,title,intro,recap,questions[],exercise}],
-  lines{"<line number>": {what, breakdown, internal, why, connection, example, change, issues}},
+  lines{"<line number>": {what, breakdown, data, internal, why, connection, example, change, issues}},
   notes[{heading,text}]
 
 Each line explanation must retain its original source line in the PDF and explain only details that
@@ -134,10 +134,11 @@ def validate(lines, data):
 
 
 def explanation_has_content(value):
-    """Check either a plain explanation or the new structured line explanation."""
+    """Require the complete teaching fields for every source line."""
     if isinstance(value, dict):
-        return bool(str(value.get("what", "")).strip())
-    return bool(str(value or "").strip())
+        required = ("what", "breakdown", "data", "internal", "why", "connection", "example", "change", "issues")
+        return all(str(value.get(field, "")).strip() for field in required)
+    return False
 
 
 def blank_line_explanation(lines, line_number):
@@ -154,6 +155,7 @@ def explanation_parts(value):
     labels = {
         "what": "What it does",
         "breakdown": "Breakdown of every element",
+        "data": "Data entering and leaving",
         "internal": "How it works internally",
         "why": "Why it is necessary",
         "connection": "Connection to other code",
@@ -287,8 +289,8 @@ def cmd_explain(a):
         "Here is the file with line numbers:\n\n" + (context or numbered(lines[:1500])) +
         "\n\nProduce JSON with keys: title, subtitle, overview, summary_table{headers,rows}, flow[], "
         "glossary[[term,definition]], sections[{start,end,title,intro,recap,questions[],exercise}], "
-        "notes[{heading,text}]. Sections must cover every source line, including blank lines, with no gaps, "
-        "in order, each at most 60 lines. Give each section a short recap, 3-5 code-specific questions, "
+        "notes[{heading,text}]. Sections must cover every non-blank source line with no gaps, in order, "
+        "each at most 60 lines. Skip blank/whitespace-only lines. Give each section a short recap, 3-5 code-specific questions, "
         "and one small practical exercise.")
     data = {"lines": {}}
     data.update(outline)
@@ -298,8 +300,8 @@ def cmd_explain(a):
         s0, s1 = int(s["start"]), int(s["end"])
         ctx = context or numbered(lines, max(1, s0 - 40), min(len(lines), s1 + 40))
         got = ask(f"File with line numbers (for context):\n\n{ctx}\n\nExplain ONLY lines {s0}-{s1} "
-                  f"(section '{s.get('title', '')}'), including blank lines. Return JSON "
-                  '{"lines": {"<number>": {"what":"...","breakdown":"...","internal":"...",'
+                  f"(section '{s.get('title', '')}'), skipping blank lines. Return JSON "
+                  '{"lines": {"<number>": {"what":"...","breakdown":"...","data":"...","internal":"...",'
                   '"why":"...","connection":"...","example":"...",'
                   '"change":"...","issues":"..."}}}. For a blank line, explain spacing briefly.')
         data["lines"].update({str(k): v for k, v in got.get("lines", {}).items()})
@@ -311,8 +313,8 @@ def cmd_explain(a):
             break
         print(f"Retrying {len(missing)} missing lines ...")
         got = ask("File with line numbers:\n\n" + (context or full[:60000]) +
-                  f"\n\nExplain ONLY these lines: {missing}, including blank lines. Return JSON "
-                  '{"lines": {"<number>": {"what":"...","breakdown":"...",'
+                  f"\n\nExplain ONLY these non-blank lines: {missing}. Return JSON "
+                  '{"lines": {"<number>": {"what":"...","breakdown":"...","data":"...",'
                   '"internal":"...","why":"...","connection":"...",'
                   '"example":"...","change":"...","issues":"..."}}}.')
         data["lines"].update({str(k): v for k, v in got.get("lines", {}).items()})
@@ -344,20 +346,23 @@ def cmd_build(a):
         sys.exit(f"Refusing to build: missing explanations {missing[:20]}, outside sections "
                  f"{uncovered[:20]}. Fix them (see `check`) or pass --force.")
     expl = {int(k): v for k, v in data["lines"].items()}
-    for line_number, source_line in enumerate(lines, 1):
-        if not source_line.strip() and line_number not in expl:
-            expl[line_number] = blank_line_explanation(lines, line_number)
     title_text = a.title or data.get("title") or os.path.basename(a.src)
 
     def section_learning(section):
         title = str(section.get("title", "this section"))
         recap = section.get("recap") or section.get("intro") or f"This section explains {title.lower()} in this file."
+        section_start = int(section.get("start", 1))
+        section_end = min(int(section.get("end", len(lines))), len(lines))
+        example_line = next((number for number in range(section_start, section_end + 1)
+                             if lines[number - 1].strip() and not lines[number - 1].lstrip().startswith(("//", "#", "--", "*"))), section_start)
+        example_code = lines[example_line - 1].strip() if lines else ""
         questions = section.get("questions") or [
-            f"In your own words, what MediFind responsibility does {title} handle?",
-            "Choose one line in this section. What do its important keywords or symbols mean in this context?",
-            "What could change in the application if one important line in this section were removed?",
+            f"What MediFind behavior is explained by the '{title}' section?",
+            f"Explain the source text on line {example_line}: `{example_code}`. What does it do here?",
+            f"Which keyword, symbol, or value in line {example_line} controls its meaning? Explain it.",
+            f"What project behavior would change if line {example_line} were edited or removed?",
         ]
-        exercise = section.get("exercise") or f"Pick one line from {title}. Explain its purpose, its important syntax, and one likely effect of changing it."
+        exercise = section.get("exercise") or f"Trace line {example_line} (`{example_code}`) through this section. Explain its purpose, the value or behavior it affects, and one safe change you could test in a separate copy."
         return recap, questions, exercise
 
     def explanation_html(value):
@@ -401,6 +406,8 @@ def cmd_build(a):
             start, end = int(section["start"]), int(section["end"])
             for line_number in range(start, end + 1):
                 code_line = lines[line_number - 1]
+                if not code_line.strip():
+                    continue
                 body.append(
                     f"<tr><td class='number'>{line_number}</td>"
                     f"<td class='code'>{html.escape(latin(code_line)) or '&nbsp;'}</td>"
@@ -494,11 +501,11 @@ def cmd_build(a):
         a0, b0 = int(s["start"]), int(s["end"])
         rows = [[Paragraph("Line", c_head), Paragraph("Source code", c_head), Paragraph("What it means", c_head)]]
         for n in range(a0, b0 + 1):
+            if not lines[n - 1].strip():
+                continue
             parts = explanation_parts(expl.get(n, "(no explanation)"))
             explanation_cell = "<br/>".join(f"<b>{escape(label)}:</b> {fmt(text)}" for label, text in parts)
-            rows.append([Paragraph(str(n), c_num),
-                         code_par(lines[n - 1]) if lines[n - 1].strip() else Paragraph("(blank line)", c_code),
-                         Paragraph(explanation_cell, c_exp)])
+            rows.append([Paragraph(str(n), c_num), code_par(lines[n - 1]), Paragraph(explanation_cell, c_exp)])
         if len(rows) == 1:
             continue
         head = [Paragraph(fmt(s.get("title", "")), h1)]

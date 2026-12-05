@@ -60,26 +60,227 @@
       "start": 1,
       "end": 19,
       "title": "Package, imports, and controller setup",
-      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "recap": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "questions": [
+        "What MediFind responsibility does 'Package, imports, and controller setup' handle?",
+        "Explain this actual line in context: line 1, `package com.medifind.config;`.",
+        "Which keywords, symbols, and values control the meaning of line 1?",
+        "What could change in MediFind if line 1 were edited or removed?"
+      ],
+      "exercise": "Trace line 1 (`package com.medifind.config;`) through this section. Identify its inputs or effect, explain its syntax, and describe one safe change you could try in a separate copy."
     }
   ],
   "lines": {
-    "1": "Declare the Java package, which groups this class with related project classes. Syntax details: `package` groups this Java class under a named namespace.",
-    "3": "Import `Configuration` because this file needs the annotation that tells Spring this class provides application settings. Syntax details: `import` lets this file refer to a class by its short name.",
-    "4": "Import `CorsRegistry` from `org.springframework.web.servlet.config.annotation`. This class uses it to set which website origins may call the API. Syntax details: `import` lets this file refer to a class by its short name.",
-    "5": "Import `WebMvcConfigurer` from `org.springframework.web.servlet.config.annotation`. This class implements it to add cross-origin rules to Spring MVC. Syntax details: `import` lets this file refer to a class by its short name.",
-    "7": "Mark this class as a source of Spring application configuration. Syntax details: The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
-    "8": "Declare the `WebConfig` class, a named container for related Java data and behavior. Syntax details: `implements` promises that this class supplies the methods required by an interface. `public` makes this class or member available to other classes. `class` starts a named Java type that can contain data and methods.",
-    "10": "Comment for the MediFind team: Allow the local React development server to call the API during development.",
-    "11": "Show that this method implements or replaces a method declared by a parent class or interface. Syntax details: The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
-    "12": "Declare `addCorsMappings`. Here it allows the local React development site to call the backend. Its return type tells what it sends back to the caller. Syntax details: `public` makes this class or member available to other classes. `void` says this method sends no result value back to its caller.",
-    "13": "Apply the CORS rules being configured here to every URL beginning with `/api/`, which covers MediFind's API routes.",
-    "14": "Allow the local React development website on localhost or 127.0.0.1, regardless of its port, to make API requests.",
-    "15": "Allow these request types from the frontend: read, create, update, partially update, delete, and browser preflight.",
-    "16": "Allow the JSON content-type and CSRF-token headers that the frontend sends.",
-    "17": "Allow the browser to include the session cookie with requests, so the backend can recognize a signed-in customer.",
-    "18": "Close the method `addCorsMappings` in `WebConfig` block. Java can continue with the next instruction in the surrounding request flow.",
-    "19": "Close the class `WebConfig` block. Java can continue with the next instruction in the surrounding request flow."
+    "1": {
+      "what": "Declare the Java package, which groups this class with related project classes.",
+      "breakdown": "`package` groups this Java class under a named namespace.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler records the class under this package name. Spring and other Java classes refer to it by its full package path.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "This begins the source file; line 3 (`import org.springframework.context.annotation.Configuration;`) follows it in source order. The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Changing the package changes this class full name and can break imports, component scanning, or the required folder/package match.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "2": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 1 (`package com.medifind.config;`) and comes before line 3 (`import org.springframework.context.annotation.Configuration;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "3": {
+      "what": "Import `Configuration` because this file needs the annotation that tells Spring this class provides application settings.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 1 (`package com.medifind.config;`) and comes before line 4 (`import org.springframework.web.servlet.config.annotation.CorsRegistry;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "4": {
+      "what": "Import `CorsRegistry` from `org.springframework.web.servlet.config.annotation`. This class uses it to set which website origins may call the API.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 3 (`import org.springframework.context.annotation.Configuration;`) and comes before line 5 (`import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "5": {
+      "what": "Import `WebMvcConfigurer` from `org.springframework.web.servlet.config.annotation`. This class implements it to add cross-origin rules to Spring MVC.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 4 (`import org.springframework.web.servlet.config.annotation.CorsRegistry;`) and comes before line 7 (`@Configuration`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "6": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 5 (`import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;`) and comes before line 7 (`@Configuration`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "7": {
+      "what": "Mark this class as a source of Spring application configuration.",
+      "breakdown": "The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
+      "data": "The annotation supplies metadata to Spring; the annotated method receives a request or configured object when the framework uses it.",
+      "internal": "Spring reads this annotation while starting or handling a request. It uses the annotation details to configure the class or route.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 5 (`import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;`) and comes before line 8 (`public class WebConfig implements WebMvcConfigurer {`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `@Configuration`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Removing or changing this annotation can stop Spring from discovering the class or mapping the expected API route.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "8": {
+      "what": "Declare the `WebConfig` class, a named container for related Java data and behavior.",
+      "breakdown": "`implements` promises that this class supplies the methods required by an interface. `public` makes this class or member available to other classes. `class` starts a named Java type that can contain data and methods.",
+      "data": "The names and values on this line are inputs to the enclosing method or configuration. The enclosing method determines the result sent back to its caller.",
+      "internal": "The Java compiler reads the declaration and builds the class or record definition. Spring can later discover annotated types when the app starts.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 7 (`@Configuration`) and comes before line 10 (`// Allow the local React development server to call the API during development.`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `public class WebConfig implements WebMvcConfigurer {`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "9": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 8 (`public class WebConfig implements WebMvcConfigurer {`) and comes before line 10 (`// Allow the local React development server to call the API during development.`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "10": {
+      "what": "Comment for the MediFind team: Allow the local React development server to call the API during development.",
+      "breakdown": "`//` starts a Java single-line comment; the compiler ignores the words after it.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 8 (`public class WebConfig implements WebMvcConfigurer {`) and comes before line 11 (`@Override`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "11": {
+      "what": "Show that this method implements or replaces a method declared by a parent class or interface.",
+      "breakdown": "The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
+      "data": "The annotation supplies metadata to Spring; the annotated method receives a request or configured object when the framework uses it.",
+      "internal": "Spring reads this annotation while starting or handling a request. It uses the annotation details to configure the class or route.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 10 (`// Allow the local React development server to call the API during development.`) and comes before line 12 (`public void addCorsMappings(CorsRegistry registry) {`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `@Override`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Removing or changing this annotation can stop Spring from discovering the class or mapping the expected API route.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "12": {
+      "what": "Declare `addCorsMappings`. Here it allows the local React development site to call the backend. Its return type tells what it sends back to the caller.",
+      "breakdown": "`public` makes this class or member available to other classes. `void` says this method sends no result value back to its caller.",
+      "data": "Inputs are the declared parameters `CorsRegistry registry`. The declared result type is `void`; the return line inside the method supplies that result when the method finishes.",
+      "internal": "Java compiles the method name, parameter types, and return type into the class. The method body runs only when another part of the program calls it.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 11 (`@Override`) and comes before line 13 (`registry.addMapping(\"/api/**\")`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual method in this file: `addCorsMappings`. A caller supplies the listed parameters; the implementation then returns or performs the result described in What it does.",
+      "change": "Changing the method name, parameter list, access, or return type can break callers or alter how Spring exposes the endpoint.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "13": {
+      "what": "Apply the CORS rules being configured here to every URL beginning with `/api/`, which covers MediFind's API routes.",
+      "breakdown": "Names in this Java line identify the MediFind types, fields, methods, or values it uses. Parentheses hold parameters or arguments; braces group the statements that belong together.",
+      "data": "The declared parameters are inputs when another method calls this method. Its return type describes the result, if any, that the caller receives.",
+      "internal": "The Java compiler checks the declared type and scope. If this is a field, its value belongs to the created object or class; if local, it exists while the method runs.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 12 (`public void addCorsMappings(CorsRegistry registry) {`) and comes before line 14 (`.allowedOriginPatterns(\"http://localhost:*\", \"http://127.0.0.1:*\")`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `/api/**`. In this java declaration line, that value is used as described in What it does.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "14": {
+      "what": "Allow the local React development website on localhost or 127.0.0.1, regardless of its port, to make API requests.",
+      "breakdown": "Names in this Java line identify the MediFind types, fields, methods, or values it uses. Parentheses hold parameters or arguments; braces group the statements that belong together.",
+      "data": "The declared parameters are inputs when another method calls this method. Its return type describes the result, if any, that the caller receives.",
+      "internal": "The Java compiler checks the declared type and scope. If this is a field, its value belongs to the created object or class; if local, it exists while the method runs.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 13 (`registry.addMapping(\"/api/**\")`) and comes before line 15 (`.allowedMethods(\"GET\", \"POST\", \"PUT\", \"PATCH\", \"DELETE\", \"OPTIONS\")`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `http://localhost:*`. In this java declaration line, that value is used as described in What it does.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "15": {
+      "what": "Allow these request types from the frontend: read, create, update, partially update, delete, and browser preflight.",
+      "breakdown": "Names in this Java line identify the MediFind types, fields, methods, or values it uses. Parentheses hold parameters or arguments; braces group the statements that belong together.",
+      "data": "The declared parameters are inputs when another method calls this method. Its return type describes the result, if any, that the caller receives.",
+      "internal": "The Java compiler checks the declared type and scope. If this is a field, its value belongs to the created object or class; if local, it exists while the method runs.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 14 (`.allowedOriginPatterns(\"http://localhost:*\", \"http://127.0.0.1:*\")`) and comes before line 16 (`.allowedHeaders(\"Content-Type\", \"X-CSRF-TOKEN\")`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `GET`. In this java declaration line, that value is used as described in What it does.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "16": {
+      "what": "Allow the JSON content-type and CSRF-token headers that the frontend sends.",
+      "breakdown": "Names in this Java line identify the MediFind types, fields, methods, or values it uses. Parentheses hold parameters or arguments; braces group the statements that belong together.",
+      "data": "The declared parameters are inputs when another method calls this method. Its return type describes the result, if any, that the caller receives.",
+      "internal": "The Java compiler checks the declared type and scope. If this is a field, its value belongs to the created object or class; if local, it exists while the method runs.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 15 (`.allowedMethods(\"GET\", \"POST\", \"PUT\", \"PATCH\", \"DELETE\", \"OPTIONS\")`) and comes before line 17 (`.allowCredentials(true);`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `Content-Type`. In this java declaration line, that value is used as described in What it does.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "17": {
+      "what": "Allow the browser to include the session cookie with requests, so the backend can recognize a signed-in customer.",
+      "breakdown": "Names in this Java line identify the MediFind types, fields, methods, or values it uses. Parentheses hold parameters or arguments; braces group the statements that belong together.",
+      "data": "The names and values on this line are inputs to the enclosing method or configuration. The enclosing method determines the result sent back to its caller.",
+      "internal": "Java evaluates the arguments and invokes the named method. That method returns a result or performs the action described by its implementation.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 16 (`.allowedHeaders(\"Content-Type\", \"X-CSRF-TOKEN\")`) and comes before line 18 (`}`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `.allowCredentials(true);`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "18": {
+      "what": "Close the method `addCorsMappings` in `WebConfig` block. Java can continue with the next instruction in the surrounding request flow.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 17 (`.allowCredentials(true);`) and comes before line 19 (`}`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "19": {
+      "what": "Close the class `WebConfig` block. Java can continue with the next instruction in the surrounding request flow.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "This is the final nonblank line in this source range; it follows line 18 (`}`). It closes or completes the Package, imports, and controller setup portion of the file.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    }
   },
   "notes": []
 }

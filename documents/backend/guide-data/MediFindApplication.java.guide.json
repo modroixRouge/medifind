@@ -60,22 +60,183 @@
       "start": 1,
       "end": 15,
       "title": "Package, imports, and controller setup",
-      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "recap": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "questions": [
+        "What MediFind responsibility does 'Package, imports, and controller setup' handle?",
+        "Explain this actual line in context: line 1, `package com.medifind;`.",
+        "Which keywords, symbols, and values control the meaning of line 1?",
+        "What could change in MediFind if line 1 were edited or removed?"
+      ],
+      "exercise": "Trace line 1 (`package com.medifind;`) through this section. Identify its inputs or effect, explain its syntax, and describe one safe change you could try in a separate copy."
     }
   ],
   "lines": {
-    "1": "Declare the Java package, which groups this class with related project classes. Syntax details: `package` groups this Java class under a named namespace.",
-    "3": "Import Spring Boot's launcher, which starts the MediFind server from the `main` method. Syntax details: `import` lets this file refer to a class by its short name.",
-    "4": "Import the annotation that lets Spring Boot find the app's controllers and configuration below this package. Syntax details: `import` lets this file refer to a class by its short name.",
-    "5": "Import the annotation that activates methods scheduled to run automatically, including reminder checks. Syntax details: `import` lets this file refer to a class by its short name.",
-    "7": "Mark this as the root Spring Boot application so component discovery starts from the `com.medifind` package. Syntax details: The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
-    "8": "Enable Spring's timed jobs so the reminder notification scheduler can run once each minute. Syntax details: The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
-    "9": "Declare the main MediFind application class that Spring Boot starts first. Syntax details: `public` makes this class or member available to other classes. `class` starts a named Java type that can contain data and methods.",
-    "11": "Comment for the MediFind team: Starts the Spring Boot application and its built-in web server.",
-    "12": "Declare Java's required startup method; the Java runtime calls it when this application is launched. Syntax details: `public` makes this class or member available to other classes. `static` makes this member belong to the class itself, not one created object. `void` says this method sends no result value back to its caller.",
-    "13": "Start the MediFind application, embedded web server, database setup, and Spring-managed components. Syntax details: `class` starts a named Java type that can contain data and methods.",
-    "14": "Close the method `main` in `MediFindApplication` block. Java can continue with the next instruction in the surrounding request flow.",
-    "15": "Close the class `MediFindApplication` block. Java can continue with the next instruction in the surrounding request flow."
+    "1": {
+      "what": "Declare the Java package, which groups this class with related project classes.",
+      "breakdown": "`package` groups this Java class under a named namespace.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler records the class under this package name. Spring and other Java classes refer to it by its full package path.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "This begins the source file; line 3 (`import org.springframework.boot.SpringApplication;`) follows it in source order. The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Changing the package changes this class full name and can break imports, component scanning, or the required folder/package match.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "2": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 1 (`package com.medifind;`) and comes before line 3 (`import org.springframework.boot.SpringApplication;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "3": {
+      "what": "Import Spring Boot's launcher, which starts the MediFind server from the `main` method.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 1 (`package com.medifind;`) and comes before line 4 (`import org.springframework.boot.autoconfigure.SpringBootApplication;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "4": {
+      "what": "Import the annotation that lets Spring Boot find the app's controllers and configuration below this package.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 3 (`import org.springframework.boot.SpringApplication;`) and comes before line 5 (`import org.springframework.scheduling.annotation.EnableScheduling;`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "5": {
+      "what": "Import the annotation that activates methods scheduled to run automatically, including reminder checks.",
+      "breakdown": "`import` lets this file refer to a class by its short name.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler resolves the imported class name while compiling this file. The import does not run as a request action.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 4 (`import org.springframework.boot.autoconfigure.SpringBootApplication;`) and comes before line 7 (`@SpringBootApplication`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing this import causes a compile error if this file still refers to the imported type by its short name.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "6": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 5 (`import org.springframework.scheduling.annotation.EnableScheduling;`) and comes before line 7 (`@SpringBootApplication`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "7": {
+      "what": "Mark this as the root Spring Boot application so component discovery starts from the `com.medifind` package.",
+      "breakdown": "The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
+      "data": "The annotation supplies metadata to Spring; the annotated method receives a request or configured object when the framework uses it.",
+      "internal": "Spring reads this annotation while starting or handling a request. It uses the annotation details to configure the class or route.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 5 (`import org.springframework.scheduling.annotation.EnableScheduling;`) and comes before line 8 (`@EnableScheduling`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `@SpringBootApplication`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Removing or changing this annotation can stop Spring from discovering the class or mapping the expected API route.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "8": {
+      "what": "Enable Spring's timed jobs so the reminder notification scheduler can run once each minute.",
+      "breakdown": "The `@` mark introduces an annotation, which gives Spring instructions about this class or method.",
+      "data": "The annotation supplies metadata to Spring; the annotated method receives a request or configured object when the framework uses it.",
+      "internal": "Spring reads this annotation while starting or handling a request. It uses the annotation details to configure the class or route.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 7 (`@SpringBootApplication`) and comes before line 9 (`public class MediFindApplication {`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `@EnableScheduling`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Removing or changing this annotation can stop Spring from discovering the class or mapping the expected API route.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "9": {
+      "what": "Declare the main MediFind application class that Spring Boot starts first.",
+      "breakdown": "`public` makes this class or member available to other classes. `class` starts a named Java type that can contain data and methods.",
+      "data": "The names and values on this line are inputs to the enclosing method or configuration. The enclosing method determines the result sent back to its caller.",
+      "internal": "The Java compiler reads the declaration and builds the class or record definition. Spring can later discover annotated types when the app starts.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 8 (`@EnableScheduling`) and comes before line 11 (`// Starts the Spring Boot application and its built-in web server.`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `public class MediFindApplication {`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "10": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 9 (`public class MediFindApplication {`) and comes before line 11 (`// Starts the Spring Boot application and its built-in web server.`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "11": {
+      "what": "Comment for the MediFind team: Starts the Spring Boot application and its built-in web server.",
+      "breakdown": "`//` starts a Java single-line comment; the compiler ignores the words after it.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 9 (`public class MediFindApplication {`) and comes before line 12 (`public static void main(String[] args) {`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "12": {
+      "what": "Declare Java's required startup method; the Java runtime calls it when this application is launched.",
+      "breakdown": "`public` makes this class or member available to other classes. `static` makes this member belong to the class itself, not one created object. `void` says this method sends no result value back to its caller.",
+      "data": "Inputs are the declared parameters `String[] args`. The declared result type is `void`; the return line inside the method supplies that result when the method finishes.",
+      "internal": "Java compiles the method name, parameter types, and return type into the class. The method body runs only when another part of the program calls it.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 11 (`// Starts the Spring Boot application and its built-in web server.`) and comes before line 13 (`SpringApplication.run(MediFindApplication.class, args);`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual method in this file: `main`. A caller supplies the listed parameters; the implementation then returns or performs the result described in What it does.",
+      "change": "Changing the method name, parameter list, access, or return type can break callers or alter how Spring exposes the endpoint.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "13": {
+      "what": "Start the MediFind application, embedded web server, database setup, and Spring-managed components.",
+      "breakdown": "`class` starts a named Java type that can contain data and methods.",
+      "data": "The names and values on this line are inputs to the enclosing method or configuration. The enclosing method determines the result sent back to its caller.",
+      "internal": "The Java compiler reads the declaration and builds the class or record definition. Spring can later discover annotated types when the app starts.",
+      "why": "This line is needed for the section responsibility: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 12 (`public static void main(String[] args) {`) and comes before line 14 (`}`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Package, imports, and controller setup`): `SpringApplication.run(MediFindApplication.class, args);`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing this declaration may change the type, name, visibility, or value that later code depends on; check the callers before editing it.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "14": {
+      "what": "Close the method `main` in `MediFindApplication` block. Java can continue with the next instruction in the surrounding request flow.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "In source order this line follows line 13 (`SpringApplication.run(MediFindApplication.class, args);`) and comes before line 15 (`}`). The section is about These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "15": {
+      "what": "Close the class `MediFindApplication` block. Java can continue with the next instruction in the surrounding request flow.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below.",
+      "connection": "This is the final nonblank line in this source range; it follows line 14 (`}`). It closes or completes the Package, imports, and controller setup portion of the file.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    }
   },
   "notes": []
 }

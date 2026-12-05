@@ -60,15 +60,73 @@
       "start": 1,
       "end": 5,
       "title": "Lines 1-5",
-      "intro": ""
+      "intro": "",
+      "recap": "This section covers Lines 1-5 in the current file.",
+      "questions": [
+        "What MediFind responsibility does 'Lines 1-5' handle?",
+        "Explain this actual line in context: line 1, `{`.",
+        "Which keywords, symbols, and values control the meaning of line 1?",
+        "What could change in MediFind if line 1 were edited or removed?"
+      ],
+      "exercise": "Trace line 1 (`{`) through this section. Identify its inputs or effect, explain its syntax, and describe one safe change you could try in a separate copy."
     }
   ],
   "lines": {
-    "1": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
-    "2": "Set the JSON property `dependencies` to `{`. The packages this project asks npm to install.",
-    "3": "Set the JSON property `maven` to `\"^5.0.0\"`. The npm package named maven; this metadata is separate from the Java Maven build configured in pom.xml.",
-    "4": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
-    "5": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code."
+    "1": {
+      "what": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "connection": "This begins the source file; line 2 (`\"dependencies\": {`) follows it in source order. The section is about npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "2": {
+      "what": "Set the JSON property `dependencies` to `{`. The packages this project asks npm to install.",
+      "breakdown": "A quoted JSON key names a setting, the colon connects that key to its value, and commas separate neighboring entries. Braces group an object; square brackets group an ordered list.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "The package manager reads this JSON setting when installing packages or running the named project command.",
+      "why": "This line is needed for the section responsibility: npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "connection": "In source order this line follows line 1 (`{`) and comes before line 3 (`\"maven\": \"^5.0.0\"`). The section is about npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `dependencies`. In this json setting line, that value is used as described in What it does.",
+      "change": "Changing or removing this key or value can alter dependency installation, project building, or the option that consumes the setting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "3": {
+      "what": "Set the JSON property `maven` to `\"^5.0.0\"`. The npm package named maven; this metadata is separate from the Java Maven build configured in pom.xml.",
+      "breakdown": "A quoted JSON key names a setting, the colon connects that key to its value, and commas separate neighboring entries. Braces group an object; square brackets group an ordered list.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "The package manager reads this JSON setting when installing packages or running the named project command.",
+      "why": "This line is needed for the section responsibility: npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "connection": "In source order this line follows line 2 (`\"dependencies\": {`) and comes before line 4 (`}`). The section is about npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Actual value from this source: `maven`. In this json setting line, that value is used as described in What it does.",
+      "change": "Changing or removing this key or value can alter dependency installation, project building, or the option that consumes the setting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "4": {
+      "what": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "connection": "In source order this line follows line 3 (`\"maven\": \"^5.0.0\"`) and comes before line 5 (`}`). The section is about npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "5": {
+      "what": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
+      "breakdown": "The brace, bracket, or parenthesis marks where a surrounding class, method, list, or expression begins or ends. This punctuation controls structure even though it does not carry a value by itself.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The Java compiler or file parser uses this punctuation to determine which earlier declaration owns the following code.",
+      "why": "This line supports readability, compilation, or source organization for the section: npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+      "connection": "This is the final nonblank line in this source range; it follows line 4 (`}`). It closes or completes the Lines 1-5 portion of the file.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or moving this brace, bracket, or parenthesis can make the file fail to parse or attach code to the wrong block.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    }
   },
   "notes": []
 }

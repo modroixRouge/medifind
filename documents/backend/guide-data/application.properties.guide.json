@@ -60,24 +60,238 @@
       "start": 1,
       "end": 20,
       "title": "Lines 1-20",
-      "intro": ""
+      "intro": "",
+      "recap": "This section covers Lines 1-20 in the current file.",
+      "questions": [
+        "What MediFind responsibility does 'Lines 1-20' handle?",
+        "Explain this actual line in context: line 1, `spring.application.name=medifind-api`.",
+        "Which keywords, symbols, and values control the meaning of line 1?",
+        "What could change in MediFind if line 1 were edited or removed?"
+      ],
+      "exercise": "Trace line 1 (`spring.application.name=medifind-api`) through this section. Identify its inputs or effect, explain its syntax, and describe one safe change you could try in a separate copy."
     }
   ],
   "lines": {
-    "1": "Set `spring.application.name` to `medifind-api`. Give this Spring Boot application its internal name.",
-    "2": "Set `server.port` to `8080`. Choose the network port where the API listens. 8080 is the local backend port used by the project.",
-    "3": "Set `server.address` to `0.0.0.0`. Choose which network interfaces accept server connections. 0.0.0.0 means all available interfaces.",
-    "5": "This is a comment for people reading the file. It does not execute. It says: Load a private .env file from the backend folder or repository root, if present.",
-    "6": "Set `spring.config.import` to `optional:file:backend/.env[.properties],optional:file:.env[.properties]`. Ask Spring to optionally read local .env-style settings from the listed locations.",
-    "8": "This is a comment for people reading the file. It does not execute. It says: Read the private Supabase connection string from the .env file or environment.",
-    "9": "Set `spring.datasource.url` to `${SUPABASE_DB_URL}`. Tell Spring to use the private database connection URL supplied by the SUPABASE_DB_URL setting.",
-    "10": "Set `spring.datasource.driver-class-name` to `org.postgresql.Driver`. Name the PostgreSQL JDBC driver that lets Java communicate with PostgreSQL.",
-    "12": "This is a comment for people reading the file. It does not execute. It says: Apply any new database migration files when the backend starts.",
-    "13": "Set `spring.flyway.enabled` to `true`. Turn Flyway database migrations on or off; true means enabled.",
-    "15": "This is a comment for people reading the file. It does not execute. It says: Supabase can have objects in public that are not application tables.",
-    "16": "This is a comment for people reading the file. It does not execute. It says: Baseline version 0 keeps V1 eligible to run on the first startup.",
-    "17": "Set `spring.flyway.baseline-on-migrate` to `true`. Allow Flyway to record a starting baseline when it finds a database that already contains objects.",
-    "18": "Set `spring.flyway.baseline-version` to `0`. Set the baseline number. Version 0 leaves migration V1 eligible to run."
+    "1": {
+      "what": "Set `spring.application.name` to `medifind-api`. Give this Spring Boot application its internal name.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "This begins the source file; line 2 (`server.port=8080`) follows it in source order. The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.application.name=medifind-api`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "2": {
+      "what": "Set `server.port` to `8080`. Choose the network port where the API listens. 8080 is the local backend port used by the project.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 1 (`spring.application.name=medifind-api`) and comes before line 3 (`server.address=0.0.0.0`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `server.port=8080`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "3": {
+      "what": "Set `server.address` to `0.0.0.0`. Choose which network interfaces accept server connections. 0.0.0.0 means all available interfaces.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 2 (`server.port=8080`) and comes before line 5 (`# Load a private .env file from the backend folder or repository root, if present.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `server.address=0.0.0.0`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "4": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 3 (`server.address=0.0.0.0`) and comes before line 5 (`# Load a private .env file from the backend folder or repository root, if present.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "5": {
+      "what": "This is a comment for people reading the file. It does not execute. It says: Load a private .env file from the backend folder or repository root, if present.",
+      "breakdown": "`#` starts a comment in this settings file; the program reads no setting from this line.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 3 (`server.address=0.0.0.0`) and comes before line 6 (`spring.config.import=optional:file:backend/.env[.properties],optional:file:.env[.properties]`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "6": {
+      "what": "Set `spring.config.import` to `optional:file:backend/.env[.properties],optional:file:.env[.properties]`. Ask Spring to optionally read local .env-style settings from the listed locations.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 5 (`# Load a private .env file from the backend folder or repository root, if present.`) and comes before line 8 (`# Read the private Supabase connection string from the .env file or environment.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.config.import=optional:file:backend/.env[.properties],optional:file:.env[.properties]`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "7": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 6 (`spring.config.import=optional:file:backend/.env[.properties],optional:file:.env[.properties]`) and comes before line 8 (`# Read the private Supabase connection string from the .env file or environment.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "8": {
+      "what": "This is a comment for people reading the file. It does not execute. It says: Read the private Supabase connection string from the .env file or environment.",
+      "breakdown": "`#` starts a comment in this settings file; the program reads no setting from this line.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 6 (`spring.config.import=optional:file:backend/.env[.properties],optional:file:.env[.properties]`) and comes before line 9 (`spring.datasource.url=${SUPABASE_DB_URL}`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "9": {
+      "what": "Set `spring.datasource.url` to `${SUPABASE_DB_URL}`. Tell Spring to use the private database connection URL supplied by the SUPABASE_DB_URL setting.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 8 (`# Read the private Supabase connection string from the .env file or environment.`) and comes before line 10 (`spring.datasource.driver-class-name=org.postgresql.Driver`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.datasource.url=${SUPABASE_DB_URL}`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "10": {
+      "what": "Set `spring.datasource.driver-class-name` to `org.postgresql.Driver`. Name the PostgreSQL JDBC driver that lets Java communicate with PostgreSQL.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 9 (`spring.datasource.url=${SUPABASE_DB_URL}`) and comes before line 12 (`# Apply any new database migration files when the backend starts.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.datasource.driver-class-name=org.postgresql.Driver`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "11": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 10 (`spring.datasource.driver-class-name=org.postgresql.Driver`) and comes before line 12 (`# Apply any new database migration files when the backend starts.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "12": {
+      "what": "This is a comment for people reading the file. It does not execute. It says: Apply any new database migration files when the backend starts.",
+      "breakdown": "`#` starts a comment in this settings file; the program reads no setting from this line.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 10 (`spring.datasource.driver-class-name=org.postgresql.Driver`) and comes before line 13 (`spring.flyway.enabled=true`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "13": {
+      "what": "Set `spring.flyway.enabled` to `true`. Turn Flyway database migrations on or off; true means enabled.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 12 (`# Apply any new database migration files when the backend starts.`) and comes before line 15 (`# Supabase can have objects in public that are not application tables.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.flyway.enabled=true`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "14": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 13 (`spring.flyway.enabled=true`) and comes before line 15 (`# Supabase can have objects in public that are not application tables.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "15": {
+      "what": "This is a comment for people reading the file. It does not execute. It says: Supabase can have objects in public that are not application tables.",
+      "breakdown": "`#` starts a comment in this settings file; the program reads no setting from this line.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 13 (`spring.flyway.enabled=true`) and comes before line 16 (`# Baseline version 0 keeps V1 eligible to run on the first startup.`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "16": {
+      "what": "This is a comment for people reading the file. It does not execute. It says: Baseline version 0 keeps V1 eligible to run on the first startup.",
+      "breakdown": "`#` starts a comment in this settings file; the program reads no setting from this line.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "The compiler, database, or settings loader skips this comment. It remains for a teammate reading the file.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 15 (`# Supabase can have objects in public that are not application tables.`) and comes before line 17 (`spring.flyway.baseline-on-migrate=true`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing or editing it does not change execution, but future teammates lose the explanation written here.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "17": {
+      "what": "Set `spring.flyway.baseline-on-migrate` to `true`. Allow Flyway to record a starting baseline when it finds a database that already contains objects.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "In source order this line follows line 16 (`# Baseline version 0 keeps V1 eligible to run on the first startup.`) and comes before line 18 (`spring.flyway.baseline-version=0`). The section is about Spring Boot settings such as server port, private database URL name, and Flyway behavior. Runtime order can differ when methods are called by Spring or another method.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.flyway.baseline-on-migrate=true`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "18": {
+      "what": "Set `spring.flyway.baseline-version` to `0`. Set the baseline number. Version 0 leaves migration V1 eligible to run.",
+      "breakdown": "`=` assigns the text on the right to the setting name on the left. A `${NAME}` placeholder asks the application to read a value supplied from the environment.",
+      "data": "The file reader takes the setting name and configured value. The receiving application or build tool uses that value as a startup, build, dependency, or runtime option.",
+      "internal": "Spring Boot reads this key/value from application.properties while it starts and uses the value when configuring the named feature.",
+      "why": "This line is needed for the section responsibility: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "This is the final nonblank line in this source range; it follows line 17 (`spring.flyway.baseline-on-migrate=true`). It closes or completes the Lines 1-20 portion of the file.",
+      "example": "Example from this actual section (`Lines 1-20`): `spring.flyway.baseline-version=0`. Read this source line together with its explanation to see how it contributes to the section.",
+      "change": "Changing or removing this setting can alter startup configuration; removing a required private value can prevent the backend from connecting.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "19": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "This is the final nonblank line in this source range; it follows line 18 (`spring.flyway.baseline-version=0`). It closes or completes the Lines 1-20 portion of the file.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    },
+    "20": {
+      "what": "This blank line separates the surrounding code visually. It does not execute or change program behavior.",
+      "breakdown": "There is no keyword or expression on this blank line. The empty space separates nearby code visually.",
+      "data": "Not applicable: this line does not carry a runtime value between program components.",
+      "internal": "Nothing executes. The blank line only separates nearby source lines for readability.",
+      "why": "This line supports readability, compilation, or source organization for the section: Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+      "connection": "This is the final nonblank line in this source range; it follows line 18 (`spring.flyway.baseline-version=0`). It closes or completes the Lines 1-20 portion of the file.",
+      "example": "Not applicable for a runtime example: this line organizes, documents, or separates source code.",
+      "change": "Removing it changes only spacing; program behavior stays the same.",
+      "issues": "Not applicable: this one line alone does not establish a verified bug. Check the file-level behavior notes for issues confirmed from surrounding code."
+    }
   },
   "notes": []
 }
