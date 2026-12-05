@@ -67,9 +67,9 @@
     "1": "This is a comment for people reading the file. It does not execute. It says: V5 lets each customer keep one active cart for each pharmacy.",
     "2": "This is a comment for people reading the file. It does not execute. It says: One pharmacy fulfils an order, so a customer's items stay grouped by pharmacy.",
     "3": "This is a comment for people reading the file. It does not execute. It says: The WHERE condition allows old, closed carts to remain as history.",
-    "4": "Begin creating the unique index named `one_active_cart_per_customer_pharmacy_index` if it is missing. An index helps PostgreSQL find rows faster; a unique index also rejects duplicate indexed values.",
-    "5": "Name the column or expression used by this index. PostgreSQL can use it to find matching rows efficiently.",
-    "6": "Begin conditions that limit which rows the query affects or returns."
+    "4": "Begin creating the unique index named `one_active_cart_per_customer_pharmacy_index` if it is missing. An index helps PostgreSQL find rows faster; a unique index also rejects duplicate indexed values. Syntax details: `IF NOT EXISTS` skips creation when the named object already exists; it does not update that object. `UNIQUE` rejects a duplicate value or duplicate combination for the constrained column(s).",
+    "5": "Name the column or expression used by this index. PostgreSQL can use it to find matching rows efficiently. Syntax details: `ON` states how rows from joined tables match each other.",
+    "6": "Begin conditions that limit which rows the query affects or returns. Syntax details: `WHERE` keeps only rows that satisfy the stated condition."
   },
   "notes": []
 }
