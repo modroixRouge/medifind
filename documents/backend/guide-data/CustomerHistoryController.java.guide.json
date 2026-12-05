@@ -1,0 +1,152 @@
+{
+  "title": "CustomerHistoryController.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This controller reads the signed-in customer?s order and prescription status for the dashboard. It returns summary data only; it does not create orders or upload prescription files.",
+  "summary_table": {
+    "headers": [
+      "Method and URL",
+      "Needs",
+      "Returns"
+    ],
+    "rows": [
+      [
+        "GET /api/customer/orders",
+        "Signed-in session",
+        "That customer?s order and delivery status summaries."
+      ],
+      [
+        "GET /api/customer/prescriptions",
+        "Signed-in session",
+        "That customer?s prescription review status summaries."
+      ]
+    ]
+  },
+  "flow": [
+    "The signed-in customer opens Orders or Prescriptions in the dashboard.",
+    "React calls the matching GET helper in `api.js`.",
+    "Spring matches the URL to a method in this controller and provides the verified customer identity.",
+    "The controller looks up that customer?s id and queries only their order or prescription summary rows.",
+    "Java returns the summaries as JSON; this file reports history but does not make an order or upload a prescription."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 62,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    },
+    {
+      "start": 64,
+      "end": 71,
+      "title": "Methods and data helpers: OrderSummary, PrescriptionSummary",
+      "intro": "These methods carry out the named part of the MediFind workflow, such as finding an account, checking stock, or preparing a response."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import `LocalDateTime` from `java.time`. This class represents a saved calendar date and clock time.",
+    "4": "Import Java?s ordered `List` collection because this code returns or processes groups of matching MediFind records.",
+    "6": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "7": "Import `Authentication` from `org.springframework.security.core`. This class uses it to access the identity Spring Security verified.",
+    "8": "Import `GetMapping` because this file needs the annotation that connects the method below it to a URL read with HTTP GET.",
+    "9": "Import `RequestMapping` because this file needs the shared path prefix for every route in this controller.",
+    "10": "Import `RestController` because this file needs the annotation that lets Spring map web requests to this class and return its results as JSON.",
+    "12": "Tell Spring this class handles web/API requests and returns response data, often as JSON.",
+    "13": "Set `/api/customer` as the common starting part of this controller's URLs. The method annotations add the final route section.",
+    "14": "Declare the `CustomerHistoryController` class, a named container for related Java data and behavior.",
+    "16": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "17": "Keep the helper that finds the signed-in customer's database id for owner-filtered order and prescription history.",
+    "19": "Comment for the MediFind team: Receives database access and the helper that identifies the signed-in customer.",
+    "20": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "21": "Open a code block. The statements inside belong to the class, method, or control structure declared here.",
+    "22": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "23": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "24": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "26": "Comment for the MediFind team: Returns recent order and delivery statuses owned by the signed-in customer.",
+    "27": "Connect the method below to the GET route ending in `/orders`. Combined with this controller's base route, this is the URL React visits to retrieve this information.",
+    "28": "Declare `getOrders`. Here it returns this customer's latest order and delivery statuses. Its return type tells what it sends back to the caller.",
+    "29": "Create the local `Integer` value `customerId`. It holds the database id for the signed-in customer; queries below use it to limit returned or changed rows to that customer.",
+    "30": "Run this SQL through the configured PostgreSQL connection, convert each database row into the result record shown below, and return those results to the browser as JSON.",
+    "31": "SQL: begin reading the listed columns or calculated values from PostgreSQL.",
+    "32": "Also read delivery progress, when present, and the order creation time for the history card.",
+    "33": "SQL: name the main table or query result that supplies rows.",
+    "34": "SQL: combine rows from another table with the rows already being read.",
+    "35": "SQL: combine rows from another table with the rows already being read.",
+    "36": "SQL: add a condition that limits which rows match the query.",
+    "37": "SQL: choose the order of the rows returned to the application.",
+    "38": "Return no more than 50 matches so a broad search does not create an excessively large response.",
+    "39": "Finish the owner-filtered order query and begin mapping each row to an `OrderSummary` response.",
+    "40": "Read `id` from the current PostgreSQL row as a Java integer. This argument supplies the account or customer id to the response record being built.",
+    "41": "Read `pharmacy_name` from the current PostgreSQL row as a Java text. This argument supplies the pharmacy name shown on the result card to the response record being built.",
+    "42": "Read `order_status` from the current PostgreSQL row as a Java text. This argument supplies the order's current progress status to the response record being built.",
+    "43": "Read `delivery_status` from the current PostgreSQL row as a Java text. This argument supplies the delivery's current progress status, if one exists to the response record being built.",
+    "44": "Convert the database order timestamp into Java's local date/time value, then finish the query for this customer.",
+    "45": "Close the method `getOrders` in `CustomerHistoryController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "47": "Comment for the MediFind team: Returns prescription review status without exposing private file-storage keys.",
+    "48": "Connect the method below to the GET route ending in `/prescriptions`. Combined with this controller's base route, this is the URL React visits to retrieve this information.",
+    "49": "Declare `getPrescriptions`. Here it returns review status without exposing private prescription file keys. Its return type tells what it sends back to the caller.",
+    "50": "Create the local `Integer` value `customerId`. It holds the database id belonging to the signed-in customer; later SQL uses it to keep this request within that customer's records.",
+    "51": "Run this SQL through the configured PostgreSQL connection, convert each database row into the result record shown below, and return those results to the browser as JSON.",
+    "52": "SQL: begin reading the listed columns or calculated values from PostgreSQL.",
+    "53": "SQL: name the main table or query result that supplies rows.",
+    "54": "SQL: add a condition that limits which rows match the query.",
+    "55": "SQL: choose the order of the rows returned to the application.",
+    "56": "Return no more than 50 matches so a broad search does not create an excessively large response.",
+    "57": "Finish the private prescription query and start creating one summary record per prescription.",
+    "58": "Read `id` from the current PostgreSQL row as a Java integer. This argument supplies the account or customer id to the response record being built.",
+    "59": "Read `doctor_name` from the current PostgreSQL row as a Java text. This argument supplies the optional doctor name recorded on a prescription to the response record being built.",
+    "60": "Read `prescription_status` from the current PostgreSQL row as a Java text. This argument supplies the prescription's current review status to the response record being built.",
+    "61": "Convert the upload timestamp for display in the dashboard and finish filtering by the signed-in customer id.",
+    "62": "Close the method `getPrescriptions` in `CustomerHistoryController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "64": "Comment for the MediFind team: Describes one order without including payment details or rider location data.",
+    "65": "Declare the `OrderSummary` record, a compact Java data holder. The names and types in parentheses are its fields.",
+    "66": "Close the class `CustomerHistoryController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "68": "Comment for the MediFind team: Describes a prescription's review state without its private file reference.",
+    "69": "Declare the `PrescriptionSummary` record, a compact Java data holder. The names and types in parentheses are its fields.",
+    "70": "Close the code block in `OrderSummary` block. Java can continue with the next instruction in the surrounding request flow.",
+    "71": "Close the code block in `PrescriptionSummary` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

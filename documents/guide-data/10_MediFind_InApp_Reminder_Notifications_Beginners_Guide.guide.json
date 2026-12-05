@@ -1,0 +1,138 @@
+{
+  "title": "10 MediFind in-app reminder notifications",
+  "subtitle": "How Java checks reminders and creates messages that appear in the signed-in dashboard.",
+  "overview": "In-app notification delivery means the reminder message is saved by MediFind and displayed when the customer opens the dashboard notification area. A Java scheduler checks reminders on a repeating schedule. This is distinct from email, SMS, browser push, or a phone alarm, none of which is implemented for reminders yet.",
+  "summary_table": {
+    "headers": [
+      "Part",
+      "Purpose",
+      "Where it appears"
+    ],
+    "rows": [
+      [
+        "Reminder scheduler",
+        "Checks due reminder times about once each minute using Africa/Accra time.",
+        "Java scheduled reminder code."
+      ],
+      [
+        "Reminder and time tables",
+        "Provide active date ranges and each daily clock time.",
+        "medication_reminder and medication_reminder_time."
+      ],
+      [
+        "customer_notification",
+        "Stores a message for the customer, including whether it was read.",
+        "PostgreSQL and dashboard notification list."
+      ],
+      [
+        "GET notifications",
+        "Returns notifications belonging to the signed-in customer.",
+        "CustomerNotificationController endpoint."
+      ],
+      [
+        "PATCH read / read-all",
+        "Marks one or all of that customer notifications as read.",
+        "CustomerNotificationController endpoints."
+      ],
+      [
+        "V7 migration",
+        "Creates notification storage and protects against duplicate reminder alerts.",
+        "Flyway migration folder."
+      ]
+    ]
+  },
+  "flow": [
+    "The scheduler wakes up and reads the current Africa/Accra time.",
+    "It looks for a reminder active today with a clock time that is due.",
+    "Java creates a customer_notification record for the reminder owner.",
+    "The dashboard asks the notification endpoint for the signed-in customer messages.",
+    "The customer can mark one message or all messages as read.",
+    "A uniqueness rule prevents the same reminder time from creating duplicate notifications for the same due minute."
+  ],
+  "glossary": [
+    [
+      "In-app",
+      "Shown inside the MediFind page after the application fetches it."
+    ],
+    [
+      "Scheduled task",
+      "A program operation that runs automatically at a configured interval."
+    ],
+    [
+      "Due time",
+      "A reminder clock time that has arrived while its date range is active."
+    ],
+    [
+      "Africa/Accra",
+      "Timezone used for interpreting local Ghana reminder times."
+    ],
+    [
+      "Read status",
+      "A saved marker indicating that the customer has opened or acknowledged a notification."
+    ],
+    [
+      "PATCH",
+      "HTTP method used here to update a notification read status."
+    ],
+    [
+      "Customer ownership",
+      "The account ID used to limit each customer to their own messages."
+    ],
+    [
+      "Unique constraint",
+      "A database rule that blocks duplicate rows with the same defined key values."
+    ],
+    [
+      "Idempotent protection",
+      "A repeat operation is prevented from creating the same alert more than once."
+    ],
+    [
+      "Push notification",
+      "A message delivered by the browser or operating system outside the open page; not currently implemented."
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "What in-app notification means",
+      "paragraphs": [
+        "The notification is a database record that the dashboard can fetch and display. If the customer closes the app, MediFind does not pop up a phone alarm or send a message through an outside service. The message becomes visible when the dashboard loads or refreshes its notification data."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Scheduler checks the reminders",
+      "paragraphs": [
+        "A scheduled Java task runs about once each minute. It uses Africa/Accra time so a saved time such as 08:00 means 8 AM in Ghana. The task checks the reminder start and end dates and compares the current time with the saved reminder-time rows."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Create one notification per due occurrence",
+      "paragraphs": [
+        "When a reminder time is due, Java writes a row to customer_notification for the reminder customer. The V7 migration adds the notification table and a uniqueness rule for the reminder occurrence. That rule protects against duplicate messages if the scheduled check runs more than once during the same due minute."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "The dashboard reads notification rows",
+      "paragraphs": [
+        "The React notification section asks api.js to send a GET request to the customer notification endpoint. Java uses the signed-in session to determine the customer and returns that customer messages as JSON. GET means the browser is asking to read data."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Mark notifications as read",
+      "paragraphs": [
+        "When the customer marks one notification or all notifications as read, React sends a PATCH request. PATCH means update part of an existing record. Java checks the signed-in customer and updates only their notification rows. The read status remains saved when the page reloads."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What this feature does not send",
+      "paragraphs": [
+        "No reminder email, SMS, browser push, or operating-system alarm is delivered by this feature. The product plan includes email for system messages, but reminder delivery through external channels requires separate implementation and configuration."
+      ],
+      "bullets": []
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "title": "How the MediFind backend works",
+  "subtitle": "A beginner tour of how React requests travel through Spring Boot to PostgreSQL and back.",
+  "overview": "The backend is the Java Spring Boot program that receives requests from React, checks the request and signed-in customer, reads or changes PostgreSQL rows when needed, and sends a response back. It currently handles accounts, catalogue search, carts, reminders, in-app notifications, and history summaries.",
+  "sections": [
+    {
+      "heading": "1. Start the server and database updates",
+      "paragraphs": [
+        "From the backend folder, run mvn spring-boot:run. Maven reads backend/pom.xml, compiles the Java files, and starts Spring Boot.",
+        "MediFindApplication.java is the Spring Boot starting point. application.properties reads the private database connection value from SUPABASE_DB_URL. Keep the real value in backend/.env; the example file contains only a safe placeholder.",
+        "When Spring Boot starts, Flyway checks backend/src/main/resources/db/migration/ and applies numbered SQL migrations that have not run yet. PostgreSQL keeps a record of completed migrations."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "2. Follow a page request",
+      "paragraphs": [
+        "A customer presses a button or submits a form in a React page. The page calls a named function in frontend/src/api.js.",
+        "The helper sends an HTTP request to a URL. HTTP is the common set of rules browsers and servers use to communicate. GET asks for information; POST sends information to create or change something; PUT updates something; DELETE removes something.",
+        "Spring Security checks the session and, for changes, the CSRF token. A session lets the server recognize the signed-in customer; a CSRF token helps block unwanted requests from another site.",
+        "Spring matches the request URL and method to a Java controller method, such as a method in CatalogController or CustomerCartController.",
+        "The controller checks request values and customer ownership, then uses JdbcTemplate to send SQL plus separate values to PostgreSQL. PostgreSQL applies table rules and returns any requested rows.",
+        "Spring turns the returned Java values into JSON and sends an HTTP response. React reads the response and updates the page. JSON is a text format made of named values."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "3. Customer data routes",
+      "paragraphs": [
+        "The catalogue controller returns medicine, pharmacy, and nearby search results. It uses PostGIS, PostgreSQL?s location extension, for nearby searches. Public search results do not reveal medicine prices.",
+        "The cart controller lists and changes a customer?s cart. When an item is added or its quantity changes, Java checks that the cart belongs to the signed-in customer and that the pharmacy has enough stock. Prices are not returned in the cart.",
+        "The reminder controller stores a reminder name/type, a required start date, an optional end date, and one or more times in a day. The main reminder row and its times are linked in separate database tables.",
+        "The history controller reads order and prescription statuses. It does not create an order or upload a prescription file."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "4. How in-app reminder notices appear",
+      "paragraphs": [
+        "CustomerReminderNotificationScheduler runs once per minute using Ghana time. It finds reminders whose date range includes today and whose scheduled time is due.",
+        "The scheduler saves a private notification for the customer. A database uniqueness rule prevents the same scheduled reminder time from creating duplicate notifications for that date.",
+        "CustomerNotificationController returns the signed-in customer?s notifications and can mark one or all as read. This is in-app delivery. Email, SMS, and browser push delivery are not connected."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "5. What is connected and what is not",
+      "paragraphs": [
+        "Connected now: Spring Security sign-in sessions, registration, public catalogue searches, nearby search, customer cart storage, multiple daily reminder times and dates, reminder scheduling, and in-app reminder notifications.",
+        "Not connected yet: prescription file upload and pharmacist review, checkout, Paystack payment, order creation, delivery fee calculation, live rider tracking, delivery handover OTP, email, SMS, and browser push."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Beginner glossary",
+      "paragraphs": [
+        "Controller: a Java class that connects a web address to Java methods. Database table: a named collection of related saved rows. SQL: the language used to ask PostgreSQL to read or change rows. Session: the server-recognized sign-in state for a browser. CSRF token: a short-lived value that helps Spring reject forged change requests. PostGIS: the PostgreSQL extension used for geographic points and distance searches. Flyway: the tool that applies numbered database migrations."
+      ],
+      "bullets": []
+    }
+  ],
+  "summary_table": {
+    "headers": [
+      "Workflow",
+      "Java files",
+      "Current behavior"
+    ],
+    "rows": [
+      [
+        "Catalogue",
+        "CatalogController.java",
+        "Text and PostGIS nearby searches."
+      ],
+      [
+        "Accounts",
+        "LoginController.java, RegisterController.java",
+        "Customer registration, password verification, sessions and account summary."
+      ],
+      [
+        "Cart",
+        "CustomerCartController.java",
+        "Saved cart changes after stock and ownership checks; no prices returned."
+      ],
+      [
+        "Reminders and notifications",
+        "CustomerReminderController.java, CustomerReminderNotificationScheduler.java, CustomerNotificationController.java",
+        "Multiple reminder times/dates and in-app notifications."
+      ],
+      [
+        "History",
+        "CustomerHistoryController.java",
+        "Reads order and prescription statuses only."
+      ]
+    ]
+  },
+  "flow": [
+    "React calls an api.js helper that sends a URL, method, headers, and optional JSON.",
+    "Spring Security checks the session and CSRF token when needed.",
+    "Spring maps the URL and method to a Java controller method.",
+    "The controller validates values and sends SQL plus separately bound values through JdbcTemplate.",
+    "PostgreSQL applies table rules and returns rows or confirms a change.",
+    "Spring returns JSON and an HTTP status to React."
+  ],
+  "glossary": [
+    [
+      "HTTP",
+      "The browser/server request and response rules."
+    ],
+    [
+      "GET",
+      "Ask the server to return information."
+    ],
+    [
+      "POST",
+      "Send new information to the server."
+    ],
+    [
+      "PUT",
+      "Update saved information."
+    ],
+    [
+      "PATCH",
+      "Change part of a saved record."
+    ],
+    [
+      "DELETE",
+      "Remove a saved record."
+    ],
+    [
+      "JdbcTemplate",
+      "Spring helper for running SQL safely."
+    ],
+    [
+      "Transaction",
+      "Database changes that succeed or roll back together."
+    ],
+    [
+      "Session",
+      "Server-held sign-in state for the browser."
+    ],
+    [
+      "Status code",
+      "The number showing whether an HTTP request succeeded or failed."
+    ]
+  ]
+}

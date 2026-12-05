@@ -1,0 +1,159 @@
+{
+  "title": "05 MediFind sign-in and registration",
+  "subtitle": "A no-assumptions walkthrough of the React forms, HTTP requests, Spring Boot endpoints, password checking, sessions, and saved customer location.",
+  "overview": "This guide follows registration and sign-in through the actual MediFind files. It explains what the browser sends, what Java checks, what PostgreSQL saves, and how the browser receives a success or error. The customer must choose a Home location during registration because nearby discovery uses those coordinates.",
+  "summary_table": {
+    "headers": [
+      "Step or file",
+      "What it contributes",
+      "Result"
+    ],
+    "rows": [
+      [
+        "RegisterPage.jsx",
+        "Collects account details, address, and required location.",
+        "A form value object in the browser."
+      ],
+      [
+        "api.js",
+        "Gets a CSRF token and sends JSON to the API.",
+        "An HTTP request to Spring Boot."
+      ],
+      [
+        "RegisterController.java",
+        "Validates the request and creates account records.",
+        "A saved user, customer, role link, and address."
+      ],
+      [
+        "LoginPage.jsx",
+        "Collects email and password and submits them.",
+        "A login request."
+      ],
+      [
+        "LoginController.java and SecurityConfig.java",
+        "Spring Security checks the password and creates a session.",
+        "A session cookie and account summary."
+      ],
+      [
+        "PostgreSQL",
+        "Stores the user and customer address information.",
+        "Records that remain after the browser closes."
+      ]
+    ]
+  },
+  "flow": [
+    "Customer enters registration details and chooses a location in RegisterPage.jsx.",
+    "React calls the registration helper in api.js; the helper requests a CSRF token and sends a POST request with JSON.",
+    "Spring routes /api/auth/register to RegisterController.java, which validates the fields and saves the required account records through database code.",
+    "For sign-in, the browser sends the email and password to /api/auth/login; Spring Security compares the password with the stored password hash.",
+    "If sign-in succeeds, Spring creates a session and sends a cookie to the browser; later requests include that cookie.",
+    "The page reads the response and shows success, validation feedback, or the dashboard placeholder."
+  ],
+  "glossary": [
+    [
+      "HTTP request",
+      "A message the browser sends to ask the backend to do something."
+    ],
+    [
+      "POST",
+      "An HTTP method used here to send form details for an action."
+    ],
+    [
+      "JSON",
+      "Text with named fields, such as an email and password, used to carry data."
+    ],
+    [
+      "Endpoint",
+      "A backend URL, such as /api/auth/login, that accepts a particular request."
+    ],
+    [
+      "Controller",
+      "A Java class Spring uses to receive requests for its URL paths."
+    ],
+    [
+      "CSRF token",
+      "A security value that helps Spring reject forged requests from another site."
+    ],
+    [
+      "Password hash",
+      "A one-way transformed password value saved for later password checks."
+    ],
+    [
+      "Session",
+      "Server-side signed-in state associated with a browser cookie."
+    ],
+    [
+      "Cookie",
+      "A small browser-stored value automatically sent with matching requests."
+    ],
+    [
+      "Validation",
+      "Checks that submitted values meet requirements before they are saved."
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "Start with the three parts",
+      "paragraphs": [
+        "React is the presentation layer: it draws forms and reads what a person types. Spring Boot is the Java backend: it receives requests and runs the account rules. PostgreSQL is the database: it stores account data in tables. The browser never logs into PostgreSQL directly."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Registration form and React state",
+      "paragraphs": [
+        "RegisterPage.jsx keeps the current text and chosen coordinates in React state. State means the page memory that React uses to redraw the screen when a field changes. The form submit handler prevents a full page reload, checks that required location information exists, then waits for the API helper."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "The browser sends a request",
+      "paragraphs": [
+        "api.js is the shared browser-to-backend communication file. Its registration helper gets a CSRF token first, then sends the account fields as JSON to POST /api/auth/register. POST means the browser is submitting data or asking the server to perform an action. The helper includes credentials so the browser can store and later send the session cookie."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Spring selects the Java handler",
+      "paragraphs": [
+        "Spring looks at the request URL and HTTP method. The /api/auth/register POST mapping selects RegisterController.java. A mapping is the instruction connecting a web address and method to a Java method. The LoginController.java provides the CSRF, login, and current-account endpoints; logout behavior is configured by Spring Security."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What registration saves",
+      "paragraphs": [
+        "The registration handler checks the request values and coordinates before writing records. The user record contains sign-in identity and password hash; the customer record identifies customer-specific information; user_role connects the account to the customer role; customer_address saves the chosen Home location. Foreign keys connect these related records using their IDs."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What happens to the password",
+      "paragraphs": [
+        "Java does not save the submitted password as plain readable text. Spring Security encodes it into a password hash before the database write. During login, Spring checks the submitted password against the saved hash. The original password cannot be recovered from the hash, which is why a password reset must set a new one."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Sign-in and browser session",
+      "paragraphs": [
+        "The login page submits email and password through api.js. Spring Security checks the credentials. On success, it creates a server session and responds with a session cookie. The browser sends that cookie on later API calls, allowing Java to recognize the signed-in account without React sending the password again."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Read the response and errors",
+      "paragraphs": [
+        "The frontend helper reads the response status and JSON body. A successful response gives the page account details; a validation or authentication failure gives the page an error to show. The browser Developer Tools Network panel can display the request URL, method, status, and response. Never copy a real password, database password, or session cookie into screenshots or guides."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What is not implemented here",
+      "paragraphs": [
+        "The dashboard route is a placeholder for the customer landing area. This guide describes account registration, sign-in, location, and session communication; it does not claim that checkout, payment, prescription review, or delivery is implemented."
+      ],
+      "bullets": []
+    }
+  ]
+}

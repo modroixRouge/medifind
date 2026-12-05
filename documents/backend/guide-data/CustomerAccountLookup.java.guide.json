@@ -1,0 +1,99 @@
+{
+  "title": "CustomerAccountLookup.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This shared helper uses the email verified by Spring Security to find the matching MediFind customer id. Dashboard controllers use that id to keep each database query within the signed-in customer?s own records.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "A signed-in customer sends a request to one of the protected dashboard routes.",
+    "Spring Security provides the controller with the identity it has already verified.",
+    "The controller passes that identity to `findCustomerId` in this helper.",
+    "The helper looks up the user and customer row using the verified email and returns the customer id.",
+    "The calling controller uses that id in its SQL to read or change only that customer?s records."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 37,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import Java?s ordered `List` collection because this code returns or processes groups of matching MediFind records.",
+    "5": "Import `HttpStatus` from `org.springframework.http`. This class uses it to choose the HTTP result code for an error.",
+    "6": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "7": "Import `Authentication` from `org.springframework.security.core`. This class uses it to access the identity Spring Security verified.",
+    "8": "Import `Component` because this file needs the annotation that tells Spring to create and share this helper object.",
+    "9": "Import `ResponseStatusException` from `org.springframework.web.server`. This class uses it to stop a request with a chosen HTTP status and message.",
+    "11": "Comment for the MediFind team: Shares the small account lookup used by the customer's dashboard controllers.",
+    "12": "Ask Spring to create and share this helper so controllers can receive it through their constructors.",
+    "13": "Declare the `CustomerAccountLookup` class, a named container for related Java data and behavior.",
+    "15": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "17": "Comment for the MediFind team: Receives the database helper used to look up the customer account.",
+    "18": "Declare the `CustomerAccountLookup` constructor. Spring supplies the required helper objects in its parameters, and this constructor stores them so the controller can use them later.",
+    "19": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "20": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "22": "Comment for the MediFind team: Finds the customer row using the email from the signed-in Spring session.",
+    "23": "Declare `findCustomerId`. Here it uses the verified session email to find the matching customer database row. Its return type tells what it sends back to the caller.",
+    "24": "Search for the customer profile linked to the email Spring Security verified, and collect matching customer ids.",
+    "25": "SQL: begin reading the listed columns or calculated values from PostgreSQL.",
+    "26": "SQL: name the main table or query result that supplies rows.",
+    "27": "SQL: combine rows from another table with the rows already being read.",
+    "28": "Find the user row whose email matches the signed-in email, without treating upper/lowercase differences as different addresses.",
+    "29": "Read `id` from the current PostgreSQL row as a Java integer. This argument supplies the account or customer id to the response record being built.",
+    "31": "Evaluate `customerIds.isEmpty(`. If it is true, execute the indented block immediately below; if false, skip that block.",
+    "32": "Create and raise an error so Spring or the caller can report that this request could not continue.",
+    "33": "Return HTTP 403 with this explanation when the signed-in account has no customer profile and cannot use customer routes.",
+    "34": "Close the if check in `findCustomerId` block. Java can continue with the next instruction in the surrounding request flow.",
+    "35": "Return the expression `customerIds.getFirst()`, evaluated by this method to the code that called this method.",
+    "36": "Close the method `findCustomerId` in `CustomerAccountLookup` block. Java can continue with the next instruction in the surrounding request flow.",
+    "37": "Close the class `CustomerAccountLookup` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

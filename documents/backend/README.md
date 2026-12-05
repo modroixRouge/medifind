@@ -2,6 +2,8 @@
 
 Each PDF in this folder contains the relevant backend file's lines and a beginner-friendly explanation beside each line. The PDF name starts with the source file name. For example, `LoginController.java.pdf` explains `backend/src/main/java/com/medifind/auth/LoginController.java`.
 
+These PDFs are built with [`../guidegen.py`](../guidegen.py). The editable explanations are stored in [`guide-data/`](guide-data/), with one JSON file per backend source file. [CatalogController.java.pdf](CatalogController.java.pdf) is the team's approved example for how detailed and specific each explanation should be; follow its organization, request walk-through, glossary, and code line explanations when updating other guides. Never put real `.env` values in a guide; `.env.pdf` is built from a redacted placeholder.
+
 ## Suggested reading order
 
 Start with the application settings and startup files, then read the database and request-handling files:

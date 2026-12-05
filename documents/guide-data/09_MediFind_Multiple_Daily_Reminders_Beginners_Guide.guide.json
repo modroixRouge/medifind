@@ -1,0 +1,133 @@
+{
+  "title": "09 MediFind reminders at several times per day",
+  "subtitle": "How one medicine reminder can have multiple daily times and a date range.",
+  "overview": "A customer may need the same medicine at several times during a day. MediFind stores the reminder details once and stores each clock time as a separate related row. This avoids making a fixed set of columns such as morning_time, afternoon_time, and evening_time, which would limit the schedule and make changes harder.",
+  "summary_table": {
+    "headers": [
+      "Database / code part",
+      "What it stores or does",
+      "Example"
+    ],
+    "rows": [
+      [
+        "medication_reminder",
+        "Medicine, instructions, start date, optional end date, and customer ownership.",
+        "Take one tablet after food."
+      ],
+      [
+        "medication_reminder_time",
+        "One row for each clock time linked to the reminder.",
+        "08:00, 14:00, and 20:00 are three rows."
+      ],
+      [
+        "Reminder request",
+        "Carries the reminder details and a list of daily times from React to Java.",
+        "times: [08:00, 14:00, 20:00]"
+      ],
+      [
+        "Reminder controller/service",
+        "Checks the request and saves the reminder and its time rows.",
+        "One reminder plus three time rows."
+      ],
+      [
+        "Scheduler",
+        "Checks due reminder times and makes in-app notifications.",
+        "At 14:00, the 14:00 time becomes due."
+      ]
+    ]
+  },
+  "flow": [
+    "Customer chooses a medicine, instructions, a start date, an optional end date, and one or more daily times.",
+    "React sends these values as one JSON request through api.js.",
+    "Spring validates the dates and time list, then saves the main reminder row.",
+    "Spring saves each selected clock time as its own medication_reminder_time row linked to the reminder ID.",
+    "The scheduler checks the saved schedules in Ghana time and detects when a time is due.",
+    "The notification feature saves an in-app message for the customer; it does not send SMS, email, or phone alarms."
+  ],
+  "glossary": [
+    [
+      "Date range",
+      "The start date and optional end date that control which days a reminder is active."
+    ],
+    [
+      "Daily time",
+      "A clock time, such as 08:00, at which the medicine should be taken."
+    ],
+    [
+      "One-to-many relationship",
+      "One reminder can be connected to many reminder-time rows."
+    ],
+    [
+      "Foreign key",
+      "A saved ID that points from a time row back to its reminder."
+    ],
+    [
+      "Migration",
+      "A numbered SQL file that safely changes the database structure."
+    ],
+    [
+      "Backfill",
+      "Filling a newly added column or table with values from older saved records."
+    ],
+    [
+      "Scheduler",
+      "A Java task that checks the database on a repeating schedule."
+    ],
+    [
+      "Ghana time",
+      "Africa/Accra timezone used for interpreting local reminder times."
+    ],
+    [
+      "In-app notification",
+      "A saved message shown in the MediFind dashboard."
+    ],
+    [
+      "Validation",
+      "Checks that dates and times are sensible before they are stored."
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "Why multiple time rows are useful",
+      "paragraphs": [
+        "A person may take one medicine once a day and another three times a day. Keeping each clock time as its own row allows any reasonable number of times without adding a new database column for every dose. The main reminder still stores shared information such as the medicine name and date range."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "The relationship between the tables",
+      "paragraphs": [
+        "medication_reminder is the parent record. medication_reminder_time is the child table. Each child row contains the reminder ID that it belongs to. This is called a one-to-many relationship: one reminder can have many time rows, while each time row belongs to one reminder."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Saving a schedule",
+      "paragraphs": [
+        "The customer form sends a list of times with the reminder details. Java validates that at least one time exists and that the dates make sense. Java creates the parent reminder, gets its database ID, and saves one child row for each submitted time. Saving related rows together prevents a schedule with only some of its selected times."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Editing an older database",
+      "paragraphs": [
+        "Migration V6 adds the reminder-time structure and moves existing schedule information into it where applicable. A migration is a numbered SQL change that Flyway records as applied, so it is not run as a new change every time the backend starts. Existing project data should be backed up before applying a database migration."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How a time becomes a notification",
+      "paragraphs": [
+        "The reminder scheduler runs repeatedly using the Africa/Accra timezone. It checks whether a reminder is active for today and whether one of its clock times is due. The in-app notification feature records a notification for the customer. This is not a phone alarm and it does not currently deliver email or SMS."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Important limits",
+      "paragraphs": [
+        "The current implementation should be understood as a dashboard reminder and notification workflow. It is not a medically verified dosing recommendation. A customer enters the instructions; MediFind does not decide what dose or schedule is safe."
+      ],
+      "bullets": []
+    }
+  ]
+}

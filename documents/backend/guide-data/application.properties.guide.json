@@ -1,0 +1,83 @@
+{
+  "title": "application.properties",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "Spring Boot settings such as server port, private database URL name, and Flyway behavior.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "Maven or Spring Boot reads this project setting when the developer builds or starts the backend.",
+    "The values tell the tool which Java version, dependency, connection setting, or startup option MediFind uses.",
+    "Spring Boot combines these settings with the private environment values and creates the running API.",
+    "The resulting server connects to Supabase PostgreSQL and can apply Flyway migrations.",
+    "Private database credentials are kept out of example settings and PDFs."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 20,
+      "title": "Lines 1-20",
+      "intro": ""
+    }
+  ],
+  "lines": {
+    "1": "Set `spring.application.name` to `medifind-api`. Give this Spring Boot application its internal name.",
+    "2": "Set `server.port` to `8080`. Choose the network port where the API listens. 8080 is the local backend port used by the project.",
+    "3": "Set `server.address` to `0.0.0.0`. Choose which network interfaces accept server connections. 0.0.0.0 means all available interfaces.",
+    "5": "This is a comment for people reading the file. It does not execute. It says: Load a private .env file from the backend folder or repository root, if present.",
+    "6": "Set `spring.config.import` to `optional:file:backend/.env[.properties],optional:file:.env[.properties]`. Ask Spring to optionally read local .env-style settings from the listed locations.",
+    "8": "This is a comment for people reading the file. It does not execute. It says: Read the private Supabase connection string from the .env file or environment.",
+    "9": "Set `spring.datasource.url` to `${SUPABASE_DB_URL}`. Tell Spring to use the private database connection URL supplied by the SUPABASE_DB_URL setting.",
+    "10": "Set `spring.datasource.driver-class-name` to `org.postgresql.Driver`. Name the PostgreSQL JDBC driver that lets Java communicate with PostgreSQL.",
+    "12": "This is a comment for people reading the file. It does not execute. It says: Apply any new database migration files when the backend starts.",
+    "13": "Set `spring.flyway.enabled` to `true`. Turn Flyway database migrations on or off; true means enabled.",
+    "15": "This is a comment for people reading the file. It does not execute. It says: Supabase can have objects in public that are not application tables.",
+    "16": "This is a comment for people reading the file. It does not execute. It says: Baseline version 0 keeps V1 eligible to run on the first startup.",
+    "17": "Set `spring.flyway.baseline-on-migrate` to `true`. Allow Flyway to record a starting baseline when it finds a database that already contains objects.",
+    "18": "Set `spring.flyway.baseline-version` to `0`. Set the baseline number. Version 0 leaves migration V1 eligible to run."
+  },
+  "notes": []
+}

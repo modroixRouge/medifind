@@ -1,0 +1,151 @@
+{
+  "title": "How Java connects to PostgreSQL",
+  "subtitle": "A beginner guide to the connection URL, Spring Boot settings, JDBC driver, connection pool, JdbcTemplate, and Flyway.",
+  "overview": "The React pages do not connect to PostgreSQL directly. They send requests to the Java Spring Boot backend. Spring Boot reads the private database URL, uses the PostgreSQL JDBC driver and a connection pool to open connections to Supabase, and provides JdbcTemplate so Java controllers can run SQL. Flyway uses the same database connection to apply pending migrations.",
+  "summary_table": {
+    "headers": [
+      "Part",
+      "What it means in MediFind",
+      "Where to find it"
+    ],
+    "rows": [
+      [
+        "Connection URL",
+        "Names the Supabase host, port, database, and login details Java needs.",
+        "SUPABASE_DB_URL in backend/.env"
+      ],
+      [
+        "DataSource",
+        "Spring Boot object that holds database connection settings and supplies connections.",
+        "Created from application.properties"
+      ],
+      [
+        "PostgreSQL JDBC driver",
+        "Java library that speaks PostgreSQL?s database protocol.",
+        "Dependency in backend/pom.xml"
+      ],
+      [
+        "JdbcTemplate",
+        "Spring helper used by Java controllers to run SQL with separate values.",
+        "Injected into database-using controllers"
+      ],
+      [
+        "Flyway",
+        "Applies numbered SQL schema changes during backend startup.",
+        "backend/src/main/resources/db/migration/"
+      ],
+      [
+        "Supabase",
+        "The hosted PostgreSQL service used by this project.",
+        "Host and database details are in the private URL"
+      ]
+    ]
+  },
+  "flow": [
+    "Put the private Supabase URL in backend/.env as SUPABASE_DB_URL.",
+    "Spring Boot reads it through the placeholder in application.properties.",
+    "Maven supplies the PostgreSQL driver and Spring JDBC libraries listed in pom.xml.",
+    "Spring creates a DataSource and reusable connection pool.",
+    "Flyway applies migrations not yet recorded as complete.",
+    "A controller calls JdbcTemplate with SQL and separate values; PostgreSQL returns rows and Spring sends a response to React."
+  ],
+  "glossary": [
+    [
+      "Host",
+      "The network name of the service that runs the database."
+    ],
+    [
+      "Port",
+      "The numbered connection point on the database host; PostgreSQL commonly uses 5432."
+    ],
+    [
+      "JDBC",
+      "The standard way Java applications communicate with SQL databases."
+    ],
+    [
+      "Driver",
+      "The Java library that translates between Java database calls and PostgreSQL?s protocol."
+    ],
+    [
+      "DataSource",
+      "The Spring object that stores connection settings and supplies database connections."
+    ],
+    [
+      "Connection pool",
+      "A group of reusable connections so each request does not open a new one."
+    ],
+    [
+      "JdbcTemplate",
+      "A Spring helper that runs SQL and safely fills question-mark placeholders."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL files which create or update database structure."
+    ],
+    [
+      "SSL",
+      "Encryption that protects information while Java connects to hosted PostgreSQL."
+    ],
+    [
+      "Secret",
+      "A private password or token that must not be committed or copied into a PDF."
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "The connection in one sentence",
+      "paragraphs": [
+        "Spring Boot reads the private database URL, opens PostgreSQL connections through the JDBC driver and connection pool, and gives Java controllers JdbcTemplate to run SQL. React only talks to the Java API; database credentials never belong in frontend code."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "1. Keep the connection URL private",
+      "paragraphs": [
+        "The URL tells Java where Supabase PostgreSQL is located and which database/login to use. The project reads the value from the environment name SUPABASE_DB_URL.",
+        "Put your own private value in backend/.env. Use backend/.env.example to see the variable name and safe example shape. Never commit the real .env file, put its password in React, or include it in a guide PDF."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "2. How application.properties finds it",
+      "paragraphs": [
+        "backend/src/main/resources/application.properties contains a Spring setting such as spring.datasource.url=${SUPABASE_DB_URL}. The ${...} notation means ?look up the environment variable with this name.?",
+        "Spring Boot reads the database URL, user, and password settings at startup. If a required value is missing or malformed, the backend cannot create a database connection and startup reports an error."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "3. What Maven libraries contribute",
+      "paragraphs": [
+        "backend/pom.xml lists the Spring Boot JDBC starter and PostgreSQL driver. Maven downloads these libraries so Java can use Spring database helpers and speak the PostgreSQL protocol.",
+        "The Flyway dependencies let the backend run numbered SQL files at startup. The migration files are in backend/src/main/resources/db/migration/."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "4. From a Java request to a database result",
+      "paragraphs": [
+        "Spring Boot creates a DataSource from the connection settings. A connection pool keeps reusable connections ready.",
+        "A controller receives a browser request and calls JdbcTemplate with SQL. A question mark in SQL is a placeholder; Java supplies its value separately, so visitor text stays data instead of SQL commands.",
+        "PostgreSQL executes the query and returns rows. JdbcTemplate maps those rows to Java values, Spring converts the controller result into JSON, and the HTTP response travels back to React."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "5. Why Flyway runs at startup",
+      "paragraphs": [
+        "Flyway checks its history table to see which numbered migrations have already run. It applies pending migrations in sequence and records successful completion.",
+        "Once a migration has run on the shared database, do not edit it. Add a new numbered migration for the next structural change so the team?s database history stays consistent."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "6. A simple database health check",
+      "paragraphs": [
+        "The public /api/health route checks that Spring Boot is answering. The separate /api/health/database route runs SELECT 1 through JdbcTemplate. If the first responds but the second fails, check the private URL, password, network access, SSL setting, and database availability."
+      ],
+      "bullets": []
+    }
+  ]
+}

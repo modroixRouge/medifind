@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ThemeToggle from '../components/ThemeToggle.jsx'
+import SearchCategoryTabs from '../components/SearchCategoryTabs.jsx'
 import {
   addCustomerCartItem,
   addCustomerReminder,
@@ -153,43 +154,42 @@ function DashboardSearchResults({
   quantities,
   onQuantityChange,
   onAddToCart,
+  onSearchTypeChange,
+  isSearching,
 }) {
-  if (searchType === 'medicines') {
-    return (
-      <section className="customer-dashboard-panel" aria-label="Medicine search results">
-        <div className="customer-panel-heading">
-          <div>
-            <h2>Medicine availability</h2>
-            <p>Prices appear when you proceed to payment.</p>
-          </div>
-          <span>{results.length} found</span>
+  let resultsTitle = 'Medicine availability'
+  let resultsDescription = 'Stock and pharmacy details. Prices appear at payment.'
+  if (searchType === 'pharmacies') {
+    resultsTitle = 'Verified pharmacies'
+    resultsDescription = 'Pharmacies approved for customer discovery.'
+  }
+
+  return (
+    <section className="customer-search-results" aria-label="Catalogue search results">
+      <SearchCategoryTabs
+        selectedType={searchType}
+        onSelect={onSearchTypeChange}
+        isBusy={isSearching}
+      />
+      <div className="customer-search-result-heading">
+        <div>
+          <h2>{resultsTitle}</h2>
+          <p>{resultsDescription}</p>
         </div>
+        <span>{results.length} found</span>
+      </div>
+      {isSearching && <p className="customer-nearby-empty">Searching the selected catalogue...</p>}
+      {searchType === 'medicines' && results.length > 0 && (
         <MedicineResults
           items={results}
           quantities={quantities}
           onQuantityChange={onQuantityChange}
           onAddToCart={onAddToCart}
         />
-      </section>
-    )
-  }
-
-  if (searchType === 'pharmacies') {
-    return (
-      <section className="customer-dashboard-panel" aria-label="Pharmacy search results">
-        <div className="customer-panel-heading">
-          <div>
-            <h2>Verified pharmacies</h2>
-            <p>Pharmacies approved for customer discovery.</p>
-          </div>
-          <span>{results.length} found</span>
-        </div>
-        <PharmacyResults pharmacies={results} />
-      </section>
-    )
-  }
-
-  return null
+      )}
+      {searchType === 'pharmacies' && results.length > 0 && <PharmacyResults pharmacies={results} />}
+    </section>
+  )
 }
 
 // Provides the search fields shared by the overview and discovery section.
@@ -307,6 +307,7 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [searchResults, setSearchResults] = useState([])
   const [searchMessage, setSearchMessage] = useState('')
   const [isSearching, setIsSearching] = useState(false)
+  const [nearbyCategory, setNearbyCategory] = useState('medicines')
   const [nearbyMedicines, setNearbyMedicines] = useState([])
   const [nearbyPharmacies, setNearbyPharmacies] = useState([])
   const [nearbyMessage, setNearbyMessage] = useState('')
@@ -315,6 +316,7 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [selectedQuantities, setSelectedQuantities] = useState({})
   const [cartItems, setCartItems] = useState([])
   const [cartMessage, setCartMessage] = useState('')
+  const [cartMessageTone, setCartMessageTone] = useState('info')
   const [orders, setOrders] = useState([])
   const [prescriptions, setPrescriptions] = useState([])
   const [prescriptionFileName, setPrescriptionFileName] = useState('')
@@ -329,6 +331,21 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
   const [isSigningOut, setIsSigningOut] = useState(false)
   const [pageMessage, setPageMessage] = useState('')
 
+  // Remove cart feedback after four seconds so it does not stay in the header.
+  useEffect(() => {
+    if (!cartMessage) {
+      return
+    }
+
+    const messageTimer = window.setTimeout(() => {
+      setCartMessage('')
+    }, 4000)
+
+    return () => {
+      window.clearTimeout(messageTimer)
+    }
+  }, [cartMessage])
+
   let firstName = 'there'
   if (account && account.fullName) {
     firstName = account.fullName.split(' ')[0]
@@ -339,6 +356,11 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     if (section.id === activeSection) {
       activeSectionLabel = section.label
     }
+  }
+
+  let customerTopbarClassName = 'customer-topbar'
+  if (cartMessage && activeSection !== 'cart') {
+    customerTopbarClassName += ' has-cart-feedback'
   }
 
   let cartItemCount = 0
@@ -434,25 +456,26 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     }
   }, [account])
 
-  // Search medicines or pharmacies using the public catalogue routes.
-  async function handleSearch(event) {
-    event.preventDefault()
-    const searchTerm = searchText.trim()
+  // Search the chosen catalogue using the customer's current search text.
+  async function searchCatalogue(searchTypeToUse, searchTextToUse) {
+    const searchTerm = searchTextToUse.trim()
     if (!searchTerm) {
+      setSearchType(searchTypeToUse)
       setSearchMessage('Enter a medicine or pharmacy name to search.')
       setSearchResults([])
       return
     }
 
+    setSearchType(searchTypeToUse)
     setIsSearching(true)
     setSearchMessage('')
     setSearchResults([])
     try {
       let results = []
-      if (searchType === 'medicines') {
+      if (searchTypeToUse === 'medicines') {
         results = await searchMedicines(searchTerm)
       }
-      if (searchType === 'pharmacies') {
+      if (searchTypeToUse === 'pharmacies') {
         results = await searchPharmacies(searchTerm)
       }
       setSearchResults(results)
@@ -464,6 +487,17 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     } finally {
       setIsSearching(false)
     }
+  }
+
+  // Submit the search form with its currently selected result type.
+  async function handleSearch(event) {
+    event.preventDefault()
+    await searchCatalogue(searchType, searchText)
+  }
+
+  // Re-run the current search for the category selected in the sticky result tabs.
+  async function searchWithCategory(searchTypeToUse) {
+    await searchCatalogue(searchTypeToUse, searchText)
   }
 
   // Look for medicines near the customer's saved Home coordinates.
@@ -519,7 +553,8 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
       quantityToAdd = 1
     }
 
-    setCartMessage('Saving your cart item...')
+    setCartMessageTone('info')
+    setCartMessage('Adding this item to your cart...')
     try {
       const savedItem = await addCustomerCartItem({
         medicineId: medicine.medicineId,
@@ -541,9 +576,10 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
         }
         return [...updatedItems, itemForPage]
       })
-      setCartMessage('Saved to your cart. Prices appear when checkout is connected.')
-      setActiveSection('cart')
+      setCartMessageTone('success')
+      setCartMessage('Added to your cart. Prices will be shown when you proceed to payment.')
     } catch (error) {
+      setCartMessageTone('error')
       setCartMessage(error.message)
     }
   }
@@ -573,8 +609,10 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
         }
         return item
       }))
+      setCartMessageTone('success')
       setCartMessage('Cart quantity saved.')
     } catch (error) {
+      setCartMessageTone('error')
       setCartMessage(error.message)
       const latestCart = await getCustomerCart().catch(() => [])
       setCartItems(addCartKeys(latestCart))
@@ -586,8 +624,10 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
     try {
       await removeCustomerCartItem(cartItem.inventoryId)
       setCartItems((currentItems) => currentItems.filter((item) => item.key !== cartItem.key))
+      setCartMessageTone('success')
       setCartMessage('Removed from your cart.')
     } catch (error) {
+      setCartMessageTone('error')
       setCartMessage(error.message)
     }
   }
@@ -791,8 +831,12 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
       </aside>
 
       <main className="customer-main">
-        <header className="customer-topbar">
+        <header className={customerTopbarClassName}>
           <p>{activeSectionLabel}</p>
+          <a className="customer-brand customer-topbar-brand" href="/" aria-label="MediFind home">
+            <img src="/medifind-mark.svg" alt="" width="32" height="32" />
+            <span>MediFind</span>
+          </a>
           <div className="customer-account-chip">
             <span className="customer-account-avatar" aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
             <span>{accountDisplayName}</span>
@@ -801,6 +845,18 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <button className="customer-signout-button" type="button" onClick={signOut} disabled={isSigningOut}>{signOutButtonLabel}</button>
           </div>
+          {cartMessage && activeSection !== 'cart' && (
+            <div className="customer-cart-feedback" data-tone={cartMessageTone} role="status">
+              <span>{cartMessage}</span>
+              <button
+                className="customer-cart-feedback-dismiss"
+                type="button"
+                onClick={() => setCartMessage('')}
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
         </header>
 
         <div className="customer-workspace">
@@ -811,60 +867,100 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
             <>
               {activeSection === 'overview' && (
                 <section className="customer-overview" aria-labelledby="customer-welcome-title">
-                  <p className="customer-greeting">Your care space</p>
-                  <h1 id="customer-welcome-title">Good to see you, {firstName}.</h1>
-                  <p className="customer-page-intro">Find a medicine, check local availability, and keep your care details together.</p>
+                  <div className="customer-overview-hero">
+                    <div className="customer-overview-hero-copy">
+                      <p className="customer-overview-kicker">MediFind care dashboard</p>
+                      <h1 id="customer-welcome-title">Good to see you, {firstName}.</h1>
+                      <p>Search trusted medicines and pharmacies around you.</p>
+                    </div>
 
-                  <DashboardSearchForm
-                    inputId="dashboard-search"
-                    searchType={searchType}
-                    searchText={searchText}
-                    isSearching={isSearching}
-                    onSearchTypeChange={changeSearchType}
-                    onSearchTextChange={setSearchText}
-                    onSubmit={handleSearch}
-                  />
+                    <DashboardSearchForm
+                      inputId="dashboard-search"
+                      searchType={searchType}
+                      searchText={searchText}
+                      isSearching={isSearching}
+                      onSearchTypeChange={changeSearchType}
+                      onSearchTextChange={setSearchText}
+                      onSubmit={handleSearch}
+                    />
+                  </div>
 
                   {searchMessage && <p className="customer-inline-message" role="status">{searchMessage}</p>}
-                  {searchResults.length > 0 && <DashboardSearchResults
+                  {(searchResults.length > 0 || isSearching || (searchMessage && searchText.trim())) && <DashboardSearchResults
                     searchType={searchType}
                     results={searchResults}
                     quantities={selectedQuantities}
                     onQuantityChange={updateSelectedQuantity}
                     onAddToCart={addMedicineToCart}
+                    onSearchTypeChange={searchWithCategory}
+                    isSearching={isSearching}
                   />}
 
-                  <div className="customer-overview-grid">
-                    <section className="customer-dashboard-panel customer-nearby-panel">
-                      <div className="customer-panel-heading">
-                        <div><h2>Near your Home location</h2><p>See verified pharmacies and available medicines nearby.</p></div>
-                        <button className="customer-text-button" type="button" onClick={loadNearbyMedicines} disabled={isLoadingNearby}>
-                          {nearbyButtonLabel}
-                        </button>
-                      </div>
-                      {nearbyMessage && <p className="customer-inline-message" role="status">{nearbyMessage}</p>}
-                      {nearbyPharmacies.length > 0 && <PharmacyResults pharmacies={nearbyPharmacies.slice(0, 3)} />}
-                      {nearbyMedicines.length > 0 && (
-                        <MedicineResults
-                          items={nearbyMedicines.slice(0, 3)}
-                          quantities={selectedQuantities}
-                          onQuantityChange={updateSelectedQuantity}
-                          onAddToCart={addMedicineToCart}
-                        />
-                      )}
-                      {nearbyMedicines.length === 0 && !nearbySearchComplete && <p className="customer-empty-state">Choose Find nearby to check stock around your saved Home location.</p>}
-                      {nearbyMedicines.length === 0 && nearbySearchComplete && !nearbyMessage && <p className="customer-empty-state">No medicines with available stock were found. The pharmacy list may still have nearby locations.</p>}
-                    </section>
-
-                    <aside className="customer-next-step">
-                      <p className="customer-greeting">Next step</p>
-                      <h2>Keep your prescriptions ready.</h2>
-                      <p>Upload a prescription for review when that service is connected.</p>
-                      <button className="customer-outline-button" type="button" onClick={() => showSection('prescriptions')}>
-                        View prescriptions
-                      </button>
-                    </aside>
+                  <div className="customer-overview-shortcuts" aria-label="Care shortcuts">
+                    <button className="customer-overview-shortcut" type="button" onClick={() => showSection('discover')}>
+                      <span className="customer-overview-shortcut-icon"><CustomerSectionIcon name="search" /></span>
+                      <span><strong>Find medicine</strong><small>Search by name or ingredient</small></span>
+                      <span className="customer-overview-shortcut-arrow" aria-hidden="true" />
+                    </button>
+                    <button className="customer-overview-shortcut" type="button" onClick={() => showSection('prescriptions')}>
+                      <span className="customer-overview-shortcut-icon"><CustomerSectionIcon name="prescription" /></span>
+                      <span><strong>Prescriptions</strong><small>Review your prescription details</small></span>
+                      <span className="customer-overview-shortcut-arrow" aria-hidden="true" />
+                    </button>
+                    <button className="customer-overview-shortcut" type="button" onClick={() => showSection('reminders')}>
+                      <span className="customer-overview-shortcut-icon"><CustomerSectionIcon name="reminders" /></span>
+                      <span><strong>Reminders</strong><small>Manage your medicine schedule</small></span>
+                      <span className="customer-overview-shortcut-arrow" aria-hidden="true" />
+                    </button>
                   </div>
+
+                  <section className="customer-nearby-section" aria-labelledby="nearby-section-title">
+                    <header className="customer-nearby-heading">
+                      <div>
+                        <p className="customer-nearby-kicker">Around your saved location</p>
+                        <h2 id="nearby-section-title">Nearby pharmacies and stock</h2>
+                        <p>Check verified pharmacies and available medicines close to home.</p>
+                      </div>
+                      <button className="customer-primary-button" type="button" onClick={loadNearbyMedicines} disabled={isLoadingNearby}>
+                        {nearbyButtonLabel}
+                      </button>
+                    </header>
+                    {nearbyMessage && <p className="customer-inline-message" role="status">{nearbyMessage}</p>}
+                    <div className="customer-nearby-results">
+                      <SearchCategoryTabs
+                        selectedType={nearbyCategory}
+                        onSelect={setNearbyCategory}
+                        medicineCount={nearbyMedicines.length}
+                        pharmacyCount={nearbyPharmacies.length}
+                        isBusy={isLoadingNearby}
+                      />
+                      <div className="customer-nearby-results-grid">
+                        {nearbyCategory === 'pharmacies' && (
+                          <section className="customer-nearby-column" aria-label="Nearby pharmacies">
+                            {nearbyPharmacies.length > 0 && <PharmacyResults pharmacies={nearbyPharmacies} />}
+                            {nearbyPharmacies.length === 0 && isLoadingNearby && <p className="customer-nearby-empty">Looking for nearby pharmacies...</p>}
+                            {nearbyPharmacies.length === 0 && !isLoadingNearby && nearbySearchComplete && <p className="customer-nearby-empty">No pharmacy results are available for this search.</p>}
+                            {nearbyPharmacies.length === 0 && !isLoadingNearby && !nearbySearchComplete && <p className="customer-nearby-empty">Choose Find nearby to see verified pharmacy locations.</p>}
+                          </section>
+                        )}
+                        {nearbyCategory === 'medicines' && (
+                          <section className="customer-nearby-column" aria-label="Nearby medicines">
+                            {nearbyMedicines.length > 0 && (
+                              <MedicineResults
+                                items={nearbyMedicines}
+                                quantities={selectedQuantities}
+                                onQuantityChange={updateSelectedQuantity}
+                                onAddToCart={addMedicineToCart}
+                              />
+                            )}
+                            {nearbyMedicines.length === 0 && isLoadingNearby && <p className="customer-nearby-empty">Checking nearby medicine stock...</p>}
+                            {nearbyMedicines.length === 0 && !isLoadingNearby && nearbySearchComplete && <p className="customer-nearby-empty">No medicine results are available for this search.</p>}
+                            {nearbyMedicines.length === 0 && !isLoadingNearby && !nearbySearchComplete && <p className="customer-nearby-empty">Available stock will appear here after you search nearby.</p>}
+                          </section>
+                        )}
+                      </div>
+                    </div>
+                  </section>
                 </section>
               )}
 
@@ -885,12 +981,14 @@ export default function CustomerDashboardPage({ theme, onToggleTheme }) {
                     onSubmit={handleSearch}
                   />
                   {searchMessage && <p className="customer-inline-message" role="status">{searchMessage}</p>}
-                  {searchResults.length > 0 && <DashboardSearchResults
+                  {(searchResults.length > 0 || isSearching || (searchMessage && searchText.trim())) && <DashboardSearchResults
                     searchType={searchType}
                     results={searchResults}
                     quantities={selectedQuantities}
                     onQuantityChange={updateSelectedQuantity}
                     onAddToCart={addMedicineToCart}
+                    onSearchTypeChange={searchWithCategory}
+                    isSearching={isSearching}
                   />}
                 </section>
               )}

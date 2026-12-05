@@ -405,18 +405,9 @@ h1 {
 }
 
 /* ---------- 7. Search results and lists ---------- */
-.search-results-panel,
-.nearby-medicine-panel,
-.nearby-directory,
 .nearby-map-preview {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
-}
-
-.search-results-panel,
-.nearby-directory,
-.nearby-medicine-panel {
-  overflow: hidden;
 }
 
 /* New result rows slide in, one after another, each time a search finishes. */
@@ -424,7 +415,7 @@ h1 {
 .pharmacy-list-row {
   position: relative;
   animation: fade-up 500ms var(--ease-out) backwards;
-  transition: background-color 200ms ease, transform 250ms var(--ease-out);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .medicine-list-row:nth-child(2),
@@ -438,7 +429,9 @@ h1 {
 
 .medicine-list-row:hover,
 .pharmacy-list-row:hover {
-  background: var(--color-surface-muted);
+  border-color: var(--color-green);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px rgb(24 32 25 / 9%);
 }
 
 .search-results-count,

@@ -1,0 +1,130 @@
+{
+  "title": "MediFind homepage and public search",
+  "subtitle": "How guests search medicines and pharmacies, find nearby results, choose quantities, and navigate.",
+  "overview": "The landing page lets guests search medicine and verified pharmacy listings before signing in. Medicine prices stay hidden until checkout. Guests may allow a one-time current-location search; signed-in customers use their saved Home location. The map illustration is a static mockup, while each pharmacy Navigate link opens Google Maps directions.",
+  "sections": [
+    {
+      "heading": "Search for a medicine or pharmacy",
+      "paragraphs": [
+        "Choose Medicines or Pharmacies, enter a name, and press Search. The page keeps the typed words and selected category in React state, which is the page?s temporary memory while it is open.",
+        "LandingPage.jsx sends the search to the matching helper in api.js: searchMedicines or searchPharmacies. These helpers send a GET request to the Spring Boot server. GET means the browser is asking the server to return information. The Java CatalogController reads the URL, searches PostgreSQL, and returns matching rows as JSON. JSON is a text format that carries named values, such as a medicine name and its stock amount.",
+        "The page shows the returned items in individual cards arranged in a responsive grid. Medicine cards include the name, strength, pharmacy, address, stock count, prescription label when needed, quantity selector, Navigate action, and Add to cart button. Pharmacy cards show the pharmacy name, address, open status, and Navigate action. Each card represents one medicine at one pharmacy or one pharmacy listing."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Nearby pharmacies and medicines",
+      "paragraphs": [
+        "When a signed-in customer uses Find nearby, the page searches from the Home location saved on their account. A guest can allow the browser to share the device?s current location for a one-time nearby search. If location permission is declined, name search remains available.",
+        "The page calls findNearbyPharmacies and findNearbyMedicines in api.js. The Java catalogue controller uses PostGIS, PostgreSQL?s location extension, to find nearby listings. If the 5 km area has no result for a category, the search can look farther, up to 25 km. The page keeps medicines and pharmacies in separate grids and shows a message when it expanded the search area.",
+        "The Medicines and Pharmacies buttons remain available near the result lists, so a visitor can jump to the other list without scrolling back to the search form."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Add to cart and prices",
+      "paragraphs": [
+        "The quantity selector starts at one and limits the chosen amount to the stock count returned for that pharmacy. The public landing page?s Add to cart button currently shows a notice; it does not save a cart item. The signed-in dashboard has the connected cart workflow.",
+        "Medicine prices are not included in public search results or shown on the cart page. The team decided that customers see prices when they proceed to payment. Checkout and Paystack payment are not connected yet."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Directions and the map preview",
+      "paragraphs": [
+        "A Navigate link uses the pharmacy latitude and longitude to open Google Maps with that pharmacy as the destination. The dashboard can also supply the device?s current location as the route starting point when available.",
+        "The map illustration on the homepage is a static mockup. It does not display real pharmacy pins or the customer?s location. Use a pharmacy card?s Navigate link to open actual directions."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Files that work together",
+      "paragraphs": [
+        "frontend/src/pages/LandingPage.jsx draws the landing page, keeps search and nearby results in page state, and handles the form and result actions.",
+        "frontend/src/components/SearchCategoryTabs.jsx draws the reusable Medicines and Pharmacies category buttons.",
+        "frontend/src/api.js contains the browser request helpers and Google Maps directions URL helper.",
+        "frontend/src/style.css defines the responsive search grids, result cards, and light and dark themes. frontend/src/polish.css adds the shared visual finishing styles.",
+        "backend/src/main/java/com/medifind/catalog/CatalogController.java receives catalogue requests and queries PostgreSQL, including nearby searches that use PostGIS."
+      ],
+      "bullets": []
+    }
+  ],
+  "summary_table": {
+    "headers": [
+      "Page area",
+      "What it does",
+      "Backend source"
+    ],
+    "rows": [
+      [
+        "Medicine search",
+        "Shows name, strength, pharmacy, stock, quantity and cart action.",
+        "CatalogController medicine route and stock tables."
+      ],
+      [
+        "Pharmacy search",
+        "Shows verified pharmacy name, address and open status.",
+        "CatalogController pharmacy route."
+      ],
+      [
+        "Nearby results",
+        "Finds pharmacy/medicine listings around a map point.",
+        "PostGIS queries in CatalogController."
+      ],
+      [
+        "Navigate",
+        "Opens directions to the selected pharmacy.",
+        "Coordinates from Java; URL helper in api.js."
+      ]
+    ]
+  },
+  "flow": [
+    "Choose Medicines or Pharmacies, enter a search word, and press Search.",
+    "LandingPage.jsx calls searchMedicines or searchPharmacies in api.js.",
+    "api.js sends a GET request to the matching Java catalogue route.",
+    "CatalogController queries PostgreSQL and returns matching rows as JSON.",
+    "React draws one card per medicine-at-a-pharmacy listing or per pharmacy."
+  ],
+  "glossary": [
+    [
+      "Guest",
+      "A visitor who has not signed in."
+    ],
+    [
+      "GET",
+      "An HTTP request asking the server to return information."
+    ],
+    [
+      "Controller",
+      "A Java class Spring calls for matching request URLs."
+    ],
+    [
+      "JSON",
+      "A named-value text format used for server responses."
+    ],
+    [
+      "Stock batch",
+      "A recorded medicine quantity with an expiry date."
+    ],
+    [
+      "PostGIS",
+      "The PostgreSQL extension used for nearby map searches."
+    ],
+    [
+      "Latitude",
+      "The north/south part of a map coordinate."
+    ],
+    [
+      "Longitude",
+      "The east/west part of a map coordinate."
+    ],
+    [
+      "Quantity selector",
+      "A control to choose units, limited by displayed stock."
+    ],
+    [
+      "Navigate",
+      "A link that opens Google Maps with the pharmacy as destination."
+    ]
+  ]
+}

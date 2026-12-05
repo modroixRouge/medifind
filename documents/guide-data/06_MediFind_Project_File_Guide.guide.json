@@ -1,0 +1,130 @@
+{
+  "title": "MediFind project file guide",
+  "subtitle": "A beginner map of the folders that work together in the PWA, Java API, and PostgreSQL database.",
+  "overview": "React displays the pages, Java Spring Boot receives and handles requests, and PostgreSQL keeps saved information. This guide maps the main project folders and follows a typical request across them.",
+  "sections": [
+    {
+      "heading": "The three main parts",
+      "paragraphs": [
+        "Frontend means the React pages and controls people use in a browser. Backend means the Java server that receives page requests and works with stored data. Database means the PostgreSQL tables that keep information after the browser page closes."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Important folders",
+      "paragraphs": [
+        "frontend/src/pages/ contains the public landing page, sign-in and registration pages, and the customer dashboard.",
+        "frontend/src/components/ contains reusable interface parts, including the shared Medicines and Pharmacies search buttons.",
+        "frontend/src/api.js contains the browser helper functions that send requests to Spring Boot and build Google Maps directions links.",
+        "backend/src/main/java/com/medifind/ contains the Spring Boot application, security setup, sign-in and registration routes, catalogue routes, and customer routes.",
+        "backend/src/main/resources/db/migration/ contains numbered SQL files that Flyway applies to update PostgreSQL.",
+        "documents/ contains project guides, reference diagrams, guidegen.py, and the editable JSON used to build PDFs."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Customer dashboard files",
+      "paragraphs": [
+        "CustomerDashboardPage.jsx draws the dashboard, remembers temporary form and search values, and connects buttons to page actions.",
+        "SearchCategoryTabs.jsx draws the shared medicine/pharmacy category switch used by the dashboard and public landing page.",
+        "api.js sends each request with the required URL, method, data, and session/CSRF information.",
+        "CustomerCartController.java lists and changes the signed-in customer?s cart. It checks the customer and stock before saving a change.",
+        "CustomerReminderController.java saves and lists reminders that have a start date, optional end date, and one or more daily times.",
+        "CustomerReminderNotificationScheduler.java checks due reminder times using Ghana time and creates in-app notifications. CustomerNotificationController.java lists those notifications and marks them as read.",
+        "CustomerHistoryController.java reads order and prescription status. Checkout, Paystack payment, prescription file upload, delivery tracking, and handover OTP are not connected yet."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Database changes",
+      "paragraphs": [
+        "V1 creates the initial tables. Later V-numbered files add changes in order. Flyway records which migrations already ran, so do not edit a migration that has been applied; create a new numbered migration for a future database change.",
+        "V6 stores multiple daily reminder times in a separate linked table. V7 creates the private in-app notification table and prevents duplicate reminder notices for the same scheduled time and date."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PDF guide files",
+      "paragraphs": [
+        "guidegen.py is the shared tool used to build both line-by-line source guides and narrative guides. The editable JSON files are in documents/backend/guide-data/ and documents/guide-data/. documents/backend/README.md gives the backend guide reading order."
+      ],
+      "bullets": []
+    }
+  ],
+  "summary_table": {
+    "headers": [
+      "Part",
+      "Main file/folder",
+      "Purpose"
+    ],
+    "rows": [
+      [
+        "React pages",
+        "frontend/src/pages/",
+        "Landing, sign-in, registration, and dashboard screens."
+      ],
+      [
+        "Shared UI",
+        "frontend/src/components/",
+        "Reusable controls such as medicine/pharmacy tabs."
+      ],
+      [
+        "Request helpers",
+        "frontend/src/api.js",
+        "Send browser requests and build directions URLs."
+      ],
+      [
+        "Java API",
+        "backend/src/main/java/com/medifind/",
+        "Map URLs to Java methods and handle data access."
+      ],
+      [
+        "Database updates",
+        "backend/src/main/resources/db/migration/",
+        "Numbered SQL changes applied by Flyway."
+      ],
+      [
+        "PDF sources",
+        "documents/guide-data/ and documents/backend/guide-data/",
+        "Editable JSON content used by guidegen.py."
+      ]
+    ]
+  },
+  "flow": [
+    "A user clicks a control rendered by a React page.",
+    "React calls a matching helper in api.js.",
+    "The helper sends a request to a Java controller route.",
+    "Java validates it and reads or updates PostgreSQL when needed.",
+    "The Java response returns to React and updates the screen."
+  ],
+  "glossary": [
+    [
+      "Component",
+      "A reusable React piece of a page."
+    ],
+    [
+      "API helper",
+      "A JavaScript function that sends requests to Java."
+    ],
+    [
+      "Controller",
+      "A Java class that handles a set of request URLs."
+    ],
+    [
+      "Migration",
+      "A numbered SQL file Flyway applies to the database."
+    ],
+    [
+      "PWA",
+      "A web app designed to install and behave like an application."
+    ],
+    [
+      "PostGIS",
+      "The PostgreSQL extension used for location features."
+    ],
+    [
+      "JSON guide source",
+      "The editable text guidegen uses to build a PDF."
+    ]
+  ]
+}

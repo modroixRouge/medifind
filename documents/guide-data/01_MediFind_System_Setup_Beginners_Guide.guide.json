@@ -1,0 +1,233 @@
+{
+  "title": "MediFind system setup for beginners",
+  "subtitle": "Install the tools, configure private settings, and run the React PWA and Java API on Windows.",
+  "overview": "This guide helps a new teammate install the software needed to run MediFind on Windows. The React website and Java server run on the teammate?s computer; PostgreSQL with PostGIS is hosted by the team in Supabase, so this project does not need a second local database server. Read the steps in order and keep personal database credentials private.",
+  "sections": [
+    {
+      "heading": "A STEP-BY-STEP STARTER FOR NEW TEAMMATES",
+      "paragraphs": [
+        "MediFind Install it. Run it. Understand it. Windows + PowerShell setup guide React PWA  |  Spring Boot API  |  Supabase PostgreSQL"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What you will do",
+      "paragraphs": [
+        "Install the tools, connect your own private settings to the team's Supabase database, start Java and React, and check that the app is responding. No local PostgreSQL server is needed for this repository. The database is hosted in Supabase; Java and React run on your computer. For Windows 10/11 and the MediFind repository as it exists today. Windows setup guide | Official links checked 22 Nov 2026 1"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "1. What you need",
+      "paragraphs": [
+        "The repository already contains the application code. Install tools on your computer, not inside the repository. Required tools Visual Studio Code Code editor. Install it once on Windows; open the medifind repository folder in it. Java JDK 25 Java compiler and runtime required by backend/pom.xml. Install the JDK, not only a JRE. Apache Maven 3.9+ Build tool that reads backend/pom.xml and downloads Java dependencies. Node.js 24 LTS Runs the React/Vite development server. npm is included with Node.js. Supabase project The team's hosted PostgreSQL database. Use the group's project access and connection details."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Where each thing lives",
+      "paragraphs": [
+        "Windows Program Files JDK installed by the Temurin MSI, for example C:\\Program Files\\Eclipse Adoptium\\... C:\\Tools A simple place for the unpacked Maven folder, outside the source code. Repository frontend folder npm downloads React/Vite packages into frontend\\node_modules. Your user profile .m2 Maven downloads Java packages into its cache automatically. Supabase cloud PostgreSQL and PostGIS; you do not install a second local database for this setup. Do not install PostgreSQL/PostGIS locally This project connects its Spring Boot backend to Supabase PostgreSQL. A local database program is optional for database administration, not required to run the app. Optional tools",
+        "your computer, you can skip this step.",
+        "enough to open the files. Windows setup guide | Official links checked 22 Nov 2026 2"
+      ],
+      "bullets": [
+        "Git for Windows is needed if you are cloning the repository. If the medifind folder is already on",
+        "The VS Code Extension Pack for Java adds Java help, debugging, and Maven controls. VS Code itself is"
+      ]
+    },
+    {
+      "heading": "2. Install Java and Maven",
+      "paragraphs": [
+        "The backend's pom.xml targets Java 25. Maven itself does not include Java. Install Java 25 (JDK)",
+        "Files\\Eclipse Adoptium is fine.",
+        "installation.",
+        "java -version javac -version Both commands should show version 25. javac is the Java compiler, which is why a JDK is needed. Install Apache Maven",
+        "archive.",
+        "maven-3.10.1.",
+        "MAVEN_HOME with the Maven folder path.",
+        "dialogs.",
+        "mvn -version If mvn is not recognized Check that Path ends with the Maven bin folder. Close every old terminal and open a new one. VS Code terminals do not refresh their Path while they stay open. Windows setup guide | Official links checked 22 Nov 2026 3"
+      ],
+      "bullets": [
+        "Open adoptium.net/temurin/releases/ and choose Version 25, JDK, Windows, x64, and the MSI package.",
+        "Open the downloaded .msi file and follow the installer. The default location under C:\\Program",
+        "On Custom Setup, keep the PATH option selected. Also enable the option to set JAVA_HOME. Finish the",
+        "Close and reopen PowerShell or VS Code so it reads the new Windows environment settings.",
+        "Open maven.apache.org/download.cgi and download the Binary zip archive. Do not choose a source-code",
+        "Create C:\\Tools, then extract the zip there. You should get a folder similar to C:\\Tools\\apache-",
+        "In Windows Search, open 'Edit environment variables for your account'. Under User variables, create",
+        "Select the user Path variable, choose Edit, choose New, and add %MAVEN_HOME%\\bin. Save all the",
+        "Open a new PowerShell window and check Maven. Its output should also show Java version 25."
+      ]
+    },
+    {
+      "heading": "3. Install Node.js and open the code",
+      "paragraphs": [
+        "The frontend uses React and Vite. npm installs the packages listed by the project. Install Node.js 24 LTS",
+        "Node.js 24 LTS.",
+        "node --version npm --version This repository uses Vite 8, which needs a supported Node version (20.19+ or 22.12+). Node 24 LTS meets that requirement. Open the repository in VS Code",
+        "frontend, backend, and database folders.",
+        "(optional but helpful).",
+        "another for React. Install frontend packages once",
+        "you saved the repository. cd \"C:\\YOUR-USER\\medifind\\frontend\" npm.cmd install npm.cmd install reads package-lock.json and installs the exact project dependencies into frontend\\node_modules. It may take a few minutes the first time and needs internet access. Why npm.cmd? PowerShell may block the npm.ps1 script on some computers. npm.cmd runs npm through its Windows command file and avoids that policy message. Windows setup guide | Official links checked 22 Nov 2026 4"
+      ],
+      "bullets": [
+        "Go to nodejs.org/en/download/ and choose the Windows Installer (MSI) for your computer, preferably",
+        "Run the installer and keep the normal defaults. This adds node and npm to Path.",
+        "Close and reopen PowerShell or VS Code, then check the installed commands.",
+        "In VS Code choose File > Open Folder, then choose the top-level medifind folder. It contains",
+        "For Java help, press Ctrl+Shift+X, search for 'Extension Pack for Java' by Microsoft, and install it",
+        "Open Terminal > New Terminal. A terminal runs commands; you will use one terminal for Java and",
+        "In the first terminal, change into the frontend folder. Replace C:\\YOUR-USER with the folder where"
+      ]
+    },
+    {
+      "heading": "4. Connect to the team's Supabase database",
+      "paragraphs": [
+        "PostgreSQL is hosted online. Each developer keeps their database password in a private local file. Copy the JDBC Session pooler URL",
+        "suitable for IPv4 networks.",
+        "name.",
+        "or spaces, URL-encode those characters. Create your private backend .env file",
+        "file. cd \"C:\\YOUR-USER\\medifind\\backend\" Copy-Item .env.example .env",
+        "sslmode=require at the end. SUPABASE_DB_URL=jdbc:postgresql://POOLER-HOST:5432/postgres?user=POOLER- USERNAME&password=YOUR-URL-ENCODED-PASSWORD&sslmode=require",
+        "safe template. PostGIS and first database startup The V1 Flyway migration creates MediFind's tables and asks PostgreSQL to enable PostGIS in the extensions schema. Supabase users can check Database > Extensions and enable postgis there if the migration reports that it is unavailable. Use the group's existing project carefully If the team already ran Flyway V1 on its shared database, do not delete tables or edit that migration. Flyway records which migrations have run and normally does not run V1 a second time. Windows setup guide | Official links checked 22 Nov 2026 5"
+      ],
+      "bullets": [
+        "Sign in to the team's Supabase project. At the top of its dashboard, click Connect.",
+        "Choose Session pooler, then copy the JDBC connection string. Session mode uses port 5432 and is",
+        "Use the host and username copied from Supabase exactly. Do not guess the pooler host from the region",
+        "Replace the password placeholder with the database password. If it contains characters like &, #, ?,",
+        "Open a new terminal and move into the backend folder, then copy the example file to a private .env",
+        "Open backend\\.env in VS Code. Replace the example SUPABASE_DB_URL with the full JDBC URL, keeping",
+        "Save the file. Never commit or send the real .env file. The repository ignores it; .env.example is a"
+      ]
+    },
+    {
+      "heading": "5. Start the backend and frontend",
+      "paragraphs": [
+        "Keep both development servers running in two separate VS Code terminals. Terminal 1: start Spring Boot cd \"C:\\YOUR-USER\\medifind\\backend\" mvn spring-boot:run",
+        "while you work.",
+        "migrations during startup.",
+        "the final BUILD or startup failure message. Check backend and database connection Open these addresses in a browser. The first checks that Java is running; the second also tries a small PostgreSQL query. http://localhost:8080/api/health http://localhost:8080/api/health/database Terminal 2: start React cd \"C:\\YOUR-USER\\medifind\\frontend\" npm.cmd run dev",
+        "API server or local database. Stop either server Click inside its terminal and press Ctrl+C. To run it again, enter the same command. If you change Java controller code, restart the backend to load the new routes. Windows setup guide | Official links checked 22 Nov 2026 6"
+      ],
+      "bullets": [
+        "The first startup can take longer because Maven downloads Java libraries. Keep the terminal open",
+        "The backend normally listens at http://localhost:8080. Flyway checks and applies pending database",
+        "Wait until the terminal says the application started. If it fails, read the first useful error above",
+        "Open the local address Vite prints, normally http://localhost:5173.",
+        "React sends API requests to http://localhost:8080 by default. You do not need to install a separate"
+      ]
+    },
+    {
+      "heading": "6. What should work, and common problems",
+      "paragraphs": [
+        "Some features need real database rows or are deliberately not finished yet. Check the homepage Homepage opens Visit http://localhost:5173 after starting the Vite server. Guest search Search reads medicine and verified pharmacy rows through the Java API. Nearby search Choose Use my location and allow the browser prompt. Search begins at 5 km and can expand to 25 km. Map mockup The window below nearby cards is only a drawing; its pins and route are not real. Sign in / Register / Order These buttons show an explanation. Account pages and actual orders have not been implemented yet. Troubleshooting mvn is not recognized Install Maven, add its bin folder to your user Path, and reopen the terminal. Java is the wrong version Check java -version and mvn -version. Install JDK 25 and reopen VS Code. npm.ps1 is blocked Use npm.cmd, for example npm.cmd install and npm.cmd run dev. Database connection fails Check backend\\.env, the exact Supabase Session pooler host/user/password, port 5432, and sslmode=require. Nearby API returns 404 The backend may be an old process. Press Ctrl+C in its terminal and run mvn spring-boot:run again. Search returns no results An empty list can mean the API worked but the database has no matching verified pharmacy or in-stock medicine yet. Browser refuses location Allow location for localhost. Location search needs browser permission; text search does not. If you need help Copy the exact first error from the terminal and tell your teammate which command you ran. Do not include your .env file, database password, or private connection string. Windows setup guide | Official links checked 22 Nov 2026 7"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "7. Official download and reference links",
+      "paragraphs": [
+        "These are the official sources used for the setup instructions. Versions were checked 22 Nov 2026. Download pages Java 25 (Eclipse Temurin) https://adoptium.net/temurin/releases/ Temurin Windows MSI steps https://adoptium.net/installation/windows Apache Maven downloads https://maven.apache.org/download.cgi Apache Maven install guide https://maven.apache.org/install.html Node.js Windows installer https://nodejs.org/en/download/ VS Code download https://code.visualstudio.com/download Git for Windows (optional) https://git-scm.com/install/windows Project and service references Vite Node version needs https://vite.dev/guide/ VS Code Java extensions https://code.visualstudio.com/docs/java/extensions Supabase PostgreSQL connection https://supabase.com/docs/guides/database/connecting-to- postgres Supabase PostGIS setup https://supabase.com/docs/guides/database/extensions/postgis"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Before you start coding",
+      "paragraphs": [
+        "PowerShell terminal.",
+        "Repository guide The README.md at the repository root has the same basic run commands and explains the Flyway database migration files. Windows setup guide | Official links checked 22 Nov 2026 8"
+      ],
+      "bullets": [
+        "Run java -version, javac -version, mvn -version, node --version, and npm --version in a new",
+        "Make sure backend\\.env has your own private connection URL and is not being shared.",
+        "Keep one terminal running mvn spring-boot:run and another running npm.cmd run dev."
+      ]
+    }
+  ],
+  "summary_table": {
+    "headers": [
+      "Tool or service",
+      "What it does in this project",
+      "Where it runs or is installed"
+    ],
+    "rows": [
+      [
+        "Visual Studio Code",
+        "Edits the MediFind source files.",
+        "Installed on Windows; open the repository folder."
+      ],
+      [
+        "Java JDK 25",
+        "Compiles and runs the Spring Boot backend.",
+        "Installed on Windows."
+      ],
+      [
+        "Apache Maven 3.9 or newer",
+        "Reads backend/pom.xml, downloads Java libraries, and runs the backend.",
+        "Installed outside the repository; available in PowerShell PATH."
+      ],
+      [
+        "Node.js 24 LTS and npm",
+        "Runs the React/Vite development server and installs frontend packages.",
+        "Installed on Windows; packages are stored under frontend/node_modules."
+      ],
+      [
+        "Supabase PostgreSQL",
+        "Hosts the shared database and PostGIS extension.",
+        "Hosted online; use the group?s private project credentials."
+      ]
+    ]
+  },
+  "flow": [
+    "Open the repository in VS Code and read the setup steps.",
+    "Install Java 25, Maven 3.9+, and Node.js 24 LTS, then check each in a new PowerShell terminal.",
+    "Create your own private backend/.env using backend/.env.example as the safe template.",
+    "Start Spring Boot from the backend folder; it connects to Supabase and Flyway applies pending migrations.",
+    "Start React from the frontend folder and open the local development URL."
+  ],
+  "glossary": [
+    [
+      "Repository",
+      "The project folder containing frontend, backend, database, and documents."
+    ],
+    [
+      "JDK",
+      "Java Development Kit; it includes tools to compile and run Java code."
+    ],
+    [
+      "Maven",
+      "The build tool that reads pom.xml, downloads libraries, and starts Spring Boot."
+    ],
+    [
+      "Node.js",
+      "The runtime needed by npm and the React development server."
+    ],
+    [
+      "npm",
+      "The package manager included with Node.js."
+    ],
+    [
+      "Environment file",
+      "A private local settings file, including the database connection URL."
+    ],
+    [
+      "Supabase",
+      "The hosted PostgreSQL service used by the team."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL migrations at backend startup."
+    ],
+    [
+      "Port",
+      "A numbered connection point programs use, such as 8080 for Java."
+    ],
+    [
+      "Terminal",
+      "A text window where commands run."
+    ]
+  ]
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ThemeToggle from '../components/ThemeToggle.jsx'
+import SearchCategoryTabs from '../components/SearchCategoryTabs.jsx'
 import {
   findNearbyMedicines,
   findNearbyPharmacies,
@@ -190,6 +191,7 @@ function LandingPage({ theme, onToggleTheme }) {
   const [accountLoaded, setAccountLoaded] = useState(false)
   const [nearbyPharmacies, setNearbyPharmacies] = useState([])
   const [nearbyMedicines, setNearbyMedicines] = useState([])
+  const [nearbyCategory, setNearbyCategory] = useState('medicines')
   const [selectedQuantities, setSelectedQuantities] = useState({})
   const [nearbyStatus, setNearbyStatus] = useState('idle')
   const [nearbyMessage, setNearbyMessage] = useState('')
@@ -253,23 +255,25 @@ function LandingPage({ theme, onToggleTheme }) {
     return () => window.removeEventListener('keydown', closeMenuOnEscape)
   }, [isMobileMenuOpen])
 
-  // Sends the current medicine or pharmacy search to the API.
-  async function handleSearch(event) {
-    event.preventDefault()
-    const searchTerm = searchQuery.trim()
+  // Sends the chosen medicine or pharmacy search to the public catalogue API.
+  async function searchCatalogue(searchTypeToUse, searchTextToUse) {
+    const searchTerm = searchTextToUse.trim()
 
     if (!searchTerm) {
+      setSearchType(searchTypeToUse)
       setSearchResults([])
       setSearchMessage('Enter a medicine or pharmacy name to search.')
       return
     }
 
+    setSearchType(searchTypeToUse)
     setIsSearching(true)
     setSearchMessage('')
+    setSearchResults([])
 
     try {
       let results
-      if (searchType === 'medicines') {
+      if (searchTypeToUse === 'medicines') {
         results = await searchMedicines(searchTerm)
       } else {
         results = await searchPharmacies(searchTerm)
@@ -289,11 +293,36 @@ function LandingPage({ theme, onToggleTheme }) {
     }
   }
 
+  // Submits the search form using its currently selected category.
+  async function handleSearch(event) {
+    event.preventDefault()
+    await searchCatalogue(searchType, searchQuery)
+  }
+
+  // Repeats the current search in the category selected from the results.
+  async function searchWithCategory(nextType) {
+    await searchCatalogue(nextType, searchQuery)
+  }
+
   // Switches the search form between medicines and pharmacies.
   function changeSearchType(nextType) {
     setSearchType(nextType)
     setSearchResults([])
     setSearchMessage('')
+  }
+
+  // Scroll directly to a nearby result category from its sticky shortcut.
+  function goToNearbyCategory(nextType) {
+    setNearbyCategory(nextType)
+    let headingId = 'nearby-pharmacies-title'
+    if (nextType === 'medicines') {
+      headingId = 'nearby-medicines-title'
+    }
+
+    const categoryHeading = document.getElementById(headingId)
+    if (categoryHeading) {
+      categoryHeading.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   // Loads nearby pharmacies and medicines for the supplied map coordinates.
@@ -531,7 +560,7 @@ function LandingPage({ theme, onToggleTheme }) {
           </div>
         </section>
 
-        {(searchMessage || searchResults.length > 0) && (
+        {(searchMessage || searchResults.length > 0 || isSearching) && (
           <section className="search-results-section" aria-labelledby="search-results-title" aria-live="polite">
             <div className="content-width">
               <div className="search-results-heading">
@@ -543,7 +572,15 @@ function LandingPage({ theme, onToggleTheme }) {
                   <span className="search-results-count">{searchResults.length} found</span>
                 )}
               </div>
+              {(searchResults.length > 0 || isSearching || (searchMessage && searchQuery.trim())) && (
+                <SearchCategoryTabs
+                  selectedType={searchType}
+                  onSelect={searchWithCategory}
+                  isBusy={isSearching}
+                />
+              )}
               {searchMessage && <p className="search-feedback" role="status">{searchMessage}</p>}
+              {isSearching && <p className="search-feedback" role="status">Searching the selected catalogue...</p>}
 
               {searchType === 'medicines' && searchResults.length > 0 && (
                 <div className="search-results-panel">
@@ -652,7 +689,14 @@ function LandingPage({ theme, onToggleTheme }) {
             {nearbyMessage && <p className="nearby-feedback" role="status">{nearbyMessage}</p>}
 
             {nearbyStatus === 'success' && (
-              <div className="nearby-results-layout">
+              <div className="nearby-results-container">
+                <SearchCategoryTabs
+                  selectedType={nearbyCategory}
+                  onSelect={goToNearbyCategory}
+                  medicineCount={nearbyMedicines.length}
+                  pharmacyCount={nearbyPharmacies.length}
+                />
+                <div className="nearby-results-layout">
                 <section className="nearby-directory" aria-labelledby="nearby-pharmacies-title">
                   <header className="nearby-list-heading">
                     <div>
@@ -751,6 +795,7 @@ function LandingPage({ theme, onToggleTheme }) {
                     </div>
                   )}
                 </section>
+                </div>
               </div>
             )}
 

@@ -1,0 +1,453 @@
+{
+  "title": "MediFind database schema guide",
+  "subtitle": "A beginner-friendly map of the 30 PostgreSQL tables, their connections, and how Flyway updates them.",
+  "overview": "The database is a set of PostgreSQL tables, like separate spreadsheet tabs, that store related parts of MediFind. The current reference schema has 30 tables covering accounts, pharmacies, medicines, stock, carts, orders, payments, deliveries, reminders, support, and audit records. Id values connect rows; PostGIS stores map points for pharmacies, customer addresses, and riders.",
+  "sections": [
+    {
+      "heading": "MEDIFIND  /  TEAM LEARNING GUIDE",
+      "paragraphs": [
+        "Understanding the database schema A friendly guide for first-time database learners"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What is inside",
+      "paragraphs": [
+        "Based on the current V1 Flyway migration in this repository. Plain language first. SQL names are kept as they appear in the code."
+      ],
+      "bullets": [
+        "How tables, IDs, and relationships work",
+        "What MediFind stores in its 30 tables",
+        "How pharmacy, prescription, order, and delivery data connect",
+        "How map locations and Flyway migrations fit in"
+      ]
+    },
+    {
+      "heading": "START HERE",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 2 Start with the big idea A database is a set of connected tables. Each table keeps one kind of information. Think of a table like a spreadsheet tab. Each row is one thing, and each column is one detail about that thing. For example, one row in users is one sign-in account; its columns store that account's email, phone, and password hash. Table A named collection of similar records. MediFind has tables for users, pharmacies, medicines, orders, payments, and more. Useful fields: users, pharmacy, medicine, orders Row One saved record in a table. One row in pharmacy could represent one pharmacy branch. Useful fields: A particular row has one id value Column One kind of detail stored for each row. The email column stores an account email; created_at stores when a row was added. Useful fields: email, price, order_status, created_at ID / primary key The id is the row's unique number. Other tables use it to point back to this row. Useful fields: id SERIAL PRIMARY KEY Foreign key A column that points to an id in another table. It links related rows and helps prevent references to records that do not exist. Useful fields: customer_id REFERENCES customer(id)"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "SIMPLE EXAMPLE",
+      "paragraphs": [
+        "A pharmacy row has id 12. A pharmacy_inventory row with pharmacy_id 12 means that medicine and price belong to that pharmacy. The number 12 is the link between the rows."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "READING TABLE DEFINITIONS",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 3 Common SQL words in this schema You do not need to memorize these. Use this page when a line looks unfamiliar."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "SERIAL",
+      "paragraphs": [
+        "PostgreSQL automatically chooses the next whole number for a new id. Useful fields: id SERIAL"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PRIMARY KEY",
+      "paragraphs": [
+        "Marks the column that uniquely identifies each row. In this schema, that is usually id. Useful fields: PRIMARY KEY"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "REFERENCES",
+      "paragraphs": [
+        "Connects a column to a row in another table. It is also called a foreign key. Useful fields: REFERENCES orders(id)"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "NOT NULL",
+      "paragraphs": [
+        "This detail must be supplied when a new row is saved. Useful fields: name VARCHAR(200) NOT NULL"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "UNIQUE",
+      "paragraphs": [
+        "PostgreSQL rejects a duplicate value, or duplicate combination of values. Useful fields: UNIQUE (pharmacy_id, medicine_id)"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "DEFAULT",
+      "paragraphs": [
+        "A starting value used when the app does not provide one. Useful fields: is_active BOOLEAN DEFAULT TRUE"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "BOOLEAN",
+      "paragraphs": [
+        "A yes/no value: TRUE or FALSE. Useful fields: is_open, is_active, is_default"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "DATE, TIME, TIMESTAMP",
+      "paragraphs": [
+        "DATE is a calendar date; TIME is a time of day; TIMESTAMP stores a date and time. Useful fields: date_of_birth, opens_at, created_at"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "DECIMAL(10, 2)",
+      "paragraphs": [
+        "A number stored with two digits after the decimal point, useful for money amounts. Useful fields: price, subtotal, delivery_fee, amount Important: IF NOT EXISTS prevents an error when a named table or index already exists. It does not add a missing column or change an existing table. Flyway migrations handle later changes."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "HOW RECORDS CONNECT",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 4 MediFind data, as a simple map The arrows mean one row points to another row using its ID."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PEOPLE AND PHARMACY WORK",
+      "paragraphs": [
+        "users -> customer -> customer_address users -> pharmacy_staff -> pharmacy users -> rider users -> user_role -> roles"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "MEDICINE AND STOCK",
+      "paragraphs": [
+        "medicine_category -> medicine -> pharmacy_inventory <- pharmacy pharmacy_inventory -> inventory_batch"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PRESCRIPTION AND ORDERING",
+      "paragraphs": [
+        "customer -> prescription -> prescription_review <- pharmacy_staff customer -> cart -> cart_item -> pharmacy_inventory customer -> orders -> order_item -> pharmacy_inventory"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PAYMENT AND DELIVERY",
+      "paragraphs": [
+        "orders -> payment -> financial_ledger orders -> deliveries -> delivery_assignment <- rider deliveries -> delivery_proof deliveries -> rider_earning The important pattern A customer does not copy all pharmacy, medicine, and rider details into every record. Instead, rows store IDs that point to those records. This keeps the information connected. Useful fields: For example, orders.customer_id points to customer.id In the current design, each order is for one pharmacy. The cart is also created for one pharmacy, so medicines from different pharmacies are handled in separate carts/orders."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "ACCOUNTS AND PHARMACIES",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 5"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "1. Accounts and pharmacy records",
+      "paragraphs": [
+        "These tables describe who can use MediFind and which pharmacy or rider they work with. users - sign-in accounts One row per account. It stores contact details and a password hash. The app must store a secure hash, never the original password. Useful fields: id, email, phone, password_hash, full_name, is_active roles - named permissions groups Lists role names such as customer, pharmacist, rider, admin, or Super Admin. The app decides what each role is allowed to do. Useful fields: role_name, role_description user_role - roles assigned to accounts Joins users to roles. A user can have multiple roles. UNIQUE(user_id, role_id) prevents assigning the same role twice to one user. Useful fields: user_id, role_id, assigned_at, assigned_by customer - customer-specific details Adds customer information linked to a sign-in account. The date of birth is optional. The current schema does not collect gender. Useful fields: user_id, date_of_birth customer_address - saved delivery addresses A customer can save more than one address. A map location can be stored alongside the written address. Useful fields: customer_id, address_line, digital_address, location, is_default pharmacy - pharmacy branch details Stores the name, license number, address, map point, verification status, and current open flag for a pharmacy. Useful fields: license_number, location, verification_status, is_open pharmacy_staff - staff at a branch Connects a user account to a pharmacy. The unique pair prevents the same account being added to the same pharmacy twice. Useful fields: pharmacy_id, user_id, staff_role, council_registration_number, is_verified pharmacy_hours - opening schedule Stores one row per pharmacy per day. In this schema, Sunday is day 0 and Saturday is day 6. Useful fields: day_of_week, opens_at, closes_at, is_closed"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "CATALOGUE AND STOCK",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 6"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "2. Medicines, prices, and stock",
+      "paragraphs": [
+        "The shared medicine description is separate from what each pharmacy sells and has available. medicine_category - browse categories Groups medicines so customers can browse the catalogue by category. Useful fields: name, description medicine - shared medicine information Stores general medicine details. Pharmacy-specific price and availability are stored in pharmacy_inventory. Useful fields: brand_name, generic_name, strength, prescription_required, is_active pharmacy_inventory - a pharmacy listing Links one medicine to one pharmacy and stores that pharmacy's price and availability. The pharmacy/medicine pair is unique. Useful fields: pharmacy_id, medicine_id, price, is_available inventory_batch - dated stock batches Tracks stock by batch because batches can have different expiry dates. Available stock can be calculated by adding batch quantities. Useful fields: inventory_id, batch_number, expiry_date, quantity stock_movement - stock changes Records additions, sales, returns, and corrections. A negative change_quantity can represent stock leaving, depending on the app rules. Useful fields: inventory_id, batch_id, change_quantity, movement_type, order_id"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PRESCRIPTIONS AND CARTS",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 7"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "3. Prescriptions and shopping carts",
+      "paragraphs": [
+        "Prescription files are stored outside PostgreSQL; the database keeps their private storage keys and review history. prescription - uploaded prescription record Connects a customer to a prescription file and its status. file_storage_key identifies the private file; the file itself is not saved in this table. Useful fields: customer_id, file_storage_key, doctor_name, prescription_status, uploaded_at prescription_review - pharmacist decisions Stores each review decision and its notes. It links the decision to the prescription and pharmacy staff member. Useful fields: prescription_id, pharmacy_staff_id, decision, notes, reviewed_at cart - a customer's cart for one pharmacy Stores the customer, pharmacy, cart status, and last update time. Useful fields: customer_id, pharmacy_id, cart_status, updated_at cart_item - medicines requested in a cart Each row points to a pharmacy inventory listing and gives the requested quantity. A cart cannot contain duplicate rows for the same inventory item. Useful fields: cart_id, inventory_id, quantity"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "ORDERS AND PAYMENTS",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 8"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "4. Orders and money records",
+      "paragraphs": [
+        "An order saves what the customer bought and records attempts to pay and how funds are split. orders - the order summary One row is one customer order from one pharmacy. It stores status and the subtotal, delivery fee, and total. Useful fields: customer_id, pharmacy_id, prescription_id, order_status, subtotal, delivery_fee, total order_item - items purchased Stores each medicine and quantity in an order. medicine_name and price_each are copied so the old order remains understandable if the listing changes later. Useful fields: order_id, inventory_id, batch_id, medicine_name, quantity, price_each payment - payment attempts There can be multiple attempts for an order, such as an unsuccessful attempt followed by a successful one. provider_reference links to the payment provider reference. Useful fields: order_id, provider, payment_method, payment_status, amount, provider_reference financial_ledger - payment allocation Records what amount is due to the pharmacy, rider, or MediFind. The CHECK rule requires exactly one destination for each row. Useful fields: payment_id, entry_type, pharmacy_id, rider_id, is_platform_entry, amount, settled_at"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "What this does not store",
+      "paragraphs": [
+        "The payment table does not contain card numbers or mobile money PINs. Those sensitive payment details must stay with the payment provider. Useful fields: Use Paystack references for payment tracking"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "RIDERS AND DELIVERY",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 9"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "5. Riders and delivery records",
+      "paragraphs": [
+        "Delivery information links an order, a customer address, a rider, and proof of handover. rider - rider profile Connects a rider profile to a sign-in account and stores verification and account status. current_location is a map point updated while online or delivering. Useful fields: user_id, rider_type, verification_status, account_status, current_location rider_document - verification files Stores a private storage key for each rider document, its type, review status, and optional expiry date. Useful fields: rider_id, document_type, file_storage_key, verification_status, expires_on deliveries - delivery for an order Stores delivery status and estimated distance. Each order can have at most one delivery because order_id is UNIQUE. Useful fields: order_id, destination_address_id, delivery_status, estimated_distance_km delivery_assignment - rider offers Each row records one delivery offer to one rider. Multiple rows can preserve declined or timed-out offers. Useful fields: delivery_id, rider_id, delivery_assignment_status, offered_at, responded_at delivery_proof - handover evidence Stores a hash of the one-time code, confirmation time, optional handover location, and optional photo storage key. It never stores the code itself. Useful fields: delivery_id, otp_hash, confirmed_at, handover_location, photo_storage_key rider_earning - rider delivery pay Stores the base fee, distance bonus, total rider pay, and payout status for a delivery. Useful fields: rider_id, delivery_id, base_delivery_fee, distance_bonus, net_rider_pay, payout_status"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "SUPPORT AND RECORDS",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 10"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "6. Reminders, support, and audit trail",
+      "paragraphs": [
+        "These tables cover customer reminders, requests for help, and records of important system actions. medication_reminder - customer reminders Stores the medicine or medicine name, schedule, date range, and whether a reminder is active. Useful fields: customer_id, medicine_id, medicine_name, dosage_schedule, reminder_start_date, reminder_end_date support_ticket - requests for help Connects a question to the person who raised it and optionally to a related order. Useful fields: requester_user_id, related_order_id, category, ticket_status system_audit_log - important actions Records who performed an action and a description. Do not put passwords, payment secrets, or prescription contents in the description. Useful fields: actor_user_id, user_action, action_description, created_at"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "LOCATIONS AND PRIVACY",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 11 Location data and PostGIS PostGIS is a PostgreSQL add-on that understands map points and distances. A location column in this schema uses geography(POINT, 4326). POINT means one map point. 4326 identifies the common GPS coordinate system used for latitude and longitude on Earth. Coordinate order matters When creating a point in PostGIS, give longitude first and latitude second. For example, the example point in the schema is written as longitude -0.1870, then latitude 5.6037. Useful fields: POINT(longitude, latitude)"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Where locations are stored",
+      "paragraphs": [
+        "Pharmacy location is required. A customer address location, rider current location, and delivery handover location can be empty when not yet provided. Useful fields: pharmacy.location; customer_address.location; rider.current_location; delivery_proof.handover_location Spatial indexes The schema creates GiST indexes for pharmacy locations, customer address locations, and rider current locations. An index helps PostgreSQL find nearby points faster as data grows. Useful fields: pharmacies_location_index; customer_addresses_location_index; riders_current_location_index"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "PRIVACY REMINDERS",
+      "paragraphs": [
+        "when the feature needs it.",
+        "storage key in PostgreSQL.",
+        "or commit them. MediFind is a medicine marketplace and delivery system. The current database does not include a gender field. Add sensitive profile details only when the team identifies a specific need for them."
+      ],
+      "bullets": [
+        "Location data can reveal where a customer or rider lives or travels. Only collect and expose it",
+        "Prescription and rider document files belong in private file storage. Store only the protected",
+        "The password_hash column must hold a secure password hash, never a readable password.",
+        "Keep the backend .env file and database password private; never put them in the React frontend"
+      ]
+    },
+    {
+      "heading": "ONE ORDER FROM START TO FINISH",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 12 Example: a customer buys medicine This walkthrough follows the IDs from the first saved account to the delivery."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "1. Account",
+      "paragraphs": [
+        "A sign-in account is saved in users. Its id is used by customer to attach customer-specific information."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "2. Address",
+      "paragraphs": [
+        "The customer saves a delivery address in customer_address. That row has its own id and points back to the customer."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "3. Catalogue",
+      "paragraphs": [
+        "A pharmacy has a pharmacy_inventory row for a medicine. That row connects pharmacy and medicine and supplies the price."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "4. Cart",
+      "paragraphs": [
+        "The customer creates a cart for that pharmacy. A cart_item points to pharmacy_inventory and stores the quantity."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "5. Order",
+      "paragraphs": [
+        "At checkout, the app creates an orders row and one or more order_item rows. The order item keeps a copy of the name and price at purchase time."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "6. Payment",
+      "paragraphs": [
+        "A payment row records an attempt and the Paystack reference. If successful, financial_ledger rows record the intended allocations."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "7. Delivery",
+      "paragraphs": [
+        "A deliveries row points to the selected customer_address. delivery_assignment records rider offers, and delivery_proof records confirmation."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "8. Rider pay",
+      "paragraphs": [
+        "A rider_earning row records the delivery pay and whether it has been paid out."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "FLYWAY AND FUTURE CHANGES",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 13"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How Flyway keeps the database updated",
+      "paragraphs": [
+        "Flyway applies numbered SQL files when the Spring Boot backend starts. First setup: V1 V1__create_initial_schema.sql contains the initial tables and PostGIS setup. On the first start, Flyway applies V1 and records that it ran in flyway_schema_history. Useful fields: backend/src/main/resources/db/migration/ Later change: V2, V3, ... For a new column or table, add a new file such as V2__add_pharmacy_description.sql. Flyway applies it at the next backend start, then records it. Useful fields: V1__name.sql, V2__name.sql, V3__name.sql Never rewrite history Once a migration has run on a shared database, do not edit it. Create the next numbered migration. This lets every teammate apply changes in the same order. Useful fields: One migration file = one saved database change IF NOT EXISTS is not an updater It skips creating an object that is already there. It will not change an existing column. Use a new migration with ALTER TABLE when the structure needs to change. Useful fields: Example future change: ALTER TABLE ... ADD COLUMN ... The backend and database must be able to connect during startup for Flyway to run. If a migration has a SQL error, startup will report the failed migration; fix the cause before continuing."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "THE CURRENT FILES",
+      "paragraphs": [
+        "reference file."
+      ],
+      "bullets": [
+        "V1 migration: backend/src/main/resources/db/migration/V1__create_initial_schema.sql",
+        "Readable reference copy: database/schema.sql. Flyway executes the V1 migration, not this",
+        "Private connection settings: backend/.env. Never share this file or commit it."
+      ]
+    },
+    {
+      "heading": "QUICK GLOSSARY",
+      "paragraphs": [
+        "MediFind  |  Beginner-friendly schema guide Page 14 Quick glossary Short translations for words you will see in the schema or backend code. Database The organized place where the system saves information. Schema The plan that describes the database tables and how they connect. Record One row in a table. Primary key The unique ID for one row. Foreign key An ID column that points to a related row in another table. Constraint A rule PostgreSQL checks before accepting saved information. Index A lookup structure that helps PostgreSQL find rows faster. Migration A numbered SQL change that updates the database in a tracked order. PostGIS The PostgreSQL add-on used here for map locations and distance searches. Password hash A one-way protected form of a password used for login verification. Storage key A reference to a private file saved outside the database. Nullable A column may be left empty for that row. Beginner tip: follow the REFERENCES clause whenever you see an unfamiliar *_id field. It tells you which table that ID belongs to."
+      ],
+      "bullets": []
+    }
+  ],
+  "summary_table": {
+    "headers": [
+      "Part",
+      "Main tables",
+      "What they store"
+    ],
+    "rows": [
+      [
+        "Accounts",
+        "users, roles, user_role, customer, customer_address",
+        "Sign-in details, permissions, customer profile, and saved locations."
+      ],
+      [
+        "Pharmacies",
+        "pharmacy, pharmacy_staff, pharmacy_hours",
+        "Branches, staff links, and opening hours."
+      ],
+      [
+        "Medicine and stock",
+        "medicine_category, medicine, pharmacy_inventory, inventory_batch, stock_movement",
+        "Medicine catalogue, pharmacy listings, dated batches, and stock changes."
+      ],
+      [
+        "Prescription and cart",
+        "prescription, prescription_review, cart, cart_item",
+        "Prescription records/reviews and customer selections."
+      ],
+      [
+        "Orders and payments",
+        "orders, order_item, payment, financial_ledger",
+        "Items bought, payment attempts, and money allocation."
+      ],
+      [
+        "Riders and delivery",
+        "rider, rider_document, deliveries, delivery_assignment, delivery_proof, rider_earning",
+        "Rider records, delivery assignment, handover evidence, and earnings."
+      ],
+      [
+        "Care and operations",
+        "medication_reminder, support_ticket, system_audit_log",
+        "Reminder schedules, support requests, and audit events."
+      ]
+    ]
+  },
+  "flow": [
+    "A customer account connects to a customer profile and a default address with a PostGIS point.",
+    "A pharmacy and medicine connect through pharmacy_inventory; inventory_batch rows store expiry dates and quantities.",
+    "A customer cart stores selected inventory listings and quantities; prices remain hidden before payment.",
+    "Checkout will connect order and order_item rows to payment and financial_ledger rows.",
+    "Delivery, rider assignment, delivery proof, and earnings rows describe fulfilment.",
+    "Flyway migrations add future changes in numbered order; PostGIS indexes speed up location lookups."
+  ],
+  "glossary": [
+    [
+      "Table",
+      "A named collection of similar saved rows."
+    ],
+    [
+      "Row",
+      "One saved record, such as a customer or pharmacy branch."
+    ],
+    [
+      "Column",
+      "One kind of detail stored for each row."
+    ],
+    [
+      "Primary key",
+      "The unique id of one row."
+    ],
+    [
+      "Foreign key",
+      "A column pointing to a row in another table."
+    ],
+    [
+      "UNIQUE",
+      "A rule that prevents repeated values or repeated combinations."
+    ],
+    [
+      "SERIAL",
+      "A PostgreSQL type that assigns the next whole-number id."
+    ],
+    [
+      "PostGIS",
+      "The PostgreSQL extension for locations and distance searches."
+    ],
+    [
+      "Index",
+      "A lookup structure PostgreSQL uses to find matching rows faster."
+    ],
+    [
+      "Flyway migration",
+      "A numbered SQL file that changes database structure."
+    ]
+  ]
+}

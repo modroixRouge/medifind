@@ -1,0 +1,85 @@
+{
+  "title": "WebConfig.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This class configures which browser origins may call the Java API during development. It allows the React development server to send the session cookie and CSRF header to Spring Boot.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "The React development server and the Java API have different browser origins because they use different local ports.",
+    "The browser sends a request from React to Spring Boot.",
+    "This configuration lists which frontend origins, request methods, and headers may call the API.",
+    "It also permits the session cookie needed to recognize the customer and CSRF headers needed for changes.",
+    "The browser applies these rules before allowing the frontend to read the API response."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 19,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import `Configuration` because this file needs the annotation that tells Spring this class provides application settings.",
+    "4": "Import `CorsRegistry` from `org.springframework.web.servlet.config.annotation`. This class uses it to set which website origins may call the API.",
+    "5": "Import `WebMvcConfigurer` from `org.springframework.web.servlet.config.annotation`. This class implements it to add cross-origin rules to Spring MVC.",
+    "7": "Mark this class as a source of Spring application configuration.",
+    "8": "Declare the `WebConfig` class, a named container for related Java data and behavior.",
+    "10": "Comment for the MediFind team: Allow the local React development server to call the API during development.",
+    "11": "Show that this method implements or replaces a method declared by a parent class or interface.",
+    "12": "Declare `addCorsMappings`. Here it allows the local React development site to call the backend. Its return type tells what it sends back to the caller.",
+    "13": "Apply the CORS rules being configured here to every URL beginning with `/api/`, which covers MediFind's API routes.",
+    "14": "Allow the local React development website on localhost or 127.0.0.1, regardless of its port, to make API requests.",
+    "15": "Allow these request types from the frontend: read, create, update, partially update, delete, and browser preflight.",
+    "16": "Allow the JSON content-type and CSRF-token headers that the frontend sends.",
+    "17": "Allow the browser to include the session cookie with requests, so the backend can recognize a signed-in customer.",
+    "18": "Close the method `addCorsMappings` in `WebConfig` block. Java can continue with the next instruction in the surrounding request flow.",
+    "19": "Close the class `WebConfig` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

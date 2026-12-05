@@ -1,0 +1,177 @@
+{
+  "title": "LoginController.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This controller handles the sign-in-related web routes. It gives React a CSRF token, checks the submitted email and password through Spring Security, saves a successful sign-in in the server session, and returns the customer account summary.",
+  "summary_table": {
+    "headers": [
+      "Method and URL",
+      "Needs",
+      "Returns"
+    ],
+    "rows": [
+      [
+        "GET /api/auth/csrf",
+        "No form values",
+        "The CSRF token React includes with data-changing requests."
+      ],
+      [
+        "POST /api/auth/login",
+        "Email and password in JSON",
+        "The signed-in customer account summary, or HTTP 401 when credentials do not match."
+      ],
+      [
+        "GET /api/auth/me",
+        "A valid sign-in session",
+        "The current customer account and saved Home coordinates."
+      ]
+    ]
+  },
+  "flow": [
+    "The browser sends information to the Java server through a named web route.",
+    "Spring Boot matches that route to code in this file.",
+    "The code checks MediFind information and works with PostgreSQL when needed.",
+    "Spring Boot sends a result back to the browser."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 66,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    },
+    {
+      "start": 68,
+      "end": 93,
+      "title": "Routes and operations: GET /me",
+      "intro": "This section connects browser request URLs to Java methods and shows the checks and database work performed for those requests."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import `HttpStatus` from `org.springframework.http`. This class uses it to choose the HTTP result code for an error.",
+    "4": "Import `AuthenticationManager` from `org.springframework.security.authentication`. This class uses it to verify a submitted email and password.",
+    "5": "Import `BadCredentialsException` because this file needs the error Spring uses when the submitted email and password do not match.",
+    "6": "Import `UsernamePasswordAuthenticationToken` because this file needs the object that packages the submitted email and password for Spring to verify.",
+    "7": "Import `Authentication` from `org.springframework.security.core`. This class uses it to access the identity Spring Security verified.",
+    "8": "Import `SecurityContext` because this file needs the container for the identity Spring Security confirmed for this request.",
+    "9": "Import `SecurityContextHolder` because this file needs the holder that gives the current request access to its confirmed sign-in identity.",
+    "10": "Import `SecurityContextRepository` from `org.springframework.security.web.context`. This class uses it to save a successful login in the server session.",
+    "11": "Import `CsrfToken` from `org.springframework.security.web.csrf`. This class returns a token that React must send with account-changing requests.",
+    "12": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "13": "Import `GetMapping` because this file needs the annotation that connects the method below it to a URL read with HTTP GET.",
+    "14": "Import `PostMapping` because this file needs the annotation that connects the method below it to a URL that accepts data with HTTP POST.",
+    "15": "Import `RequestBody` because this file needs the annotation that converts the submitted JSON into the Java request object in this parameter.",
+    "16": "Import `RequestMapping` because this file needs the shared path prefix for every route in this controller.",
+    "17": "Import `RestController` because this file needs the annotation that lets Spring map web requests to this class and return its results as JSON.",
+    "18": "Import `ResponseStatusException` from `org.springframework.web.server`. This class uses it to stop a request with a chosen HTTP status and message.",
+    "20": "Import `HttpServletRequest` from `jakarta.servlet.http`. This class uses it to inspect or rotate the browser's session id.",
+    "21": "Import `HttpServletResponse` from `jakarta.servlet.http`. This class passes it to Spring Security when it saves the login session.",
+    "23": "Tell Spring this class handles web/API requests and returns response data, often as JSON.",
+    "24": "Set `/api/auth` as the common starting part of this controller's URLs. The method annotations add the final route section.",
+    "25": "Declare the `LoginController` class, a named container for related Java data and behavior.",
+    "27": "This constructor parameter is Spring Security's login-checking service. Spring supplies the service when it creates LoginController, and the constructor saves it in the `loginVerifier` field.",
+    "28": "This constructor parameter is Spring's session-storage helper. The constructor saves it so LoginController can keep a successful sign-in active across browser requests.",
+    "29": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "31": "Comment for the MediFind team: Receives the login checker, session storage, and database helper used below.",
+    "32": "This constructor parameter is Spring Security's login-checking service. Spring supplies the service when it creates LoginController, and the constructor saves it in the `loginVerifier` field.",
+    "33": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "34": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "35": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "36": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "37": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "39": "Comment for the MediFind team: Gives the frontend a CSRF token required for secure account requests.",
+    "40": "Connect the method below to the GET route ending in `/csrf`. Combined with this controller's base route, this is the URL React visits to retrieve this information.",
+    "41": "Handle GET `/api/auth/csrf`; Spring supplies this browser session's token as the method argument.",
+    "42": "Return the expression `csrfProtectionToken`, evaluated by this method to the code that called this method.",
+    "43": "Close the method `getCsrfProtectionToken` in `LoginController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "45": "Comment for the MediFind team: Checks the submitted email and password, then starts a signed-in session.",
+    "46": "Connect the method below to the POST route ending in `/login`. This is the URL React uses to submit these details to the backend.",
+    "47": "Declare the login handler and let Spring fill `request` from the JSON email/password sent by React.",
+    "48": "Receive the current browser request so the login method can inspect and, when needed, renew its session id.",
+    "49": "Check this condition before the login method continues: `(request.email() == null || request.password() == null)`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "50": "Create and raise an error so Spring or the caller can report that this request could not continue.",
+    "51": "Close the if check in `login` block. Java can continue with the next instruction in the surrounding request flow.",
+    "52": "Begin a block of work that may fail; a matching catch block below handles a specific failure.",
+    "53": "Ask Spring Security to check the submitted credentials, building the authentication input from this request's email and password below.",
+    "54": "Create an unauthenticated email/password token and pass it to `loginVerifier`; it is only trusted if verification succeeds.",
+    "55": "Check this condition before the login method continues: `(servletRequest.getSession(false) != null)`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "56": "Rotate an existing browser session id after successful login to reduce session-fixation risk.",
+    "57": "Close the if check in `login` block. Java can continue with the next instruction in the surrounding request flow.",
+    "58": "Set `signedInUserDetails` (declared as `SecurityContext`) to the value of `SecurityContextHolder.createEmptyContext()`. The rest of this method uses `signedInUserDetails` for its named purpose.",
+    "59": "Place the credentials Spring just verified into the new signed-in security context.",
+    "60": "Make the verified context current for the rest of this request so account lookup sees the signed-in identity.",
+    "61": "Save that signed-in identity in the server session so future frontend requests remain authenticated.",
+    "62": "Return the expression `findAccount(verifiedLoginDetails.getName())`, evaluated by this method to the code that called this method.",
+    "63": "Open a code block. The statements inside belong to the class, method, or control structure declared here.",
+    "64": "Create and raise an error so Spring or the caller can report that this request could not continue.",
+    "65": "Close the code block in `login` block. Java can continue with the next instruction in the surrounding request flow.",
+    "66": "Close the code block in `login` block. Java can continue with the next instruction in the surrounding request flow.",
+    "68": "Comment for the MediFind team: Returns the signed-in customer's account details to the frontend.",
+    "69": "Connect the method below to the GET route ending in `/me`. Combined with this controller's base route, this is the URL React visits to retrieve this information.",
+    "70": "Declare `currentAccount`. Here it returns details for the currently authenticated customer. Its return type tells what it sends back to the caller.",
+    "71": "Return the expression `findAccount(signedInAccount.getName())`, evaluated by this method to the code that called this method.",
+    "72": "Close the method `currentAccount` in `LoginController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "74": "Comment for the MediFind team: Loads the customer's saved name, email, and default map coordinates.",
+    "75": "Declare the private helper `findAccount`. It retrieves one customer's account and saved location from the database. `private` means only this class can call it directly.",
+    "76": "Run this SQL through the configured PostgreSQL connection and return the one account/profile value built from the matching database row.",
+    "77": "Load the account id, display name, and email that the frontend needs to show the signed-in customer.",
+    "78": "Convert the saved geographic point to geometry and read its Y coordinate (latitude) for the account response.",
+    "79": "Read the X coordinate (longitude) from the saved geographic point for the account response.",
+    "80": "SQL: name the main table or query result that supplies rows.",
+    "81": "SQL: combine rows from another table with the rows already being read.",
+    "82": "Include the customer even if no default address row exists; if one does, its coordinates are returned.",
+    "83": "Match a customer address to its profile id and return only the address marked as that customer's default.",
+    "84": "Match only the address the customer marked as their default Home location.",
+    "85": "Find the user row whose email matches the signed-in email, without treating upper/lowercase differences as different addresses.",
+    "86": "Finish the account SQL and convert the matched row into the response record, then bind the verified email to `?`.",
+    "87": "Read `id` from the current PostgreSQL row as a Java integer. This argument supplies the account or customer id to the response record being built.",
+    "88": "Read `latitude` from the current PostgreSQL row as a Java object. This argument supplies the saved location's north/south coordinate to the response record being built.",
+    "89": "Close the method `findAccount` in `LoginController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "91": "Comment for the MediFind team: Holds the email and password sent by the sign-in form.",
+    "92": "Close the class `LoginController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "93": "Close the record `LoginRequest` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

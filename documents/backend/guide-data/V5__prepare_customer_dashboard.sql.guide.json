@@ -1,0 +1,75 @@
+{
+  "title": "V5__prepare_customer_dashboard.sql",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "Adds a database rule for one active cart per customer and pharmacy while keeping closed carts as history.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "When Spring Boot starts, Flyway checks whether migration V5 has already run.",
+    "If it is still pending, Flyway sends the statements in V5__prepare_customer_dashboard.sql to PostgreSQL in order.",
+    "PostgreSQL creates or updates the tables, constraints, indexes, or sample rows described by this migration.",
+    "Flyway records the migration as complete so it is not applied again as a new change.",
+    "If the database structure needs another change later, add a new numbered migration instead of editing one that already ran."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 6,
+      "title": "Database area: V5 Lets Each Customer Keep One Active Cart For Each Pharmacy.",
+      "intro": "This part of the migration explains the database area named in its SQL comments and applies the table or index rules shown below."
+    }
+  ],
+  "lines": {
+    "1": "This is a comment for people reading the file. It does not execute. It says: V5 lets each customer keep one active cart for each pharmacy.",
+    "2": "This is a comment for people reading the file. It does not execute. It says: One pharmacy fulfils an order, so a customer's items stay grouped by pharmacy.",
+    "3": "This is a comment for people reading the file. It does not execute. It says: The WHERE condition allows old, closed carts to remain as history.",
+    "4": "Begin creating the unique index named `one_active_cart_per_customer_pharmacy_index` if it is missing. An index helps PostgreSQL find rows faster; a unique index also rejects duplicate indexed values.",
+    "5": "Name the column or expression used by this index. PostgreSQL can use it to find matching rows efficiently.",
+    "6": "Begin conditions that limit which rows the query affects or returns."
+  },
+  "notes": []
+}

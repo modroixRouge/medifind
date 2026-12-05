@@ -1,0 +1,133 @@
+{
+  "title": "pom.xml",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This is Maven?s project file for the MediFind Java backend. Maven reads it to select Spring Boot defaults, compile with Java 25, download the web, PostgreSQL, security, and Flyway libraries, and provide commands for running or packaging the server.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "Maven or Spring Boot reads this project setting when the developer builds or starts the backend.",
+    "The values tell the tool which Java version, dependency, connection setting, or startup option MediFind uses.",
+    "Spring Boot combines these settings with the private environment values and creates the running API.",
+    "The resulting server connects to Supabase PostgreSQL and can apply Flyway migrations.",
+    "Private database credentials are kept out of example settings and PDFs."
+  ],
+  "glossary": [
+    [
+      "Maven",
+      "The build tool that reads pom.xml, downloads Java libraries, compiles the code, and runs the backend."
+    ],
+    [
+      "POM",
+      "The Maven project file; the name means Project Object Model."
+    ],
+    [
+      "Dependency",
+      "A library the MediFind backend uses but does not implement itself."
+    ],
+    [
+      "Artifact",
+      "A named project or library Maven can identify and download."
+    ],
+    [
+      "Group id",
+      "The publisher or organization part of a Maven project identifier."
+    ],
+    [
+      "Version",
+      "The particular release of a project or library Maven should use."
+    ],
+    [
+      "JDBC driver",
+      "The PostgreSQL library that lets Java communicate with the database."
+    ],
+    [
+      "Flyway",
+      "The library that applies numbered database migration files when Spring Boot starts."
+    ],
+    [
+      "Plugin",
+      "An add-on that gives Maven commands such as running Spring Boot."
+    ],
+    [
+      "Runtime",
+      "The time when the compiled application is running and handling requests."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 52,
+      "title": "Lines 1-52",
+      "intro": ""
+    },
+    {
+      "start": 54,
+      "end": 63,
+      "title": "Lines 54-63",
+      "intro": ""
+    }
+  ],
+  "lines": {
+    "1": "Declare that this file is XML written in UTF-8, the text encoding Maven uses to read its settings.",
+    "2": "Open the top-level Maven project settings. Everything inside tells Maven how to build MediFind.",
+    "3": "This XML namespace lets tools read the schema-location setting used to check that this Maven file follows the expected format.",
+    "4": "Tell XML tools which Maven project-file rules to use when checking this file.",
+    "5": "Set the Maven project-file format version to 4.0.0, which Maven expects for this project.",
+    "7": "Begin selecting the Spring Boot parent project; it supplies common build defaults and managed library versions.",
+    "8": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "9": "Select the Spring Boot parent build settings and managed library versions.",
+    "10": "Select version `4.2.0` for the parent project or MediFind artifact named in this section.",
+    "11": "Leave the local parent-project path empty so Maven resolves the Spring Boot parent from its configured repositories.",
+    "12": "Close the Spring Boot parent settings.",
+    "14": "Set this Maven group id to `com.medifind` so Maven can identify this project or library.",
+    "15": "Name the backend application artifact `medifind-api`.",
+    "16": "Select version `0.1.0-SNAPSHOT` for the parent project or MediFind artifact named in this section.",
+    "17": "Set the human-readable Maven project name to `medifind-api`.",
+    "18": "Describe this build as the MediFind Java and Spring Boot API.",
+    "20": "Maven comment for the team: Selects the Java version used to compile the backend..",
+    "21": "Open the project-wide build settings, including the Java version.",
+    "22": "Tell Maven to compile this backend using Java 25, the version selected by the team.",
+    "23": "Close the project-wide values such as Java 25.",
+    "25": "Maven comment for the team: Lists the Spring Boot and PostgreSQL libraries used by the backend..",
+    "26": "Begin the list of libraries Maven downloads for the web server, database access, security, and migrations.",
+    "27": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "28": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "29": "Add Spring MVC support so Java controllers can receive browser API requests.",
+    "30": "Close this library entry after its name and options are specified.",
+    "31": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "32": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "33": "Add Spring JDBC support so Java can send SQL to PostgreSQL.",
+    "34": "Close this library entry after its name and options are specified.",
+    "35": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "36": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "37": "Add Spring Security for password checks, sign-in sessions, and protected routes.",
+    "38": "Close this library entry after its name and options are specified.",
+    "39": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "40": "Name the PostgreSQL organization that publishes the database driver dependency below.",
+    "41": "Add the PostgreSQL JDBC driver that connects Java to the Supabase database.",
+    "42": "Mark the PostgreSQL driver as a runtime library: the server needs it while running to connect to the database.",
+    "43": "Close this library entry after its name and options are specified.",
+    "44": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "45": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "46": "Add Spring Boot support for running Flyway migrations when the API starts.",
+    "47": "Close this library entry after its name and options are specified.",
+    "48": "Begin one library entry. The group id and artifact id inside identify which library Maven should include.",
+    "49": "Name the Flyway organization that publishes the PostgreSQL migration support below.",
+    "50": "Add Flyway support specific to PostgreSQL migrations.",
+    "51": "Close this library entry after its name and options are specified.",
+    "52": "Close the list of backend libraries.",
+    "54": "Maven comment for the team: Adds the command Maven uses to run and package the Spring Boot app..",
+    "55": "Open Maven build settings, where plugins provide commands to run or package the backend.",
+    "56": "Begin the list of Maven build plugins used by this application.",
+    "57": "Begin a Maven plugin entry that adds a build or run command.",
+    "58": "Name the Spring Boot group that publishes the parent project or dependency listed in this section.",
+    "59": "Add the Maven plugin used to run and package the Spring Boot application.",
+    "60": "Close the Spring Boot Maven plugin entry.",
+    "61": "Close the list of Maven plugins.",
+    "62": "Close Maven build and run settings.",
+    "63": "Close the top-level MediFind Maven project settings."
+  },
+  "notes": []
+}

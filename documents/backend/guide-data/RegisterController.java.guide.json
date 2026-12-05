@@ -1,0 +1,192 @@
+{
+  "title": "RegisterController.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This controller receives new customer details from the React registration form. It validates the account and required Home location, hashes the password, saves the user/customer/address rows in PostgreSQL, and returns an account summary.",
+  "summary_table": {
+    "headers": [
+      "Method and URL",
+      "Needs",
+      "Returns"
+    ],
+    "rows": [
+      [
+        "POST /api/auth/register",
+        "Name, email, phone, password, written Home address, and selected map coordinates",
+        "The new customer account summary, or an input error."
+      ]
+    ]
+  },
+  "flow": [
+    "The browser sends information to the Java server through a named web route.",
+    "Spring Boot matches that route to code in this file.",
+    "The code checks MediFind information and works with PostgreSQL when needed.",
+    "Spring Boot sends a result back to the browser."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 55,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    },
+    {
+      "start": 57,
+      "end": 111,
+      "title": "Methods and data helpers: saveDefaultAddress, hasText",
+      "intro": "These methods carry out the named part of the MediFind workflow, such as finding an account, checking stock, or preparing a response."
+    },
+    {
+      "start": 113,
+      "end": 118,
+      "title": "Methods and data helpers: AccountSummary, RegisterRequest",
+      "intro": "These methods carry out the named part of the MediFind workflow, such as finding an account, checking stock, or preparing a response."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import `StandardCharsets` from `java.nio.charset`. This class uses UTF-8 when checking a password's byte length.",
+    "4": "Import `Locale` from `java.util`. This class uses it to lowercase emails consistently, regardless of the computer's language settings.",
+    "6": "Import `DataIntegrityViolationException` so the RegisterController code can use that named Java or Spring feature. Its role is described where the imported type is used.",
+    "7": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "8": "Import `PasswordEncoder` from `org.springframework.security.crypto.password`. This class uses it to hash a password before it is stored.",
+    "9": "Import `Transactional` because this file needs the annotation that makes this method's database edits succeed together or roll back together.",
+    "10": "Import `HttpStatus` from `org.springframework.http`. This class uses it to choose the HTTP result code for an error.",
+    "11": "Import `PostMapping` because this file needs the annotation that connects the method below it to a URL that accepts data with HTTP POST.",
+    "12": "Import `RequestBody` because this file needs the annotation that converts the submitted JSON into the Java request object in this parameter.",
+    "13": "Import `RequestMapping` because this file needs the shared path prefix for every route in this controller.",
+    "14": "Import `RestController` because this file needs the annotation that lets Spring map web requests to this class and return its results as JSON.",
+    "15": "Import `ResponseStatusException` from `org.springframework.web.server`. This class uses it to stop a request with a chosen HTTP status and message.",
+    "17": "Tell Spring this class handles web/API requests and returns response data, often as JSON.",
+    "18": "Set `/api/auth` as the common starting part of this controller's URLs. The method annotations add the final route section.",
+    "19": "Declare the `RegisterController` class, a named container for related Java data and behavior.",
+    "21": "This constructor parameter is Spring's database helper. Spring supplies the configured PostgreSQL connection, and the constructor saves the helper in `databaseAccess` so this controller can run SQL.",
+    "22": "This constructor parameter is Spring Security's password-hashing helper. Spring supplies it, and the constructor saves it in the `passwordHasher` field for registration.",
+    "24": "Comment for the MediFind team: Receives the database helper and password tool needed to create accounts.",
+    "25": "Declare the `RegisterController` constructor. Spring supplies the required helper objects in its parameters, and this constructor stores them so the controller can use them later.",
+    "26": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "27": "Save the value passed into the constructor in this object's field. `this` means this particular object.",
+    "28": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "30": "Comment for the MediFind team: Checks the registration form, saves a customer account, and returns its summary.",
+    "31": "Connect the method below to the POST route ending in `/register`. This is the URL React uses to submit these details to the backend.",
+    "32": "Run this method's database changes as one transaction: if a step fails, the group of changes can be rolled back together.",
+    "33": "Declare `register`. Here it validates the submitted details, creates the customer records, and returns an account summary. Its return type tells what it sends back to the caller.",
+    "34": "Check this condition before the register method continues: `(request.fullName() == null || request.fullName().isBlank() || request.fullName().length() > 150`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "35": "Reject a missing, blank, or over-255-character email as part of registration form validation.",
+    "36": "Reject a missing, blank, or over-30-character phone number before writing the account.",
+    "37": "Require a password and reject one shorter than the team's 12-character minimum.",
+    "38": "Open a code block. The statements inside belong to the class, method, or control structure declared here.",
+    "39": "Stop processing and send HTTP 400 (Bad Request) because the customer input failed validation. The following string is the message shown to the caller.",
+    "40": "Return this specific HTTP 400 message so the form can tell the user which registration details to check.",
+    "41": "Close the code block in `register` block. Java can continue with the next instruction in the surrounding request flow.",
+    "43": "Check this condition before the register method continues: `(!hasText(request.addressLine())`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "44": "Require both chosen map coordinates; registration cannot continue without the customer's default discovery location.",
+    "45": "Reject latitude outside the valid south/north range from -90 to 90 degrees.",
+    "46": "Reject longitude outside the valid west/east range from -180 to 180 degrees.",
+    "47": "Allow a blank optional GhanaPost GPS address, but reject one longer than the database's 50-character limit.",
+    "48": "Open a code block. The statements inside belong to the class, method, or control structure declared here.",
+    "49": "Stop processing and send HTTP 400 (Bad Request) because the customer input failed validation. The following string is the message shown to the caller.",
+    "50": "Return the location/address validation message explaining the values required by this registration form.",
+    "51": "Close the code block in `register` block. Java can continue with the next instruction in the surrounding request flow.",
+    "52": "Begin a block of work that may fail; a matching catch block below handles a specific failure.",
+    "53": "Create the local `String` value `fullName`. It holds the trimmed name submitted by the new customer, which is stored as the account?s display name.",
+    "54": "Create the local `String` value `email`. It holds the normalized email used to find or create the customer account; trimming removes outside spaces and lowercase avoids case-only duplicates.",
+    "55": "Create the local `String` value `phone`. It holds the trimmed phone number submitted with the new customer account.",
+    "57": "Create the local `Integer` value `existingAccounts`. It holds the number of existing user rows whose email already matches the new customer's normalized email.",
+    "58": "Count existing user rows with the same email or phone; the next line binds those two normalized values.",
+    "59": "Tell JdbcTemplate the count is an Integer and bind the cleaned email and phone to their SQL placeholders.",
+    "60": "Check this condition before the register method continues: `(existingAccounts != null && existingAccounts > 0)`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "61": "Stop registration and send HTTP 409 (Conflict) because the email or phone is already in use.",
+    "62": "Tell the frontend the email or phone is already in use instead of creating a duplicate customer.",
+    "63": "Close the if check in `register` block. Java can continue with the next instruction in the surrounding request flow.",
+    "65": "Create the local `Integer` value `userId`. It holds the database id PostgreSQL returned after the new sign-in account row was inserted.",
+    "66": "Start creating the main sign-in account row using the cleaned email/phone/name and the encoded password hash.",
+    "67": "Fill the user table's email, phone, password_hash, and full_name columns in that same order. Java supplies each value separately to keep SQL safe.",
+    "68": "Ask PostgreSQL to return the id it just generated for the new user row, so the next inserts can link to it.",
+    "69": "Finish inserting the new account: bind email, phone, encoded password, and full name in the same order as the SQL columns, then read the generated id as an Integer.",
+    "71": "Insert the customer profile and connect it to the newly created user id using the `?` parameter.",
+    "72": "Send this INSERT statement to PostgreSQL to save the registration data. The following SQL lines name the table and columns, and Java supplies each `?` value separately.",
+    "73": "Begin assigning a role to the newly created user by inserting a user/role relationship row.",
+    "74": "Use the new user's id and look up the database id for the `customer` role; together they form the user's role assignment.",
+    "75": "Finish linking the new user to the customer role, using the new user's id for the `?` placeholder.",
+    "77": "Call the helper that saves the required Home address and GPS point for the new customer.",
+    "79": "Create the registration response using the new user id, cleaned name and email, and the submitted map coordinates. The password is deliberately not included.",
+    "80": "Open a code block. The statements inside belong to the class, method, or control structure declared here.",
+    "81": "Stop registration and send HTTP 409 (Conflict) because the email or phone is already in use.",
+    "82": "Translate a database uniqueness conflict into the same clear duplicate email/phone message as the earlier check.",
+    "83": "Close the code block in `register` block. Java can continue with the next instruction in the surrounding request flow.",
+    "84": "Close the method `register` in `RegisterController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "86": "Comment for the MediFind team: Saves the required address and map point as the customer's default Home location.",
+    "87": "Declare the private helper `saveDefaultAddress`. It writes the customer's address and geographic point during registration. `private` means only this class can call it directly.",
+    "88": "Create the local `Integer` value `customerId`. It holds the database id for the signed-in customer; queries below use it to limit returned or changed rows to that customer.",
+    "89": "Set `user_id` (declared as `\"SELECT id FROM customer WHERE`) to the value of `?\", Integer.class, userId)`. The rest of this method uses `user_id` for its named purpose.",
+    "90": "Create the local `String` value `digitalAddress`. It holds the optional GhanaPost GPS address submitted with the customer's written Home address.",
+    "91": "Check this condition before the saveDefaultAddress method continues: `(request.digitalAddress() != null)`. If it is true, Java runs the block below; the condition protects the following account or database operation.",
+    "92": "Set `digitalAddress` (declared as `digitalAddress`) to the value of `request.digitalAddress().trim()`. The rest of this method uses `digitalAddress` for its named purpose.",
+    "93": "Close the if check in `saveDefaultAddress` block. Java can continue with the next instruction in the surrounding request flow.",
+    "95": "Comment for the MediFind team: PostGIS expects longitude first, then latitude.",
+    "96": "Send this INSERT statement to PostgreSQL to save the registration data. The following SQL lines name the table and columns, and Java supplies each `?` value separately.",
+    "97": "Begin inserting the customer's saved delivery address and its geographic point.",
+    "98": "Choose the address columns: owning customer, label, street/directions, optional GhanaPost GPS code, map point, and whether this is the default.",
+    "99": "Set the address owner from the customer id, label this first address `Home`, then bind the typed street address and optional digital address.",
+    "100": "Mark the new point as using GPS coordinate reference system 4326 so PostgreSQL interprets latitude/longitude correctly.",
+    "101": "Create a geographic point from the two supplied coordinates. PostGIS requires longitude first and latitude second.",
+    "102": "Convert the generated GPS point to PostGIS geography so distance calculations use real-world meters.",
+    "103": "Set the new address row's `is_default` value to true, making this Home address the default one for this customer.",
+    "104": "Finish saving the required Home address by binding the customer id, trimmed address, and optional GhanaPost GPS value.",
+    "105": "Bind longitude before latitude to the PostGIS point placeholders, then complete the address INSERT.",
+    "106": "Close the method `saveDefaultAddress` in `RegisterController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "108": "Comment for the MediFind team: Reports whether a value contains at least one non-space character.",
+    "109": "Declare the private helper `hasText`. It checks that a required text value contains non-space characters. `private` means only this class can call it directly.",
+    "110": "Return true only when `value` exists and contains at least one non-space character. The registration helper uses this to require a delivery address.",
+    "111": "Close the method `hasText` in `RegisterController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "113": "Comment for the MediFind team: Describes the account information returned to the frontend after registration.",
+    "114": "Close the class `RegisterController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "115": "Comment for the MediFind team: Describes the fields the frontend sends when someone creates an account.",
+    "116": "Declare the `RegisterRequest` record, a compact Java data holder. The names and types in parentheses are its fields.",
+    "117": "Close the record `AccountSummary` block. Java can continue with the next instruction in the surrounding request flow.",
+    "118": "Close the code block in `RegisterRequest` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

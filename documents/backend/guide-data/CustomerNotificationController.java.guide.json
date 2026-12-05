@@ -1,0 +1,172 @@
+{
+  "title": "CustomerNotificationController.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This controller lists the signed-in customer?s in-app notifications and marks one or all as read. Every database query is scoped to the customer identified by the verified session.",
+  "summary_table": {
+    "headers": [
+      "Method and URL",
+      "Needs",
+      "Returns"
+    ],
+    "rows": [
+      [
+        "GET /api/customer/notifications",
+        "Signed-in session",
+        "The customer?s notifications and unread count."
+      ],
+      [
+        "PATCH /api/customer/notifications/{notificationId}/read",
+        "Notification id",
+        "Marks that customer?s notification as read."
+      ],
+      [
+        "PATCH /api/customer/notifications/read-all",
+        "Signed-in session",
+        "Marks all of that customer?s notifications as read."
+      ]
+    ]
+  },
+  "flow": [
+    "The dashboard opens the Notifications section and requests the customer?s notifications.",
+    "Spring passes the verified sign-in identity into this controller.",
+    "The controller finds the customer id and selects only that customer?s notification rows.",
+    "Java returns notification details and the unread count as JSON for React to display.",
+    "When the customer marks a notice read, the controller updates it only if it belongs to that customer."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 53,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    },
+    {
+      "start": 55,
+      "end": 89,
+      "title": "Routes and operations: PATCH /{notificationId}/read, PATCH /read-all",
+      "intro": "This section connects browser request URLs to Java methods and shows the checks and database work performed for those requests."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import the Java type that represents the reminder's scheduled calendar date and clock time before JSON sends it to React.",
+    "4": "Import the Java type used for database timestamps that include a time-zone offset, such as when the notification was created or read.",
+    "5": "Import Java?s ordered `List` collection because this code returns or processes groups of matching MediFind records.",
+    "7": "Import Spring's HTTP status names so this controller can answer a successful read request with `NO_CONTENT`.",
+    "8": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "9": "Import the signed-in user's identity supplied by Spring Security for each protected notification request.",
+    "10": "Import `GetMapping` because this file needs the annotation that connects the method below it to a URL read with HTTP GET.",
+    "11": "Import `PatchMapping` because this file needs the annotation that connects the method below it to a URL that updates part of a saved record.",
+    "12": "Import `PathVariable` because this file needs the annotation that reads a changing value from the URL, such as a medicine or notification id.",
+    "13": "Import `RequestMapping` because this file needs the shared path prefix for every route in this controller.",
+    "14": "Import `ResponseStatus` because this file needs the annotation that chooses the HTTP response code returned when this method succeeds.",
+    "15": "Import `RestController` because this file needs the annotation that lets Spring map web requests to this class and return its results as JSON.",
+    "17": "Register this class as a web controller so Spring can route browser/API requests to its methods.",
+    "18": "Give every notification route this shared starting URL; method annotations add paths such as `/read-all`.",
+    "19": "Declare the controller that reads a customer's notifications and changes their read status.",
+    "21": "Keep the configured PostgreSQL helper in this controller so its methods can send SQL queries.",
+    "22": "Keep the helper that converts the signed-in email into this customer's database id. That id scopes every query to the owner.",
+    "24": "Comment for the MediFind team: Receives database access and the helper that identifies the signed-in customer.",
+    "25": "Declare the constructor Spring calls when creating the notification controller and supplying its dependencies.",
+    "26": "Receive the helper that finds which customer owns the browser's signed-in session.",
+    "27": "Save Spring's database helper in this controller's field so its route methods can use it later.",
+    "28": "Save the customer-id lookup helper so each route can limit notifications to the signed-in customer.",
+    "29": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "31": "Comment for the MediFind team: Returns recent notifications and the total number the customer has not read.",
+    "32": "Connect the next method to `GET /api/customer/notifications`, which React calls to load the inbox.",
+    "33": "Handle the inbox request and return a `NotificationInbox` containing notification records and the unread count.",
+    "34": "Read the database id belonging to the user's verified session; all queries below use it as the ownership filter.",
+    "35": "Start a PostgreSQL query and map each returned notification row into a Java `NotificationSummary` record.",
+    "36": "Ask PostgreSQL for each alert's id, title, message, scheduled time, creation time, and read time.",
+    "37": "Read notification rows from the table created by Flyway migration V7.",
+    "38": "Return only rows whose `customer_id` matches the signed-in person; `?` is filled with `customerId` below.",
+    "39": "Show the newest-created notification first; use the row id to make ordering stable when creation times match.",
+    "40": "Limit the displayed inbox to the 100 most recently created notifications instead of loading the whole history.",
+    "41": "Finish the SQL and begin converting each result row into the response shape React expects.",
+    "42": "Copy this notification's database id into the `id` field sent to React.",
+    "43": "Copy the notification heading, such as `Dose reminder`, into the response.",
+    "44": "Copy the reminder message text into the response so the dashboard can show it.",
+    "45": "Read the planned Ghana calendar date and clock time as `LocalDateTime` for display in the inbox.",
+    "46": "Read the time PostgreSQL created the notification, including its time-zone offset.",
+    "47": "Read when the customer marked it as read; this value is null while it is still unread, then finish the owner-filtered query.",
+    "49": "Start a second SQL query to count every unread notification for this customer, including rows older than the 100 displayed items.",
+    "50": "Count matching database rows; PostgreSQL returns this total as a whole number.",
+    "51": "Use the same notification table used by the inbox query.",
+    "52": "Count only this customer's rows that have no `read_at` time, which means they are unread.",
+    "53": "Finish the count query, read the result as a Java `Long`, and bind the signed-in customer's id to `?`.",
+    "55": "Return both the recent notification list and the full unread count as one JSON response to React.",
+    "56": "Close the method `getNotifications` in `CustomerNotificationController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "58": "Comment for the MediFind team: Marks one notification as read only when it belongs to the signed-in customer.",
+    "59": "Connect this method to `PATCH /api/customer/notifications/{notificationId}/read`.",
+    "60": "Return HTTP 204 after updating the notification; this success response intentionally contains no JSON body.",
+    "61": "Declare the method that marks one notification as read and receive its id from the URL.",
+    "62": "Receive the identity Spring Security verified for the request, so the method can enforce ownership.",
+    "63": "Find the signed-in customer's own database id before attempting the update.",
+    "64": "Start the PostgreSQL update that changes the chosen notification's read time.",
+    "65": "Change the matching notification row in the database.",
+    "66": "Set `read_at` to the current database time, marking this notification as read.",
+    "67": "Require the URL id and the signed-in customer's id to match, and update only unread rows; this prevents changing another customer's alert.",
+    "68": "Bind the URL notification id to the first `?` and the owner's customer id to the second `?`.",
+    "69": "Close the code block in `markNotificationAsRead` block. Java can continue with the next instruction in the surrounding request flow.",
+    "71": "Comment for the MediFind team: Marks all unread notifications as read for this customer only.",
+    "72": "Connect this method to `PATCH /api/customer/notifications/read-all`.",
+    "73": "Return HTTP 204 after the bulk read-status update, with no response body.",
+    "74": "Declare the method React calls when the customer chooses `Mark all as read`.",
+    "75": "Find the signed-in customer's database id so the bulk update cannot affect anyone else.",
+    "76": "Start the SQL update for this customer's unread notifications.",
+    "77": "Change notification rows in PostgreSQL rather than only changing their appearance in React.",
+    "78": "Save the database's current time as the read time for each row matched below.",
+    "79": "Select only unread notifications owned by this customer; read notifications and other customers' rows stay unchanged.",
+    "80": "Bind the current customer's id to the SQL placeholder that limits the bulk update.",
+    "81": "Close the method `markAllNotificationsAsRead` in `CustomerNotificationController` block. Java can continue with the next instruction in the surrounding request flow.",
+    "83": "Comment for the MediFind team: Holds notification details returned to the dashboard.",
+    "84": "Define a Java record that carries one notification's id, heading, message, scheduled time, created time, and read time.",
+    "85": "Close the code block in `getNotifications` block. Java can continue with the next instruction in the surrounding request flow.",
+    "87": "Comment for the MediFind team: Holds the visible notifications and the unread count shown in navigation.",
+    "88": "Close the code block in `NotificationSummary` block. Java can continue with the next instruction in the surrounding request flow.",
+    "89": "Close the record `NotificationInbox` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

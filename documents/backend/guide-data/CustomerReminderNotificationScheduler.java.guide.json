@@ -1,0 +1,123 @@
+{
+  "title": "CustomerReminderNotificationScheduler.java",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This scheduled Java class checks customer reminder times once per minute using Ghana local time. When a reminder is due, it stores an in-app notification and relies on a database rule to avoid sending the same scheduled alert twice for one date.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "Spring starts this scheduled job when the MediFind backend starts.",
+    "Once every minute it checks reminder dates and times against the current Ghana date and clock time.",
+    "For each due time, it identifies the customer who owns the reminder.",
+    "It inserts an in-app notification; a database uniqueness rule prevents a duplicate notice for that reminder time and date.",
+    "The dashboard later reads the saved notification through `CustomerNotificationController`."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 62,
+      "title": "Package, imports, and controller setup",
+      "intro": "These lines identify this Java file and bring in the Spring and Java tools used by the MediFind code below."
+    }
+  ],
+  "lines": {
+    "1": "Declare the Java package, which groups this class with related project classes.",
+    "3": "Import the Java date type used to decide which reminder start/end dates include today in Ghana.",
+    "4": "Import the Java clock-time type used to compare saved reminder times with the current Ghana time.",
+    "5": "Import the time-zone type so the scheduler uses Ghana's `Africa/Accra` clock, not the computer's default zone.",
+    "7": "Import `JdbcTemplate`, the Spring helper this class uses to send SQL with separate values to PostgreSQL and read or change MediFind rows.",
+    "8": "Import Spring's scheduled-task annotation, which makes Spring call the method automatically at the configured times.",
+    "9": "Import `Component` because this file needs the annotation that tells Spring to create and share this helper object.",
+    "11": "Comment for the MediFind team: Checks saved medicine schedules and creates private in-app notifications when they are due.",
+    "12": "Have Spring create one managed scheduler object so it can run the reminder check.",
+    "13": "Declare the class responsible for checking scheduled medicine reminders and saving notifications.",
+    "15": "Keep Ghana's time-zone setting in one named value used to calculate today's date and current time.",
+    "17": "Keep the PostgreSQL helper the scheduler needs to insert due notifications.",
+    "19": "Comment for the MediFind team: Receives database access so the scheduler can read reminders and save notifications.",
+    "20": "Declare the constructor Spring uses to provide this scheduler with database access.",
+    "21": "Save the supplied database helper so the scheduled method can run its SQL later.",
+    "22": "Close the code block in `the current method` block. Java can continue with the next instruction in the surrounding request flow.",
+    "24": "Comment for the MediFind team: Runs once each minute using Ghana time, even if no customer is viewing the page.",
+    "25": "Schedule the method at second zero of every minute and interpret the schedule in Ghana time.",
+    "26": "Declare the automatic job that checks today's reminder times and inserts any due notifications.",
+    "27": "Calculate today's calendar date in Ghana; this date is compared with each reminder's start and end dates.",
+    "28": "Read the current clock time in Ghana so the database query can find reminders that are due.",
+    "29": "Remove seconds from the comparison time because saved reminder inputs use minute precision.",
+    "30": "Remove nanoseconds too, leaving a clock time aligned to the scheduled minute.",
+    "32": "Comment for the MediFind team: Save today's due reminders once. Older due times are caught up if the API starts late.",
+    "33": "Run one PostgreSQL insert statement to create notification rows for reminders that are due today.",
+    "34": "Add rows to the persistent notification table so customers can see due alerts later in the dashboard.",
+    "35": "Set the customer owner, the linked selected reminder time, and the date this alert is for.",
+    "36": "Also save the scheduled local time, notification heading, and message text.",
+    "37": "Start selecting notification values from the customer's saved reminder rows.",
+    "38": "Use the reminder-time row's id to tie this alert to the exact daily time that caused it.",
+    "39": "Save the current Ghana date as the date this occurrence of the reminder belongs to.",
+    "40": "Combine today's Ghana date with the saved reminder clock time to record when the reminder was due.",
+    "41": "Choose the notification heading based on whether this is a dose or refill reminder.",
+    "42": "Give dose reminders the short heading `Dose reminder`.",
+    "43": "Give refill reminders the short heading `Refill reminder`.",
+    "44": "Finish the heading choice before beginning the customer-facing message text.",
+    "45": "Choose a different plain-language message for a dose reminder and a refill reminder.",
+    "46": "Check the saved reminder type before writing the dose message.",
+    "47": "Build a message using the medicine name the customer entered; the system does not invent dosage instructions.",
+    "48": "Build the refill message using the medicine name saved in the customer's reminder.",
+    "49": "Finish the message choice before specifying where eligible reminder data comes from.",
+    "50": "Read the customer's id, reminder type, medicine name, dates, and active status from their reminder row.",
+    "51": "Join each reminder to all of its saved daily times.",
+    "52": "Match a time row to the reminder that owns it by their linked database ids.",
+    "53": "Pass today's date and current time as SQL parameters so PostgreSQL compares against Ghana's clock values.",
+    "54": "Skip reminders the customer has marked inactive.",
+    "55": "Include a reminder only on or after its selected start date.",
+    "56": "Begin checking the optional end date; a missing end date means the reminder has no set end yet.",
+    "57": "If an end date exists, include the reminder through that date, then stop creating future alerts.",
+    "58": "Select only saved times that have already arrived today; this also catches up earlier times if the backend started late.",
+    "59": "If this time for this reminder and date was already inserted, leave the existing notification unchanged instead of creating a duplicate.",
+    "60": "Bind today's Ghana date and the current minute to the query's two placeholders.",
+    "61": "Close the method `createDueReminderNotifications` in `CustomerReminderNotificationScheduler` block. Java can continue with the next instruction in the surrounding request flow.",
+    "62": "Close the class `CustomerReminderNotificationScheduler` block. Java can continue with the next instruction in the surrounding request flow."
+  },
+  "notes": []
+}

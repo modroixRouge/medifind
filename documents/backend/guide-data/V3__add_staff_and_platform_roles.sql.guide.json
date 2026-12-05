@@ -1,0 +1,107 @@
+{
+  "title": "V3__add_staff_and_platform_roles.sql",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "This backend file contains project settings or metadata.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "When Spring Boot starts, Flyway checks whether migration V3 has already run.",
+    "If it is still pending, Flyway sends the statements in V3__add_staff_and_platform_roles.sql to PostgreSQL in order.",
+    "PostgreSQL creates or updates the tables, constraints, indexes, or sample rows described by this migration.",
+    "Flyway records the migration as complete so it is not applied again as a new change.",
+    "If the database structure needs another change later, add a new numbered migration instead of editing one that already ran."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 43,
+      "title": "Database area: V3 Adds The Other Account Roles And Links Pharmacy Staff To Those Roles.",
+      "intro": "This part of the migration explains the database area named in its SQL comments and applies the table or index rules shown below."
+    }
+  ],
+  "lines": {
+    "1": "This is a comment for people reading the file. It does not execute. It says: V3 adds the other account roles and links pharmacy staff to those roles.",
+    "2": "This is a comment for people reading the file. It does not execute. It says: Flyway runs this migration automatically when the backend starts.",
+    "3": "This is a comment for people reading the file. It does not execute. It says: Role rows define role names; they do not create accounts or assign platform roles.",
+    "5": "Begin adding a row to the named table. The following lines say which columns and values to insert.",
+    "6": "Start listing the values for the new database row, in the same order as the column names above.",
+    "7": "Open a grouped list of columns, values, or conditions.",
+    "8": "Open a grouped list of columns, values, or conditions.",
+    "9": "Open a grouped list of columns, values, or conditions.",
+    "10": "Open a grouped list of columns, values, or conditions.",
+    "11": "Open a grouped list of columns, values, or conditions.",
+    "12": "Tell PostgreSQL what to do if this insert would duplicate a value protected by a unique rule. `DO NOTHING` leaves the existing row alone.",
+    "14": "This is a comment for people reading the file. It does not execute. It says: Preserve existing pharmacy staff roles in the shared roles list.",
+    "15": "This is a comment for people reading the file. It does not execute. It says: Lowercase names and change spaces to underscores so they match the seeded names.",
+    "16": "This is a comment for people reading the file. It does not execute. It says: The removed generic 'pharmacy' role is not copied into the roles list.",
+    "17": "Begin adding a row to the named table. The following lines say which columns and values to insert.",
+    "18": "Start a query that reads data. The listed expressions or columns are what the query will return.",
+    "19": "Name the table (or query result) the SELECT reads from.",
+    "20": "Begin conditions that limit which rows the query affects or returns.",
+    "21": "Add another condition to the WHERE clause. `AND` requires both conditions; `OR` accepts either condition.",
+    "22": "Tell PostgreSQL what to do if this insert would duplicate a value protected by a unique rule. `DO NOTHING` leaves the existing row alone.",
+    "24": "This is a comment for people reading the file. It does not execute. It says: Store each pharmacy-specific staff role as a link to the shared roles list.",
+    "25": "This is a comment for people reading the file. It does not execute. It says: A staff member can have more than one role at the same pharmacy.",
+    "26": "Begin creating the `pharmacy_staff_role` table if it is not already present. This does not add missing columns to an existing table.",
+    "27": "Mark this column or group as the table's primary key: the value that uniquely identifies each row.",
+    "28": "Create a foreign-key relationship to another table. PostgreSQL uses it to prevent references to a missing row.",
+    "29": "Create a foreign-key relationship to another table. PostgreSQL uses it to prevent references to a missing row.",
+    "30": "Require this value or combination of values to be unique, so duplicates are rejected.",
+    "31": "Close the CREATE TABLE or CREATE INDEX statement.",
+    "33": "This is a comment for people reading the file. It does not execute. It says: Copy old text roles into the new links before removing the text column.",
+    "34": "Begin adding a row to the named table. The following lines say which columns and values to insert.",
+    "35": "Start a query that reads data. The listed expressions or columns are what the query will return.",
+    "36": "Name the table (or query result) the SELECT reads from.",
+    "37": "Connect rows from another table or query result. The next `ON` line explains how matching rows are related.",
+    "38": "Name the column or expression used by this index. PostgreSQL can use it to find matching rows efficiently.",
+    "39": "Begin conditions that limit which rows the query affects or returns.",
+    "40": "Tell PostgreSQL what to do if this insert would duplicate a value protected by a unique rule. `DO NOTHING` leaves the existing row alone.",
+    "42": "This is a comment for people reading the file. It does not execute. It says: The link table now stores each staff member's pharmacy-specific roles.",
+    "43": "Declare `ALTER` in the `pharmacy_staff_role` table. This stores the `ALTER` value used by the `pharmacy_staff_role` records. The declared type is `TABLE`."
+  },
+  "notes": []
+}

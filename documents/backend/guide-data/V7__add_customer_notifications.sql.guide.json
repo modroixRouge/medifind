@@ -1,0 +1,96 @@
+{
+  "title": "V7__add_customer_notifications.sql",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "Creates private in-app customer notifications, links them to a scheduled reminder time, prevents duplicates, and adds indexes for listing and counting unread notifications.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "When Spring Boot starts, Flyway checks whether migration V7 has already run.",
+    "If it is still pending, Flyway sends the statements in V7__add_customer_notifications.sql to PostgreSQL in order.",
+    "PostgreSQL creates or updates the tables, constraints, indexes, or sample rows described by this migration.",
+    "Flyway records the migration as complete so it is not applied again as a new change.",
+    "If the database structure needs another change later, add a new numbered migration instead of editing one that already ran."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 23,
+      "title": "Database area: Save Private Notifications For The Customer Who Owns Each Reminder.",
+      "intro": "This part of the migration explains the database area named in its SQL comments and applies the table or index rules shown below."
+    }
+  ],
+  "lines": {
+    "1": "This comment states that the new table stores alerts privately under the customer who owns the reminder.",
+    "2": "Create the table where MediFind saves each in-app notification; leave an existing table intact if V7 is reapplied manually.",
+    "3": "Give every notification its own automatically generated integer id, which becomes its primary key.",
+    "4": "Require each notification to belong to an existing customer, and remove that customer's notifications if the customer row is deleted.",
+    "5": "Add a required integer column that will point to the exact daily reminder-time row that caused this alert.",
+    "6": "Enforce that the reminder-time id exists; delete its notifications if that reminder-time row is removed.",
+    "7": "Store the Ghana calendar date for this occurrence so the same schedule can create one new notification each day.",
+    "8": "Store the local date and clock time when this reminder was due, so the inbox can show its scheduled time.",
+    "9": "Store a short heading such as `Dose reminder` or `Refill reminder`; require the heading for every row.",
+    "10": "Store the full message shown to the customer and require the message text.",
+    "11": "Record when the notification row was created; PostgreSQL fills in the current timestamp automatically.",
+    "12": "Keep the time the customer reads this alert; SQL NULL means it has not been read yet.",
+    "13": "Forbid a second notification for the same reminder-time row on the same date, even if the scheduler runs more than once.",
+    "14": "End the `CREATE TABLE` statement after all notification columns and rules have been declared.",
+    "16": "This comment explains that the next index helps load a customer's most recent notifications in order.",
+    "17": "Create a database index for quickly locating notifications by customer and creation time; leave it if it already exists.",
+    "18": "This comment explains that the following index speeds up finding unread notifications.",
+    "20": "This comment explains that the next index helps count only notifications the customer has not read.",
+    "21": "Create an index for a customer's unread-notification lookup; do not create it twice if it already exists.",
+    "22": "Index each customer's read timestamp so PostgreSQL can find that customer's unread rows efficiently.",
+    "23": "Keep this index only for unread rows, where `read_at` is NULL; read notifications do not take space in this partial index.",
+    "15": "This comment explains that the following index orders a customer's notifications by creation time."
+  },
+  "notes": [
+    {
+      "heading": "How to read this file",
+      "text": "This SQL file is a Flyway migration. Spring Boot applies it in version order and Flyway records the version so the same migration is not applied again as a new change."
+    }
+  ]
+}

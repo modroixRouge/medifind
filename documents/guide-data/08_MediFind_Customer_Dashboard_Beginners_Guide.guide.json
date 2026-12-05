@@ -1,0 +1,150 @@
+{
+  "title": "08 MediFind customer dashboard",
+  "subtitle": "How the current dashboard page, navigation, nearby search, cart, reminders, and in-app notifications fit together.",
+  "overview": "The customer dashboard is a signed-in area of MediFind. React displays its sections and sends requests through api.js to Java Spring Boot. The Java backend checks the customer session and uses PostgreSQL for saved cart, reminder, and notification information. The guide separates working features from planned dashboard functions.",
+  "summary_table": {
+    "headers": [
+      "Dashboard area",
+      "Current behavior",
+      "Backend / storage"
+    ],
+    "rows": [
+      [
+        "Overview and discovery",
+        "Shows nearby medicine and pharmacy results using saved Home coordinates for signed-in customers.",
+        "CatalogController and PostGIS-backed database queries."
+      ],
+      [
+        "Search",
+        "Searches medicines or pharmacies and displays separate result cards.",
+        "CatalogController endpoints."
+      ],
+      [
+        "Cart",
+        "Loads and changes saved items for the signed-in customer. Prices are not shown in the cart.",
+        "CustomerCartController and cart tables."
+      ],
+      [
+        "Reminders",
+        "Stores a medicine reminder with start/end dates and one or more times per day.",
+        "Reminder endpoints and reminder tables."
+      ],
+      [
+        "Notifications",
+        "Lists reminder notifications and lets the customer mark them read.",
+        "Notification endpoints and customer_notification table."
+      ],
+      [
+        "Mobile navigation",
+        "Uses a fixed bottom navigation bar on narrow screens; desktop uses the side navigation.",
+        "Responsive React/CSS layout."
+      ],
+      [
+        "Planned order services",
+        "Checkout, Paystack payment, prescription upload/review, live rider tracking, and delivery OTP are not complete.",
+        "Do not treat these as working features yet."
+      ]
+    ]
+  },
+  "flow": [
+    "The customer signs in; the browser keeps the Spring session cookie.",
+    "The dashboard page requests the current customer data and the section data it needs.",
+    "api.js sends each request to Spring Boot, including the session cookie.",
+    "The Java controller identifies the signed-in customer, reads or updates PostgreSQL, and returns JSON.",
+    "React updates the relevant card, list, or message from the response.",
+    "Reminder scheduling creates an in-app notification when a scheduled reminder time is due."
+  ],
+  "glossary": [
+    [
+      "Dashboard",
+      "The signed-in customer area that groups useful pages and actions."
+    ],
+    [
+      "Session cookie",
+      "Browser value Spring uses to recognize the signed-in customer."
+    ],
+    [
+      "Cart item",
+      "A medicine and quantity saved for later checkout."
+    ],
+    [
+      "Stock validation",
+      "A backend check that the requested quantity is still available."
+    ],
+    [
+      "Reminder time",
+      "One clock time when a medicine reminder should be due."
+    ],
+    [
+      "In-app notification",
+      "A message saved in MediFind and displayed inside the dashboard."
+    ],
+    [
+      "Scheduler",
+      "A Java task that runs repeatedly to check whether work is due."
+    ],
+    [
+      "PostGIS",
+      "PostgreSQL extension used for geographic points and distance searches."
+    ],
+    [
+      "Responsive layout",
+      "A page layout that rearranges for phone, tablet, and desktop sizes."
+    ],
+    [
+      "Placeholder",
+      "A page or control shown before its full feature is implemented."
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "Dashboard frame and navigation",
+      "paragraphs": [
+        "The customer dashboard page checks that an account is signed in and provides the shared layout for customer sections. The desktop layout has a fixed side navigation; the mobile layout places navigation at the bottom so it remains reachable while the page scrolls. Icons are visual labels for navigation actions."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Overview and nearby results",
+      "paragraphs": [
+        "The overview uses the customer Home location saved during registration to request nearby medicines and pharmacies. The browser sends requests through api.js. CatalogController handles the URLs and PostgreSQL/PostGIS performs location-aware searches. Medicine and pharmacy results appear in separate grids of individual cards."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Search and item cards",
+      "paragraphs": [
+        "The customer can search medicine or pharmacy listings. Each result card represents one item or one pharmacy listing, instead of placing many results inside one large shared card. Medicine cards can show available stock and let the customer choose a quantity. Public search does not show medicine prices."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Cart behavior",
+      "paragraphs": [
+        "Cart actions use the signed-in customer identity in Java so one customer cannot accidentally read another customer cart. The backend checks the requested quantity against inventory before saving changes. Adding an item shows a green confirmation near the top navigation on desktop; it fades after four seconds. Mobile uses a separate placement above the bottom navigation. The cart currently does not show prices; prices are intended to appear when the customer proceeds to payment."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Medication reminders",
+      "paragraphs": [
+        "A reminder records the medicine, instructions, date range, and one or more daily times. The reminder page sends create, read, or delete requests to Java. The database stores the schedule. A Java scheduler checks due times and creates in-app notifications. Email, SMS, browser push, and external alarm delivery are not part of the current reminder implementation."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Notifications",
+      "paragraphs": [
+        "The dashboard notification area fetches the signed-in customer notifications from Java. A customer can mark one item or all items as read. The backend applies the update only to notifications belonging to that customer."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Features still planned",
+      "paragraphs": [
+        "Paystack checkout, order placement, prescription upload and pharmacist review, live rider GPS tracking, rider arrival alerts, delivery OTP confirmation, and order ratings are not complete just because they appear in the product plan. This guide describes the current implementation and labels those items as planned."
+      ],
+      "bullets": []
+    }
+  ]
+}

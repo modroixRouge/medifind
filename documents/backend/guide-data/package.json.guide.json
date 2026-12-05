@@ -1,0 +1,74 @@
+{
+  "title": "package.json",
+  "subtitle": "MediFind beginner-friendly, line-by-line source guide",
+  "overview": "npm metadata found in the backend folder. Spring Boot itself is built with Maven using pom.xml.",
+  "summary_table": {
+    "headers": [],
+    "rows": []
+  },
+  "flow": [
+    "Maven or Spring Boot reads this project setting when the developer builds or starts the backend.",
+    "The values tell the tool which Java version, dependency, connection setting, or startup option MediFind uses.",
+    "Spring Boot combines these settings with the private environment values and creates the running API.",
+    "The resulting server connects to Supabase PostgreSQL and can apply Flyway migrations.",
+    "Private database credentials are kept out of example settings and PDFs."
+  ],
+  "glossary": [
+    [
+      "Backend",
+      "The server program that receives requests, checks them, and works with the database."
+    ],
+    [
+      "Frontend",
+      "The pages and controls people use in the browser."
+    ],
+    [
+      "Spring Boot",
+      "The Java framework that starts the MediFind server and connects its parts."
+    ],
+    [
+      "Database",
+      "The organized place where MediFind saves accounts, medicines, pharmacies, and other records."
+    ],
+    [
+      "SQL",
+      "The language used to ask PostgreSQL to read or change database records."
+    ],
+    [
+      "Route",
+      "A named web address and method that tells Spring which Java code should handle a request."
+    ],
+    [
+      "Request",
+      "Information the browser sends to the Java server when someone uses the app."
+    ],
+    [
+      "Response",
+      "The result the Java server sends back to the browser."
+    ],
+    [
+      "Flyway",
+      "The tool that applies numbered SQL database changes in order."
+    ],
+    [
+      "Environment setting",
+      "A value supplied outside the source code, often used for private connection details."
+    ]
+  ],
+  "sections": [
+    {
+      "start": 1,
+      "end": 5,
+      "title": "Lines 1-5",
+      "intro": ""
+    }
+  ],
+  "lines": {
+    "1": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
+    "2": "Set the JSON property `dependencies` to `{`. The packages this project asks npm to install.",
+    "3": "Set the JSON property `maven` to `\"^5.0.0\"`. The npm package named maven; this metadata is separate from the Java Maven build configured in pom.xml.",
+    "4": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code.",
+    "5": "JSON punctuation: opens or closes an object/list, or separates entries. It is structure, not executable application code."
+  },
+  "notes": []
+}
